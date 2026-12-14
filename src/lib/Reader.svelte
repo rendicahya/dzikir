@@ -179,7 +179,7 @@
       tab: 'Aplikasi',
       card: { kind: 'app', session },
       name: 'dzikir-pagi-petang',
-      caption: `Dzikir Pagi & Petang: teks Arab, latin, terjemahan, dan audio. Gratis, tanpa iklan, bisa dipakai offline.\n${appUrl}`,
+      caption: `Dzikir Pagi & Petang: tidak perlu instal, langsung pakai di browser. Gratis, tanpa iklan, bisa dipakai offline.\n${appUrl}`,
       link: appUrl,
     };
     sheet = [here, app];

@@ -294,7 +294,7 @@ function appBlocks(ctx: Ctx, c: AppCard): Block[] {
     gap(48),
     textBlock(
       ctx,
-      'Teks Arab, latin, terjemahan, dan audio. Gratis, tanpa iklan, bisa dipakai offline.',
+      'Tidak perlu instal, langsung pakai di browser. Gratis, tanpa iklan, bisa dipakai offline.',
       `600 31px ${UI}`,
       TEXT,
       46,
