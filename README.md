@@ -26,7 +26,8 @@ Bacaan disimpan di `src/data/pagi.json` dan `src/data/petang.json`, satu objek p
 | `arabic`      | Teks Arab (`٠` sebagai tanda jeda)                           |
 | `latin`       | Transliterasi                                                |
 | `translation` | Arti                                                         |
-| `source`      | Sumber hadits                                                |
+| `source`      | Rujukan singkat, mis. `HR. Muslim no. 2723`                  |
+| `hadith`      | Teks hadits/ayat sumber bacaan, satu paragraf per elemen     |
 | `note`        | (opsional) Catatan                                           |
 | `benefit`     | (opsional) Keutamaan                                         |
 

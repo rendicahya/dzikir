@@ -11,7 +11,10 @@ export interface Dzikir {
   arabic: string;
   latin: string;
   translation: string;
+  /** Short citation, e.g. "HR. Muslim no. 2723" or "QS. An-Nahl: 98". */
   source: string;
+  /** Text of the hadith (or verse) the reading is taken from, one paragraph per entry. */
+  hadith: string[];
   note?: string;
   benefit?: string;
 }

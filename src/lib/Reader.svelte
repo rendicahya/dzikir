@@ -201,7 +201,15 @@
               </aside>
             {/if}
 
-            <p class="source">{current.source}</p>
+            <figure class="dalil">
+              <h2>{current.source.startsWith('QS') ? 'Dalil' : 'Hadits'}</h2>
+              <blockquote>
+                {#each current.hadith as paragraph, i (i)}
+                  <p>{paragraph}</p>
+                {/each}
+              </blockquote>
+              <figcaption class="source">{current.source}</figcaption>
+            </figure>
           {:else}
             <div class="finish" in:fade={{ duration: 300 }}>
               <p class="arabic short" lang="ar" dir="rtl">اَلْحَمْدُ لِلّٰهِ رَبِّ الْعَالَمِيْنَ</p>
@@ -490,8 +498,26 @@
     color: var(--accent);
   }
 
+  .dalil {
+    margin: 28px 0 0;
+    padding-top: 20px;
+    border-top: 1px solid var(--line);
+  }
+
+  .dalil blockquote {
+    margin: 0;
+    padding: 0;
+  }
+
+  .dalil blockquote p {
+    margin: 0 0 0.75em;
+    font-size: calc(0.92rem * (0.55 + 0.45 * var(--scale)));
+    line-height: 1.75;
+    color: var(--text-muted);
+  }
+
   .source {
-    margin: 22px 0 0;
+    margin: 12px 0 0;
     font-size: 0.8rem;
     color: var(--text-faint);
   }
