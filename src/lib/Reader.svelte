@@ -11,7 +11,9 @@
     Maximize,
     Minimize,
     RotateCcw,
+    Share2,
   } from '@lucide/svelte';
+  import { share } from './share';
   import Counter from './Counter.svelte';
   import AudioPlayer from './AudioPlayer.svelte';
   import { readings, sessionLabel } from './data';
@@ -94,6 +96,37 @@
   });
 
   const base = import.meta.env.BASE_URL;
+
+  let toast = $state('');
+  let toastTimer: ReturnType<typeof setTimeout> | undefined;
+
+  function showToast(text: string) {
+    toast = text;
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => (toast = ''), 2200);
+  }
+
+  /** Shares the reading on screen, or the whole session once it is finished. */
+  async function shareCurrent() {
+    const appUrl = location.origin + base;
+    const data = current
+      ? {
+          title: `${current.title} · ${sessionLabel[session]}`,
+          text: [current.title, current.arabic, current.latin, `Artinya: ${current.translation}`, `(${current.source})`].join(
+            '\n\n',
+          ),
+          url: location.href,
+        }
+      : {
+          title: sessionLabel[session],
+          text: `Alhamdulillah, ${sessionLabel[session].toLowerCase()} sudah selesai dibaca. Yuk, baca dzikir pagi dan petang bersama:`,
+          url: appUrl,
+        };
+    const result = await share(data);
+    if (result === 'copied') showToast('Tautan disalin');
+    else if (result === 'failed') showToast('Gagal membagikan');
+  }
+
   const isShort = $derived(current ? current.arabic.length < 110 : false);
 </script>
 
@@ -118,6 +151,9 @@
         </button>
         <span class="eyebrow">{sessionLabel[session]}</span>
         <div class="tools">
+          <button class="icon" onclick={shareCurrent} aria-label="Bagikan" title="Bagikan">
+            <Share2 size={18} />
+          </button>
           <button
             class="icon"
             onclick={zoomOut}
@@ -224,6 +260,7 @@
               </p>
               <div class="finish-actions">
                 <button class="btn primary" onclick={goHome}><House size={17} /> Kembali ke beranda</button>
+                <button class="btn" onclick={shareCurrent}><Share2 size={17} /> Bagikan</button>
                 <button class="btn" onclick={restart}><RotateCcw size={17} /> Ulangi dari awal</button>
                 <button class="btn ghost" onclick={() => startSession(other)}>Buka {sessionLabel[other]}</button>
               </div>
@@ -250,6 +287,10 @@
         <ChevronRight size={20} />
       </button>
     </footer>
+
+    {#if toast}
+      <div class="toast" role="status" transition:fade={{ duration: 180 }}>{toast}</div>
+    {/if}
   </article>
 </div>
 
@@ -293,6 +334,22 @@
     backdrop-filter: blur(14px) saturate(1.2);
     -webkit-backdrop-filter: blur(14px) saturate(1.2);
     overflow: hidden;
+  }
+
+  .toast {
+    position: absolute;
+    left: 50%;
+    bottom: 96px;
+    transform: translateX(-50%);
+    padding: 9px 16px;
+    border-radius: 999px;
+    background: var(--text);
+    color: var(--surface-solid, #fff);
+    font-size: 0.85rem;
+    font-weight: 600;
+    white-space: nowrap;
+    box-shadow: var(--shadow);
+    pointer-events: none;
   }
 
   :global([data-theme='dark']) .panel {

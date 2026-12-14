@@ -21,7 +21,7 @@
 
 <script lang="ts">
   import { onDestroy } from 'svelte';
-  import { Play, Pause, LoaderCircle } from '@lucide/svelte';
+  import { Play, Pause, LoaderCircle, RotateCw } from '@lucide/svelte';
 
   interface Props {
     /** Clip names in public/audio/, without extension, played in order. */
@@ -116,48 +116,69 @@
   });
 </script>
 
-<div class="player" class:playing>
+<div class="player">
+  <!-- Progress ring around the button: circumference of r=21 is ~131.95. -->
+  <svg class="ring" viewBox="0 0 48 48" aria-hidden="true">
+    <circle class="ring-track" cx="24" cy="24" r="21" />
+    <circle class="ring-fill" cx="24" cy="24" r="21" style="stroke-dashoffset: {131.95 * (1 - progress)}" />
+  </svg>
   <button
     class="toggle"
+    class:failed
     onclick={toggle}
-    aria-label={playing || loading ? 'Jeda bacaan' : 'Putar bacaan'}
-    title={playing || loading ? 'Jeda' : 'Putar bacaan'}
+    aria-label={failed ? 'Audio gagal dimuat, coba lagi' : playing || loading ? 'Jeda bacaan' : 'Putar bacaan'}
+    title={failed ? 'Audio gagal dimuat, coba lagi' : playing || loading ? 'Jeda' : 'Putar bacaan'}
   >
     {#if loading}
       <LoaderCircle size={18} strokeWidth={2.4} class="spin" />
+    {:else if failed}
+      <RotateCw size={18} strokeWidth={2.4} />
     {:else if playing}
       <Pause size={18} strokeWidth={2.4} fill="currentColor" />
     {:else}
       <Play size={18} strokeWidth={2.4} fill="currentColor" style="margin-left: 2px" />
     {/if}
   </button>
-  <div class="body">
-    <div class="track" aria-hidden="true">
-      <div class="fill" style="transform: scaleX({progress})"></div>
-    </div>
-    <span class="who" class:failed>{failed ? 'Audio gagal dimuat' : RECITER}</span>
-  </div>
 </div>
 
 <style>
   .player {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    max-width: 300px;
-    margin: 0 auto 22px;
-    padding: 6px 16px 6px 6px;
-    border-radius: 999px;
-    background: var(--surface-sunk);
-    border: 1px solid var(--line);
+    position: relative;
+    display: grid;
+    place-items: center;
+    width: 48px;
+    height: 48px;
+    margin: 0 auto 18px;
+  }
+
+  .ring {
+    position: absolute;
+    inset: 0;
+    transform: rotate(-90deg);
+  }
+
+  .ring circle {
+    fill: none;
+    stroke-width: 2.5;
+  }
+
+  .ring-track {
+    stroke: var(--line);
+  }
+
+  .ring-fill {
+    stroke: var(--accent);
+    stroke-linecap: round;
+    stroke-dasharray: 131.95;
+    transition: stroke-dashoffset 0.25s linear;
   }
 
   .toggle {
-    flex: none;
+    position: relative;
     display: grid;
     place-items: center;
-    width: 36px;
-    height: 36px;
+    width: 38px;
+    height: 38px;
     border: 0;
     border-radius: 50%;
     background: var(--accent);
@@ -167,42 +188,12 @@
     transition: transform 0.12s var(--ease);
   }
 
+  .toggle.failed {
+    background: var(--text-faint);
+  }
+
   .toggle:active {
     transform: scale(0.92);
-  }
-
-  .body {
-    flex: 1;
-    min-width: 0;
-  }
-
-  .who {
-    display: block;
-    margin-top: 5px;
-    overflow: hidden;
-    white-space: nowrap;
-    text-overflow: ellipsis;
-    color: var(--text-faint);
-    font-size: 0.72rem;
-  }
-
-  .who.failed {
-    color: var(--text-muted);
-    font-weight: 600;
-  }
-
-  .track {
-    height: 3px;
-    border-radius: 3px;
-    background: var(--line);
-    overflow: hidden;
-  }
-
-  .fill {
-    height: 100%;
-    background: var(--accent);
-    transform-origin: left;
-    transition: transform 0.25s linear;
   }
 
   :global(.spin) {
