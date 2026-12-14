@@ -64,7 +64,7 @@
 
   const resetCount = () => current && (counts[current.id] = 0);
 
-  /** Swipe-left / space: count first, then move on once the target is reached. */
+  /** Next button / swipe-left / space / →: count first, then move on once the target is reached. */
   function advance() {
     if (current && current.repeat > 1 && count < current.repeat) increment();
     else next();
@@ -78,7 +78,7 @@
   function onkeydown(e: KeyboardEvent) {
     if (e.altKey || e.ctrlKey || e.metaKey) return;
     const onButton = (e.target as HTMLElement).closest('button');
-    if (e.key === 'ArrowRight' || e.key === 'PageDown') next();
+    if (e.key === 'ArrowRight' || e.key === 'PageDown') advance();
     else if (e.key === 'ArrowLeft' || e.key === 'PageUp') prev();
     else if ((e.key === ' ' || e.key === 'Enter') && !onButton) {
       e.preventDefault();
@@ -176,11 +176,11 @@
       {#key index}
         <div class="page" in:fly={{ x: 36 * direction, duration: 280, opacity: 0 }}>
           {#if current}
-            <p class="arabic" class:short={isShort} lang="ar" dir="rtl">{current.arabic}</p>
-
             {#if current.audio}
               <AudioPlayer clips={current.audio} title={current.title} album={sessionLabel[session]} />
             {/if}
+
+            <p class="arabic" class:short={isShort} lang="ar" dir="rtl">{current.arabic}</p>
 
             <section class="block">
               <h2>Transliterasi</h2>
@@ -245,7 +245,7 @@
         {/if}
       </div>
 
-      <button class="nav primary" onclick={next} disabled={done} aria-label="Bacaan berikutnya">
+      <button class="nav primary" onclick={advance} disabled={done} aria-label="Bacaan berikutnya">
         <span>{index === total - 1 ? 'Selesai' : 'Berikutnya'}</span>
         <ChevronRight size={20} />
       </button>

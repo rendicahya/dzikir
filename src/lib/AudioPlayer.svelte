@@ -132,13 +132,10 @@
     {/if}
   </button>
   <div class="body">
-    <div class="label">
-      <span class="what">{failed ? 'Audio gagal dimuat' : 'Dengarkan bacaan'}</span>
-      <span class="who">{RECITER}</span>
-    </div>
     <div class="track" aria-hidden="true">
       <div class="fill" style="transform: scaleX({progress})"></div>
     </div>
+    <span class="who" class:failed>{failed ? 'Audio gagal dimuat' : RECITER}</span>
   </div>
 </div>
 
@@ -147,9 +144,9 @@
     display: flex;
     align-items: center;
     gap: 12px;
-    max-width: 360px;
-    margin: 0 auto 26px;
-    padding: 8px 14px 8px 8px;
+    max-width: 300px;
+    margin: 0 auto 22px;
+    padding: 6px 16px 6px 6px;
     border-radius: 999px;
     background: var(--surface-sunk);
     border: 1px solid var(--line);
@@ -159,8 +156,8 @@
     flex: none;
     display: grid;
     place-items: center;
-    width: 40px;
-    height: 40px;
+    width: 36px;
+    height: 36px;
     border: 0;
     border-radius: 50%;
     background: var(--accent);
@@ -179,26 +176,19 @@
     min-width: 0;
   }
 
-  .label {
-    display: flex;
-    align-items: baseline;
-    justify-content: space-between;
-    gap: 8px;
-    margin-bottom: 6px;
-    font-size: 0.78rem;
-    white-space: nowrap;
-  }
-
-  .what {
-    font-weight: 600;
-    color: var(--text);
-  }
-
   .who {
+    display: block;
+    margin-top: 5px;
     overflow: hidden;
+    white-space: nowrap;
     text-overflow: ellipsis;
     color: var(--text-faint);
     font-size: 0.72rem;
+  }
+
+  .who.failed {
+    color: var(--text-muted);
+    font-weight: 600;
   }
 
   .track {
