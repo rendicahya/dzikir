@@ -1,6 +1,7 @@
 <script lang="ts">
   import { onMount } from 'svelte';
-  import { Settings } from '@lucide/svelte';
+  import { Maximize, Minimize, Settings } from '@lucide/svelte';
+  import { fullscreen, toggleFullscreen } from './fullscreen.svelte';
   import { startSession } from './router.svelte';
   import SettingsSheet from './SettingsSheet.svelte';
   import Scene from './Scene.svelte';
@@ -64,9 +65,21 @@
       {#if hijriToday}<span class="hijri">{hijriToday}</span>{/if}
     </p>
 
-    <button class="gear" onclick={() => (open = true)} aria-label="Pengaturan" title="Pengaturan">
-      <Settings size={20} />
-    </button>
+    <div class="tools">
+      {#if fullscreen.supported}
+        <button
+          class="tool"
+          onclick={toggleFullscreen}
+          aria-label={fullscreen.active ? 'Keluar dari layar penuh' : 'Layar penuh'}
+          title={fullscreen.active ? 'Keluar dari layar penuh' : 'Layar penuh'}
+        >
+          {#if fullscreen.active}<Minimize size={20} />{:else}<Maximize size={20} />{/if}
+        </button>
+      {/if}
+      <button class="tool" onclick={() => (open = true)} aria-label="Pengaturan" title="Pengaturan">
+        <Settings size={20} />
+      </button>
+    </div>
   </div>
 
   {#if open}
@@ -297,11 +310,16 @@
     }
   }
 
-  .gear {
+  .tools {
     position: absolute;
     top: max(12px, env(safe-area-inset-top));
     right: 12px;
     z-index: 2;
+    display: flex;
+    gap: 8px;
+  }
+
+  .tool {
     display: grid;
     place-items: center;
     width: 42px;
@@ -315,7 +333,7 @@
     cursor: pointer;
   }
 
-  .gear:hover {
+  .tool:hover {
     background: rgb(12 52 72 / 0.34);
   }
 
@@ -324,7 +342,7 @@
     top: max(12px, env(safe-area-inset-top));
     left: 12px;
     z-index: 2;
-    max-width: calc(100% - 78px);
+    max-width: calc(100% - 128px);
     display: flex;
     flex-direction: column;
     gap: 1px;

@@ -3,7 +3,6 @@
   import { X, CalendarPlus, Download, Minus, Plus } from '@lucide/svelte';
   import { formatHijri } from './dates';
   import { settings } from './settings.svelte';
-  import { fullscreen, toggleFullscreen } from './fullscreen.svelte';
   import { wakeLockSupported } from './wakelock';
   import { calendarFile, googleCalendarUrl } from './reminders';
   import { sessionLabel } from './data';
@@ -75,12 +74,6 @@
           </span>
           <input type="checkbox" class="switch" bind:checked={settings.keepAwake} disabled={!wakeLockSupported} />
         </label>
-        {#if fullscreen.supported}
-          <label class="row">
-            <span class="text"><span class="name">Layar penuh</span></span>
-            <input type="checkbox" class="switch" checked={fullscreen.active} onchange={toggleFullscreen} />
-          </label>
-        {/if}
       </section>
 
       <section>
