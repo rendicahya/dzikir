@@ -6,7 +6,16 @@ export const SCALE_MIN = 0.8;
 export const SCALE_MAX = 1.8;
 const SCALE_STEP = 0.1;
 
-function load(): { theme?: Theme; scale?: number } {
+interface Saved {
+  theme?: Theme;
+  scale?: number;
+  vibrate?: boolean;
+  keepAwake?: boolean;
+  reminderPagi?: string;
+  reminderPetang?: string;
+}
+
+function load(): Saved {
   try {
     return JSON.parse(localStorage.getItem(KEY) ?? '{}');
   } catch {
@@ -15,16 +24,24 @@ function load(): { theme?: Theme; scale?: number } {
 }
 
 const saved = load();
+const isTime = (v: unknown): v is string => typeof v === 'string' && /^\d{2}:\d{2}$/.test(v);
 
 export const settings = $state({
   theme: (saved.theme ?? (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light')) as Theme,
   scale: typeof saved.scale === 'number' ? saved.scale : 1,
+  /** Haptic feedback on each count. */
+  vibrate: saved.vibrate ?? true,
+  /** Keep the screen on while a session is open. */
+  keepAwake: saved.keepAwake ?? true,
+  /** Daily reminder times (HH:MM) used for the calendar events. */
+  reminderPagi: isTime(saved.reminderPagi) ? saved.reminderPagi : '05:00',
+  reminderPetang: isTime(saved.reminderPetang) ? saved.reminderPetang : '16:00',
 });
 
 $effect.root(() => {
   $effect(() => {
     document.documentElement.dataset.theme = settings.theme;
-    localStorage.setItem(KEY, JSON.stringify({ theme: settings.theme, scale: settings.scale }));
+    localStorage.setItem(KEY, JSON.stringify($state.snapshot(settings)));
   });
 });
 
@@ -33,3 +50,8 @@ const clamp = (v: number) => Math.round(Math.min(SCALE_MAX, Math.max(SCALE_MIN, 
 export const zoomIn = () => (settings.scale = clamp(settings.scale + SCALE_STEP));
 export const zoomOut = () => (settings.scale = clamp(settings.scale - SCALE_STEP));
 export const toggleTheme = () => (settings.theme = settings.theme === 'dark' ? 'light' : 'dark');
+
+/** Short haptic tap, if the device supports it and the user has not turned it off. */
+export function buzz(pattern: number | number[]) {
+  if (settings.vibrate) navigator.vibrate?.(pattern);
+}

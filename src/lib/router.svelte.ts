@@ -1,4 +1,5 @@
 import type { Session } from './types';
+import { loadProgress, clearProgress } from './progress';
 
 /**
  * Minimal hash router (GitHub Pages has no SPA fallback).
@@ -46,7 +47,15 @@ export function goHome() {
   else navigate({ session: null, index: 0 });
 }
 
+/**
+ * Opens a session where it was left off in this sitting, or from the start.
+ * A finished session starts over.
+ */
 export function startSession(session: Session) {
-  history.pushState({ fromHome: true }, '', format({ session, index: 0 }));
-  Object.assign(route, { session, index: 0 });
+  const saved = loadProgress(session);
+  let index = 0;
+  if (saved && saved.index !== null) index = saved.index;
+  else if (saved) clearProgress(session);
+  history.pushState({ fromHome: true, resumed: index > 0 }, '', format({ session, index }));
+  Object.assign(route, { session, index });
 }

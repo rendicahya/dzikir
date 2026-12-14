@@ -8,19 +8,23 @@
     ZoomOut,
     Sun,
     Moon,
-    Maximize,
-    Minimize,
     RotateCcw,
     Share2,
+    Settings,
+    List,
   } from '@lucide/svelte';
+  import { onMount } from 'svelte';
+  import SettingsSheet from './SettingsSheet.svelte';
+  import TocSheet from './TocSheet.svelte';
+  import { loadProgress, saveProgress, clearProgress } from './progress';
+  import { holdScreen } from './wakelock';
   import ShareSheet from './ShareSheet.svelte';
   import type { ReadingCard, FinishCard } from './card';
   import Counter from './Counter.svelte';
   import AudioPlayer from './AudioPlayer.svelte';
   import { readings, sessionLabel } from './data';
   import { navigate, goHome, startSession } from './router.svelte';
-  import { settings, zoomIn, zoomOut, toggleTheme, SCALE_MIN, SCALE_MAX } from './settings.svelte';
-  import { fullscreen, toggleFullscreen } from './fullscreen.svelte';
+  import { settings, zoomIn, zoomOut, toggleTheme, buzz, SCALE_MIN, SCALE_MAX } from './settings.svelte';
   import { swipe } from './swipe';
   import type { Session } from './types';
 
@@ -39,8 +43,22 @@
   const position = $derived(done ? total : index! + 1);
   const other: Session = $derived(session === 'pagi' ? 'petang' : 'pagi');
 
-  // Repetition counts for this sitting, keyed by reading id.
-  let counts = $state<Record<number, number>>({});
+  // Repetition counts for this sitting, keyed by reading id, restored from where it was left off.
+  // svelte-ignore state_referenced_locally (the reader is keyed by session)
+  const saved = loadProgress(session);
+  let counts = $state<Record<number, number>>(saved?.counts ?? {});
+  let furthest = $state(saved?.furthest ?? 0);
+
+  $effect(() => {
+    const at = index ?? total;
+    if (at > furthest) furthest = at;
+    saveProgress(session, { index, counts: $state.snapshot(counts), furthest });
+  });
+
+  // Keep the screen on while reading, if the user wants it.
+  $effect(() => {
+    if (settings.keepAwake) return holdScreen();
+  });
   const count = $derived(current ? (counts[current.id] ?? 0) : 0);
 
   // Slide direction for the page transition: 1 = forward, -1 = back.
@@ -61,8 +79,8 @@
     if (!current) return;
     const n = Math.min(count + 1, current.repeat);
     counts[current.id] = n;
-    if (n === current.repeat) navigator.vibrate?.(n > 1 ? [18, 60, 18] : 12);
-    else navigator.vibrate?.(8);
+    if (n === current.repeat) buzz(n > 1 ? [18, 60, 18] : 12);
+    else buzz(8);
   }
 
   const resetCount = () => current && (counts[current.id] = 0);
@@ -74,12 +92,14 @@
   }
 
   function restart() {
+    clearProgress(session);
     counts = {};
+    furthest = 0;
     go(0);
   }
 
   function onkeydown(e: KeyboardEvent) {
-    if (sheet || e.altKey || e.ctrlKey || e.metaKey) return;
+    if (sheet || panel || e.altKey || e.ctrlKey || e.metaKey) return;
     const onButton = (e.target as HTMLElement).closest('button');
     if (e.key === 'ArrowRight' || e.key === 'PageDown') advance();
     else if (e.key === 'ArrowLeft' || e.key === 'PageUp') prev();
@@ -105,6 +125,31 @@
     toast = text;
     clearTimeout(toastTimer);
     toastTimer = setTimeout(() => (toast = ''), 2200);
+  }
+
+  let panel = $state<'settings' | 'toc' | null>(null);
+
+  function pick(i: number) {
+    panel = null;
+    go(i);
+  }
+
+  // Coming back to a session mid-way: say so, and offer to start over.
+  let resumedAt = $state<number | null>(null);
+  let resumeTimer: ReturnType<typeof setTimeout> | undefined;
+
+  onMount(() => {
+    if (history.state?.resumed && index !== null) {
+      history.replaceState({ ...history.state, resumed: false }, '');
+      resumedAt = index + 1;
+      resumeTimer = setTimeout(() => (resumedAt = null), 6000);
+    }
+    return () => clearTimeout(resumeTimer);
+  });
+
+  function startOver() {
+    resumedAt = null;
+    restart();
   }
 
   let sheet = $state<{ card: ReadingCard | FinishCard; name: string; caption: string } | null>(null);
@@ -179,16 +224,9 @@
           >
             {#if settings.theme === 'dark'}<Sun size={18} />{:else}<Moon size={18} />{/if}
           </button>
-          {#if fullscreen.supported}
-            <button
-              class="icon"
-              onclick={toggleFullscreen}
-              aria-label={fullscreen.active ? 'Keluar layar penuh' : 'Layar penuh'}
-              title={fullscreen.active ? 'Keluar layar penuh' : 'Layar penuh'}
-            >
-              {#if fullscreen.active}<Minimize size={18} />{:else}<Maximize size={18} />{/if}
-            </button>
-          {/if}
+          <button class="icon" onclick={() => (panel = 'settings')} aria-label="Pengaturan" title="Pengaturan">
+            <Settings size={18} />
+          </button>
         </div>
       </div>
 
@@ -199,11 +237,19 @@
         {/if}
       </div>
 
-      <div class="progress" aria-label="Bacaan {position} dari {total}">
-        <div class="track">
+      <div class="progress">
+        <div class="track" aria-hidden="true">
           <div class="fill" style="width: {(position / total) * 100}%"></div>
         </div>
-        <span class="step"><b>{position}</b> / {total}</span>
+        <button
+          class="step"
+          onclick={() => (panel = 'toc')}
+          aria-label="Bacaan {position} dari {total}. Buka daftar bacaan"
+          title="Daftar bacaan"
+        >
+          <List size={15} />
+          <span><b>{position}</b> / {total}</span>
+        </button>
       </div>
     </header>
 
@@ -287,6 +333,19 @@
       </button>
     </footer>
 
+    {#if resumedAt}
+      <div class="resume" role="status" transition:fade={{ duration: 180 }}>
+        <span>Melanjutkan dari bacaan ke-{resumedAt}</span>
+        <button onclick={startOver}>Mulai dari awal</button>
+      </div>
+    {/if}
+
+    {#if panel === 'toc'}
+      <TocSheet {items} current={index} {counts} visited={furthest} onpick={pick} onclose={() => (panel = null)} />
+    {:else if panel === 'settings'}
+      <SettingsSheet onclose={() => (panel = null)} ontoast={showToast} />
+    {/if}
+
     {#if sheet}
       <ShareSheet {...sheet} onclose={() => (sheet = null)} ontoast={showToast} />
     {/if}
@@ -353,7 +412,7 @@
     white-space: nowrap;
     box-shadow: var(--shadow);
     pointer-events: none;
-    z-index: 11;
+    z-index: 25;
   }
 
   :global([data-theme='dark']) .panel {
@@ -467,10 +526,62 @@
   }
 
   .step {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    height: 30px;
+    margin: -6px -8px -6px 0;
+    padding: 0 8px;
+    border: 0;
+    border-radius: 9px;
+    background: transparent;
+    font: inherit;
     font-size: 0.78rem;
     color: var(--text-faint);
     font-variant-numeric: tabular-nums;
     white-space: nowrap;
+    cursor: pointer;
+  }
+
+  .step:hover {
+    background: var(--accent-soft);
+    color: var(--accent);
+  }
+
+  .resume {
+    position: absolute;
+    left: 50%;
+    bottom: 92px;
+    transform: translateX(-50%);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 5px 5px 5px 16px;
+    border-radius: 999px;
+    background: var(--text);
+    color: var(--surface-solid);
+    font-size: 0.85rem;
+    font-weight: 600;
+    width: max-content;
+    max-width: calc(100% - 24px);
+    box-shadow: var(--shadow);
+    z-index: 9;
+  }
+
+  .resume button {
+    flex: none;
+  }
+
+  .resume button {
+    height: 32px;
+    padding: 0 12px;
+    border: 0;
+    border-radius: 999px;
+    background: var(--accent);
+    color: var(--on-accent);
+    font: inherit;
+    font-size: 0.8rem;
+    cursor: pointer;
   }
 
   .step b {

@@ -1,6 +1,10 @@
 <script lang="ts">
   import { onMount } from 'svelte';
+  import { Bell } from '@lucide/svelte';
   import { startSession } from './router.svelte';
+  import SettingsSheet from './SettingsSheet.svelte';
+
+  let open = $state(false);
 
   const base = import.meta.env.BASE_URL;
   const srcset = (ext: string) =>
@@ -34,7 +38,15 @@
     <!-- Hit areas follow the wave that divides the artwork. -->
     <button class="hit pagi" onclick={() => startSession('pagi')} aria-label="Buka Dzikir Pagi"></button>
     <button class="hit petang" onclick={() => startSession('petang')} aria-label="Buka Dzikir Petang"></button>
+
+    <button class="gear" onclick={() => (open = true)} aria-label="Pengingat & pengaturan" title="Pengingat & pengaturan">
+      <Bell size={20} />
+    </button>
   </div>
+
+  {#if open}
+    <SettingsSheet onclose={() => (open = false)} />
+  {/if}
 </main>
 
 <style>
@@ -101,6 +113,27 @@
 
   .hit:active {
     background: rgb(255 255 255 / 0.12);
+  }
+
+  .gear {
+    position: absolute;
+    top: max(12px, env(safe-area-inset-top));
+    right: 12px;
+    display: grid;
+    place-items: center;
+    width: 42px;
+    height: 42px;
+    border: 0;
+    border-radius: 50%;
+    background: rgb(255 255 255 / 0.22);
+    color: #fff;
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    cursor: pointer;
+  }
+
+  .gear:hover {
+    background: rgb(255 255 255 / 0.34);
   }
 
   .hit:focus-visible {
