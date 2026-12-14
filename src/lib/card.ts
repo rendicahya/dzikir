@@ -1,6 +1,6 @@
 import type { Session } from './types';
 
-/** Draws a portrait share card (1080 wide, 4:5 up to 9:16) and returns it as a PNG. */
+/** Draws a 1080×1920 (9:16, Instagram story) share card and returns it as a PNG. */
 
 export interface ReadingCard {
   kind: 'reading';
@@ -20,9 +20,10 @@ export interface FinishCard {
 }
 
 const W = 1080;
-const H_MIN = 1350;
-const H_MAX = 1920;
+const H = 1920;
 const MARGIN = 56;
+/** Keeps the panel clear of the story's top and bottom overlays (profile bar, reply box). */
+const SAFE_Y = 150;
 const PAD = 68;
 const TEXT_W = W - 2 * MARGIN - 2 * PAD;
 
@@ -253,18 +254,17 @@ export async function renderCard(card: ReadingCard | FinishCard): Promise<Blob> 
   const canvas = document.createElement('canvas');
   const ctx = canvas.getContext('2d')!;
 
-  // Pick the largest type that keeps the card within 9:16.
+  // Pick the largest type that keeps the panel inside the story's safe area.
   let blocks: Block[] = [];
   if (card.kind === 'reading') {
     for (let ar = 62; ar >= 34; ar -= 2) {
       const tr = Math.max(26, Math.min(34, Math.round(ar * 0.58)));
       blocks = readingBlocks(ctx, card, ar, tr);
-      if (sum(blocks) + 2 * (PAD + MARGIN) <= H_MAX) break;
+      if (sum(blocks) + 2 * (PAD + SAFE_Y) <= H) break;
     }
   } else blocks = finishBlocks(ctx, card);
 
   const content = sum(blocks);
-  const H = Math.max(H_MIN, Math.min(H_MAX, content + 2 * (PAD + MARGIN)));
   canvas.width = W;
   canvas.height = H;
 
