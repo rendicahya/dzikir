@@ -25,6 +25,7 @@
   import type { ReadingCard, FinishCard } from './card';
   import Counter from './Counter.svelte';
   import AudioPlayer from './AudioPlayer.svelte';
+  import Scene from './Scene.svelte';
   import { readings, sessionLabel } from './data';
   import { navigate, goHome, startSession } from './router.svelte';
   import { settings, zoomIn, zoomOut, toggleTheme, buzz, SCALE_MIN, SCALE_MAX } from './settings.svelte';
@@ -180,15 +181,9 @@
 <svelte:window {onkeydown} />
 
 <div class="reader" data-session={session} style="--scale: {settings.scale}">
-  <picture class="bg" aria-hidden="true">
-    <source type="image/avif" srcset="{base}img/{session}-480.avif 480w, {base}img/{session}-941.avif 941w" sizes="100vw" />
-    <img
-      src="{base}img/{session}-941.webp"
-      srcset="{base}img/{session}-480.webp 480w, {base}img/{session}-941.webp 941w"
-      sizes="100vw"
-      alt=""
-    />
-  </picture>
+  <div class="bg {session}" aria-hidden="true">
+    <div class="stage"><Scene kind={session} /></div>
+  </div>
 
   <article class="panel">
     <header class="head">
@@ -383,17 +378,28 @@
       max(10px, env(safe-area-inset-bottom)) max(10px, env(safe-area-inset-left));
   }
 
-  .bg,
-  .bg img {
+  .bg {
     position: absolute;
     inset: 0;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    object-position: center bottom;
+    overflow: hidden;
   }
 
-  :global([data-theme='dark']) .bg img {
+  .bg.pagi {
+    background: linear-gradient(#4fb1e6 0%, #96d4f0 38%, #e9f3e0 66%, #fde9a8 100%);
+  }
+
+  .bg.petang {
+    background: linear-gradient(#4a2e78 0%, #8a4a8e 34%, #df6d86 66%, #f7a35c 100%);
+  }
+
+  /* The landscape sits along the bottom; the sky gradient fills the rest. */
+  .stage {
+    position: absolute;
+    inset: auto 0 0;
+    height: 55%;
+  }
+
+  :global([data-theme='dark']) .bg {
     filter: brightness(0.45) saturate(0.85);
   }
 

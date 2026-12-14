@@ -58,6 +58,51 @@ function setSpacing(ctx: Ctx, px: number) {
   if ('letterSpacing' in ctx) (ctx as Ctx & { letterSpacing: string }).letterSpacing = `${px}px`;
 }
 
+const SKY: Record<Session, [number, string][]> = {
+  pagi: [[0, '#4fb1e6'], [0.38, '#96d4f0'], [0.66, '#e9f3e0'], [1, '#fde9a8']],
+  petang: [[0, '#4a2e78'], [0.34, '#8a4a8e'], [0.66, '#df6d86'], [1, '#f7a35c']],
+};
+
+/** Scene snapshot size: full card width at the scene's 400×260 aspect. */
+const SCENE_H = Math.round((W * 260) / 400);
+
+const STYLE_PROPS = [
+  'fill',
+  'fill-opacity',
+  'stroke',
+  'stroke-width',
+  'stroke-linecap',
+  'stroke-linejoin',
+  'opacity',
+  'transform',
+  'transform-origin',
+  'transform-box',
+];
+
+/**
+ * Freezes the reader's animated landscape as it is right now: its styles live in a
+ * scoped stylesheet, so each element's computed look (animated transforms included)
+ * is copied inline before the SVG is turned into an image.
+ */
+function sceneImage(): Promise<HTMLImageElement | null> {
+  const live = document.querySelector<SVGSVGElement>('.reader svg.scene');
+  if (!live) return Promise.resolve(null);
+  const copy = live.cloneNode(true) as SVGSVGElement;
+  const from = [live, ...live.querySelectorAll('*')];
+  const to = [copy, ...copy.querySelectorAll('*')] as SVGElement[];
+  from.forEach((el, i) => {
+    const cs = getComputedStyle(el);
+    for (const p of STYLE_PROPS) to[i].style.setProperty(p, cs.getPropertyValue(p));
+    to[i].style.setProperty('animation', 'none');
+  });
+  copy.setAttribute('xmlns', 'http://www.w3.org/2000/svg');
+  copy.setAttribute('width', String(W));
+  copy.setAttribute('height', String(SCENE_H));
+  copy.style.removeProperty('transform');
+  const xml = new XMLSerializer().serializeToString(copy);
+  return loadImage(`data:image/svg+xml;charset=utf-8,${encodeURIComponent(xml)}`);
+}
+
 function loadImage(src: string): Promise<HTMLImageElement | null> {
   return new Promise((resolve) => {
     const img = new Image();
@@ -203,8 +248,7 @@ function finishBlocks(ctx: Ctx, c: FinishCard): Block[] {
 const sum = (blocks: Block[]) => blocks.reduce((h, b) => h + b.height, 0);
 
 export async function renderCard(card: ReadingCard | FinishCard): Promise<Blob> {
-  const base = import.meta.env.BASE_URL;
-  const [bg] = await Promise.all([loadImage(`${base}img/${card.session}-941.webp`), ready()]);
+  const [scene] = await Promise.all([sceneImage(), ready()]);
 
   const canvas = document.createElement('canvas');
   const ctx = canvas.getContext('2d')!;
@@ -224,13 +268,12 @@ export async function renderCard(card: ReadingCard | FinishCard): Promise<Blob> 
   canvas.width = W;
   canvas.height = H;
 
-  // Background: the session illustration, cover-fitted and anchored to the bottom.
-  ctx.fillStyle = card.session === 'pagi' ? '#3fb8f0' : '#5d3a9b';
+  // Background: the session's sky, with the landscape along the bottom.
+  const sky = ctx.createLinearGradient(0, 0, 0, H);
+  for (const [at, color] of SKY[card.session]) sky.addColorStop(at, color);
+  ctx.fillStyle = sky;
   ctx.fillRect(0, 0, W, H);
-  if (bg) {
-    const s = Math.max(W / bg.width, H / bg.height);
-    ctx.drawImage(bg, (W - bg.width * s) / 2, H - bg.height * s, bg.width * s, bg.height * s);
-  }
+  if (scene) ctx.drawImage(scene, 0, H - SCENE_H, W, SCENE_H);
 
   // Panel, vertically centred.
   const panelH = content + 2 * PAD;

@@ -53,7 +53,7 @@ Tipe TypeScript-nya ada di `src/lib/types.ts`.
 
 ## Gambar
 
-Gambar sumber ada di `design/`. Jalankan `npm run images` untuk menghasilkan versi AVIF/WebP responsif di `public/img/` serta ikon PNG dari `public/favicon.svg`.
+Pemandangan di beranda, latar halaman bacaan, dan kartu bagikan semuanya digambar dengan SVG beranimasi di `src/lib/Scene.svelte`, tanpa file gambar. Jalankan `npm run images` untuk membuat ulang ikon PNG dari `public/favicon.svg`.
 
 ## Audio
 
