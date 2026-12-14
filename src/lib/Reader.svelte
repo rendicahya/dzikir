@@ -200,10 +200,10 @@
             {/if}
 
             {#if current.benefit}
-              <aside class="callout">
+              <section class="dalil">
                 <h2>Keutamaan</h2>
                 <p>{current.benefit}</p>
-              </aside>
+              </section>
             {/if}
 
             <figure class="dalil">
@@ -514,7 +514,7 @@
     padding: 0;
   }
 
-  .dalil blockquote p {
+  .dalil p {
     margin: 0 0 0.75em;
     font-size: calc(0.92rem * (0.55 + 0.45 * var(--scale)));
     line-height: 1.75;
