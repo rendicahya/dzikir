@@ -8,7 +8,7 @@ Web app (Svelte 5 + Vite, frontend-only) untuk membaca dzikir pagi dan petang.
 - Pindah halaman dengan tombol, swipe, atau tombol panah keyboard
 - Penghitung untuk bacaan yang diulang: tombol Berikutnya/swipe menambah hitungan dulu sampai target, baru pindah ke bacaan berikutnya
 - Teks Arab dengan font Mushaf Standar Indonesia (LPMQ), transliterasi, arti, serta teks hadits/ayat sumbernya
-- Audio murattal untuk bacaan ayat Al-Qur'an
+- Audio untuk hampir semua bacaan: murattal ayat Al-Qur'an dan rekaman dzikir Hisnul Muslim
 - Bagikan bacaan sebagai kartu gambar 9:16 (1080×1920) yang pas untuk Instagram Story, termasuk kartu "selesai" setelah dzikir rampung
 - Melanjutkan otomatis dari bacaan dan hitungan terakhir saat sesi dibuka lagi (berlaku 10 jam), dengan pilihan mulai dari awal
 - Daftar bacaan (ketuk penunjuk "3 / 20") untuk melompat ke bacaan mana pun, lengkap dengan status selesai dan hitungan
@@ -57,7 +57,11 @@ Pemandangan di beranda, latar halaman bacaan, dan kartu bagikan semuanya digamba
 
 ## Audio
 
-Bacaan ayat Al-Qur'an (ta'awudz, Ayat Kursi, Al-Ikhlas, Al-Falaq, An-Nas) memiliki audio murattal Mishary Rashid Alafasy (64 kbps) dari [everyayah.com](https://everyayah.com), disimpan per ayat di `public/audio/`. Jalankan `npm run audio` untuk mengunduh ulang file yang belum ada.
+- Bacaan ayat Al-Qur'an (ta'awudz, Ayat Kursi, Al-Ikhlas, Al-Falaq, An-Nas): murattal Mishary Rashid Alafasy (64 kbps) dari [everyayah.com](https://everyayah.com), disimpan per ayat.
+- Dzikir dan doa lainnya: audio Hisnul Muslim dari [hisnmuslim.com](https://www.hisnmuslim.com) (file `hm*.mp3`). Keterangan lisan di akhir rekaman ("tiga kali", "jika sore membaca …") dipotong agar audio sama dengan teks.
+- Belum ada audio untuk *Amsainaa wa Amsal Mulku* dan *Amsainaa 'alaa Fithratil Islam* (rekaman hanya berisi lafal pagi), juga untuk *Yaa Hayyu Yaa Qoyyum* (rekaman tidak memuat kata "abadan").
+
+Semua file ada di `public/audio/`. Jalankan `npm run audio` untuk mengunduh ulang file yang belum ada (klip Hisnul Muslim butuh `ffmpeg`).
 
 ## PWA
 
