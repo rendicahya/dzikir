@@ -148,7 +148,7 @@
     place-items: center;
     width: 48px;
     height: 48px;
-    margin: 0 auto 18px;
+    margin: 0 0 18px auto;
   }
 
   .ring {

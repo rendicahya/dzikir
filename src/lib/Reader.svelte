@@ -13,7 +13,8 @@
     RotateCcw,
     Share2,
   } from '@lucide/svelte';
-  import { share } from './share';
+  import ShareSheet from './ShareSheet.svelte';
+  import type { ReadingCard, FinishCard } from './card';
   import Counter from './Counter.svelte';
   import AudioPlayer from './AudioPlayer.svelte';
   import { readings, sessionLabel } from './data';
@@ -78,7 +79,7 @@
   }
 
   function onkeydown(e: KeyboardEvent) {
-    if (e.altKey || e.ctrlKey || e.metaKey) return;
+    if (sheet || e.altKey || e.ctrlKey || e.metaKey) return;
     const onButton = (e.target as HTMLElement).closest('button');
     if (e.key === 'ArrowRight' || e.key === 'PageDown') advance();
     else if (e.key === 'ArrowLeft' || e.key === 'PageUp') prev();
@@ -106,25 +107,23 @@
     toastTimer = setTimeout(() => (toast = ''), 2200);
   }
 
-  /** Shares the reading on screen, or the whole session once it is finished. */
-  async function shareCurrent() {
+  let sheet = $state<{ card: ReadingCard | FinishCard; name: string; caption: string } | null>(null);
+
+  /** Opens a share card for the reading on screen, or for the finished session. */
+  function shareCurrent() {
     const appUrl = location.origin + base;
-    const data = current
+    const label = sessionLabel[session];
+    sheet = current
       ? {
-          title: `${current.title} · ${sessionLabel[session]}`,
-          text: [current.title, current.arabic, current.latin, `Artinya: ${current.translation}`, `(${current.source})`].join(
-            '\n\n',
-          ),
-          url: location.href,
+          card: { kind: 'reading', session, label, ...current },
+          name: `${session}-${index! + 1}`,
+          caption: `${current.title} · ${label}\n${appUrl}`,
         }
       : {
-          title: sessionLabel[session],
-          text: `Alhamdulillah, ${sessionLabel[session].toLowerCase()} sudah selesai dibaca. Yuk, baca dzikir pagi dan petang bersama:`,
-          url: appUrl,
+          card: { kind: 'finish', session, label },
+          name: `${session}-selesai`,
+          caption: `Alhamdulillah, ${label.toLowerCase()} sudah selesai dibaca. Yuk, baca dzikir pagi dan petang bersama:\n${appUrl}`,
         };
-    const result = await share(data);
-    if (result === 'copied') showToast('Tautan disalin');
-    else if (result === 'failed') showToast('Gagal membagikan');
   }
 
   const isShort = $derived(current ? current.arabic.length < 110 : false);
@@ -288,6 +287,10 @@
       </button>
     </footer>
 
+    {#if sheet}
+      <ShareSheet {...sheet} onclose={() => (sheet = null)} ontoast={showToast} />
+    {/if}
+
     {#if toast}
       <div class="toast" role="status" transition:fade={{ duration: 180 }}>{toast}</div>
     {/if}
@@ -350,6 +353,7 @@
     white-space: nowrap;
     box-shadow: var(--shadow);
     pointer-events: none;
+    z-index: 11;
   }
 
   :global([data-theme='dark']) .panel {

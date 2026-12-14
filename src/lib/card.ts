@@ -1,0 +1,257 @@
+import type { Session } from './types';
+
+/** Draws a portrait share card (1080 wide, 4:5 up to 9:16) and returns it as a PNG. */
+
+export interface ReadingCard {
+  kind: 'reading';
+  session: Session;
+  label: string;
+  title: string;
+  repeatLabel: string;
+  arabic: string;
+  translation: string;
+  source: string;
+}
+
+export interface FinishCard {
+  kind: 'finish';
+  session: Session;
+  label: string;
+}
+
+const W = 1080;
+const H_MIN = 1350;
+const H_MAX = 1920;
+const MARGIN = 56;
+const PAD = 68;
+const TEXT_W = W - 2 * MARGIN - 2 * PAD;
+
+const UI = '"Plus Jakarta Sans Variable", system-ui, sans-serif';
+const AR = '"LPMQ Isep Misbah", "Scheherazade New", "Amiri", serif';
+
+const ACCENT: Record<Session, string> = { pagi: '#1b6a60', petang: '#8e3a2c' };
+const SOFT: Record<Session, string> = { pagi: 'rgba(27,106,96,0.1)', petang: 'rgba(142,58,44,0.09)' };
+const TEXT = '#1f2422';
+const MUTED = '#5d6662';
+const FAINT = '#8a918d';
+const LINE = 'rgba(60,50,30,0.13)';
+
+const ALHAMDULILLAH = 'اَلْحَمْدُ لِلّٰهِ رَبِّ الْعَالَمِيْنَ';
+
+type Ctx = CanvasRenderingContext2D;
+
+function wrap(ctx: Ctx, text: string, width: number): string[] {
+  const lines: string[] = [];
+  let line = '';
+  for (const word of text.split(/\s+/)) {
+    const test = line ? `${line} ${word}` : word;
+    if (line && ctx.measureText(test).width > width) {
+      lines.push(line);
+      line = word;
+    } else line = test;
+  }
+  if (line) lines.push(line);
+  return lines;
+}
+
+function setSpacing(ctx: Ctx, px: number) {
+  if ('letterSpacing' in ctx) (ctx as Ctx & { letterSpacing: string }).letterSpacing = `${px}px`;
+}
+
+function loadImage(src: string): Promise<HTMLImageElement | null> {
+  return new Promise((resolve) => {
+    const img = new Image();
+    img.onload = () => resolve(img);
+    img.onerror = () => resolve(null);
+    img.src = src;
+  });
+}
+
+async function ready() {
+  await Promise.all([
+    document.fonts.load(`48px ${AR}`, ALHAMDULILLAH),
+    document.fonts.load(`700 48px ${UI}`),
+    document.fonts.load(`500 48px ${UI}`),
+    document.fonts.load(`italic 400 48px ${UI}`),
+  ]).catch(() => {});
+}
+
+interface Block {
+  height: number;
+  draw: (ctx: Ctx, x: number, y: number) => void;
+}
+
+const gap = (height: number): Block => ({ height, draw: () => {} });
+
+function textBlock(ctx: Ctx, text: string, font: string, color: string, lh: number, opts: { rtl?: boolean; spacing?: number; align?: CanvasTextAlign } = {}): Block {
+  ctx.font = font;
+  setSpacing(ctx, opts.spacing ?? 0);
+  ctx.direction = opts.rtl ? 'rtl' : 'ltr';
+  const lines = wrap(ctx, text, TEXT_W);
+  return {
+    height: lines.length * lh,
+    draw(ctx, x, y) {
+      ctx.font = font;
+      setSpacing(ctx, opts.spacing ?? 0);
+      ctx.direction = opts.rtl ? 'rtl' : 'ltr';
+      ctx.fillStyle = color;
+      ctx.textBaseline = 'middle';
+      const align = opts.align ?? 'center';
+      ctx.textAlign = align;
+      const tx = align === 'center' ? x + TEXT_W / 2 : align === 'right' ? x + TEXT_W : x;
+      lines.forEach((l, i) => ctx.fillText(l, tx, y + lh * (i + 0.5)));
+      setSpacing(ctx, 0);
+      ctx.direction = 'ltr';
+    },
+  };
+}
+
+function rule(): Block {
+  return {
+    height: 2,
+    draw(ctx, x, y) {
+      ctx.fillStyle = LINE;
+      ctx.fillRect(x + TEXT_W / 2 - 60, y, 120, 2);
+    },
+  };
+}
+
+function pill(ctx: Ctx, text: string, session: Session): Block {
+  const font = `600 26px ${UI}`;
+  ctx.font = font;
+  const w = ctx.measureText(text).width + 48;
+  return {
+    height: 50,
+    draw(ctx, x, y) {
+      const px = x + (TEXT_W - w) / 2;
+      ctx.fillStyle = SOFT[session];
+      ctx.beginPath();
+      ctx.roundRect(px, y, w, 50, 25);
+      ctx.fill();
+      ctx.font = font;
+      ctx.fillStyle = ACCENT[session];
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText(text, px + w / 2, y + 26);
+    },
+  };
+}
+
+function eyebrow(ctx: Ctx, text: string, session: Session): Block {
+  return textBlock(ctx, text.toUpperCase(), `700 25px ${UI}`, ACCENT[session], 32, { spacing: 4 });
+}
+
+function footer(ctx: Ctx, session: Session): Block[] {
+  const host = location.host + import.meta.env.BASE_URL.replace(/\/$/, '');
+  return [
+    gap(48),
+    {
+      height: 2,
+      draw(ctx, x, y) {
+        ctx.fillStyle = LINE;
+        ctx.fillRect(x, y, TEXT_W, 2);
+      },
+    },
+    gap(30),
+    textBlock(ctx, `Baca dzikir pagi & petang di ${host}`, `600 25px ${UI}`, ACCENT[session], 34),
+  ];
+}
+
+function readingBlocks(ctx: Ctx, c: ReadingCard, ar: number, tr: number): Block[] {
+  return [
+    eyebrow(ctx, c.label, c.session),
+    gap(18),
+    textBlock(ctx, c.title, `700 50px ${UI}`, TEXT, 62),
+    gap(20),
+    pill(ctx, c.repeatLabel, c.session),
+    gap(44),
+    textBlock(ctx, c.arabic, `${ar}px ${AR}`, TEXT, ar * 2, { rtl: true }),
+    gap(36),
+    rule(),
+    gap(36),
+    textBlock(ctx, c.translation, `500 ${tr}px ${UI}`, MUTED, tr * 1.55),
+    gap(22),
+    textBlock(ctx, `— ${c.source}`, `500 24px ${UI}`, FAINT, 32),
+    ...footer(ctx, c.session),
+  ];
+}
+
+function finishBlocks(ctx: Ctx, c: FinishCard): Block[] {
+  const date = new Intl.DateTimeFormat('id-ID', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }).format(
+    new Date(),
+  );
+  return [
+    eyebrow(ctx, c.label, c.session),
+    gap(60),
+    textBlock(ctx, ALHAMDULILLAH, `84px ${AR}`, ACCENT[c.session], 170, { rtl: true }),
+    gap(40),
+    textBlock(ctx, `${c.label} telah selesai dibaca.`, `700 46px ${UI}`, TEXT, 60),
+    gap(18),
+    textBlock(ctx, date, `500 28px ${UI}`, FAINT, 40),
+    gap(40),
+    textBlock(
+      ctx,
+      `Semoga Allah menerima amal ibadah kita dan menjaga kita hingga ${c.session === 'pagi' ? 'petang' : 'pagi'} nanti.`,
+      `500 32px ${UI}`,
+      MUTED,
+      50,
+    ),
+    ...footer(ctx, c.session),
+  ];
+}
+
+const sum = (blocks: Block[]) => blocks.reduce((h, b) => h + b.height, 0);
+
+export async function renderCard(card: ReadingCard | FinishCard): Promise<Blob> {
+  const base = import.meta.env.BASE_URL;
+  const [bg] = await Promise.all([loadImage(`${base}img/${card.session}-941.webp`), ready()]);
+
+  const canvas = document.createElement('canvas');
+  const ctx = canvas.getContext('2d')!;
+
+  // Pick the largest type that keeps the card within 9:16.
+  let blocks: Block[] = [];
+  if (card.kind === 'reading') {
+    for (let ar = 62; ar >= 34; ar -= 2) {
+      const tr = Math.max(26, Math.min(34, Math.round(ar * 0.58)));
+      blocks = readingBlocks(ctx, card, ar, tr);
+      if (sum(blocks) + 2 * (PAD + MARGIN) <= H_MAX) break;
+    }
+  } else blocks = finishBlocks(ctx, card);
+
+  const content = sum(blocks);
+  const H = Math.max(H_MIN, Math.min(H_MAX, content + 2 * (PAD + MARGIN)));
+  canvas.width = W;
+  canvas.height = H;
+
+  // Background: the session illustration, cover-fitted and anchored to the bottom.
+  ctx.fillStyle = card.session === 'pagi' ? '#3fb8f0' : '#5d3a9b';
+  ctx.fillRect(0, 0, W, H);
+  if (bg) {
+    const s = Math.max(W / bg.width, H / bg.height);
+    ctx.drawImage(bg, (W - bg.width * s) / 2, H - bg.height * s, bg.width * s, bg.height * s);
+  }
+
+  // Panel, vertically centred.
+  const panelH = content + 2 * PAD;
+  const py = Math.max(MARGIN, (H - panelH) / 2);
+  ctx.save();
+  ctx.shadowColor = 'rgba(20,30,25,0.35)';
+  ctx.shadowBlur = 60;
+  ctx.shadowOffsetY = 18;
+  ctx.fillStyle = 'rgba(255,252,246,0.96)';
+  ctx.beginPath();
+  ctx.roundRect(MARGIN, py, W - 2 * MARGIN, panelH, 44);
+  ctx.fill();
+  ctx.restore();
+
+  let y = py + PAD;
+  for (const b of blocks) {
+    b.draw(ctx, MARGIN + PAD, y);
+    y += b.height;
+  }
+
+  return new Promise((resolve, reject) =>
+    canvas.toBlob((b) => (b ? resolve(b) : reject(new Error('toBlob failed'))), 'image/png'),
+  );
+}
