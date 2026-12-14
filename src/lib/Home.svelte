@@ -1,6 +1,6 @@
 <script lang="ts">
   import { onMount } from 'svelte';
-  import { Bell } from '@lucide/svelte';
+  import { Settings } from '@lucide/svelte';
   import { startSession } from './router.svelte';
   import SettingsSheet from './SettingsSheet.svelte';
 
@@ -39,8 +39,8 @@
     <button class="hit pagi" onclick={() => startSession('pagi')} aria-label="Buka Dzikir Pagi"></button>
     <button class="hit petang" onclick={() => startSession('petang')} aria-label="Buka Dzikir Petang"></button>
 
-    <button class="gear" onclick={() => (open = true)} aria-label="Pengingat & pengaturan" title="Pengingat & pengaturan">
-      <Bell size={20} />
+    <button class="gear" onclick={() => (open = true)} aria-label="Pengaturan" title="Pengaturan">
+      <Settings size={20} />
     </button>
   </div>
 
