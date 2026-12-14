@@ -12,7 +12,10 @@
     Share2,
     Settings,
     List,
+    Maximize,
+    Minimize,
   } from '@lucide/svelte';
+  import { fullscreen, toggleFullscreen } from './fullscreen.svelte';
   import { onMount } from 'svelte';
   import SettingsSheet from './SettingsSheet.svelte';
   import TocSheet from './TocSheet.svelte';
@@ -193,7 +196,11 @@
         <button class="icon" onclick={goHome} aria-label="Beranda" title="Beranda">
           <House size={18} />
         </button>
-        <span class="eyebrow">{sessionLabel[session]}</span>
+        <span class="eyebrow" title={sessionLabel[session]}
+          ><span class="eyebrow-full">{sessionLabel[session]}</span><span class="eyebrow-short"
+            >{session === 'pagi' ? 'Pagi' : 'Petang'}</span
+          ></span
+        >
         <div class="tools">
           <button class="icon" onclick={shareCurrent} aria-label="Bagikan" title="Bagikan">
             <Share2 size={18} />
@@ -224,6 +231,16 @@
           >
             {#if settings.theme === 'dark'}<Sun size={18} />{:else}<Moon size={18} />{/if}
           </button>
+          {#if fullscreen.supported}
+            <button
+              class="icon"
+              onclick={toggleFullscreen}
+              aria-label={fullscreen.active ? 'Keluar dari layar penuh' : 'Layar penuh'}
+              title={fullscreen.active ? 'Keluar dari layar penuh' : 'Layar penuh'}
+            >
+              {#if fullscreen.active}<Minimize size={18} />{:else}<Maximize size={18} />{/if}
+            </button>
+          {/if}
           <button class="icon" onclick={() => (panel = 'settings')} aria-label="Pengaturan" title="Pengaturan">
             <Settings size={18} />
           </button>
@@ -443,6 +460,19 @@
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
+  }
+
+  .eyebrow-short {
+    display: none;
+  }
+
+  @media (max-width: 400px) {
+    .eyebrow-full {
+      display: none;
+    }
+    .eyebrow-short {
+      display: inline;
+    }
   }
 
   .tools {
@@ -830,9 +860,15 @@
     .nav:not(.primary) span {
       display: none;
     }
+  }
+
+  @media (max-width: 440px) {
+    .tools {
+      gap: 0;
+    }
     .tools .icon,
     .toolbar > .icon {
-      width: 36px;
+      width: 34px;
     }
   }
 
