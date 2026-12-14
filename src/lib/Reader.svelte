@@ -1,0 +1,641 @@
+<script lang="ts">
+  import { fly, fade } from 'svelte/transition';
+  import {
+    House,
+    ChevronLeft,
+    ChevronRight,
+    ZoomIn,
+    ZoomOut,
+    Sun,
+    Moon,
+    Maximize,
+    Minimize,
+    RotateCcw,
+  } from '@lucide/svelte';
+  import Counter from './Counter.svelte';
+  import { readings, sessionLabel } from './data';
+  import { navigate, goHome, startSession } from './router.svelte';
+  import { settings, zoomIn, zoomOut, toggleTheme, SCALE_MIN, SCALE_MAX } from './settings.svelte';
+  import { fullscreen, toggleFullscreen } from './fullscreen.svelte';
+  import { swipe } from './swipe';
+  import type { Session } from './types';
+
+  interface Props {
+    session: Session;
+    /** 0-based reading index, or `null` for the completion screen. */
+    index: number | null;
+  }
+
+  let { session, index }: Props = $props();
+
+  const items = $derived(readings[session]);
+  const total = $derived(items.length);
+  const done = $derived(index === null || index >= total);
+  const current = $derived(done ? null : items[index!]);
+  const position = $derived(done ? total : index! + 1);
+  const other: Session = $derived(session === 'pagi' ? 'petang' : 'pagi');
+
+  // Repetition counts for this sitting, keyed by reading id.
+  let counts = $state<Record<number, number>>({});
+  const count = $derived(current ? (counts[current.id] ?? 0) : 0);
+
+  // Slide direction for the page transition: 1 = forward, -1 = back.
+  let direction = $state(1);
+  let scroller: HTMLElement | undefined = $state();
+
+  function go(to: number | null) {
+    const from = index ?? total;
+    direction = (to ?? total) >= from ? 1 : -1;
+    navigate({ session, index: to !== null && to >= total ? null : to }, { replace: true });
+    scroller?.scrollTo({ top: 0 });
+  }
+
+  const next = () => !done && go(index! + 1);
+  const prev = () => (done ? go(total - 1) : index! > 0 && go(index! - 1));
+
+  function increment() {
+    if (!current) return;
+    const n = Math.min(count + 1, current.repeat);
+    counts[current.id] = n;
+    if (n === current.repeat) navigator.vibrate?.(n > 1 ? [18, 60, 18] : 12);
+    else navigator.vibrate?.(8);
+  }
+
+  const resetCount = () => current && (counts[current.id] = 0);
+
+  /** Swipe-left / space: count first, then move on once the target is reached. */
+  function advance() {
+    if (current && current.repeat > 1 && count < current.repeat) increment();
+    else next();
+  }
+
+  function restart() {
+    counts = {};
+    go(0);
+  }
+
+  function onkeydown(e: KeyboardEvent) {
+    if (e.altKey || e.ctrlKey || e.metaKey) return;
+    const onButton = (e.target as HTMLElement).closest('button');
+    if (e.key === 'ArrowRight' || e.key === 'PageDown') next();
+    else if (e.key === 'ArrowLeft' || e.key === 'PageUp') prev();
+    else if ((e.key === ' ' || e.key === 'Enter') && !onButton) {
+      e.preventDefault();
+      advance();
+    } else return;
+  }
+
+  // Keep the browser chrome in tune with the session.
+  $effect(() => {
+    const meta = document.querySelector<HTMLMetaElement>('meta[name="theme-color"]');
+    const color = settings.theme === 'dark' ? '#131717' : session === 'pagi' ? '#3fb8f0' : '#5d3a9b';
+    meta?.setAttribute('content', color);
+  });
+
+  const base = import.meta.env.BASE_URL;
+  const isShort = $derived(current ? current.arabic.length < 110 : false);
+</script>
+
+<svelte:window {onkeydown} />
+
+<div class="reader" data-session={session} style="--scale: {settings.scale}">
+  <picture class="bg" aria-hidden="true">
+    <source type="image/avif" srcset="{base}img/{session}-480.avif 480w, {base}img/{session}-941.avif 941w" sizes="100vw" />
+    <img
+      src="{base}img/{session}-941.webp"
+      srcset="{base}img/{session}-480.webp 480w, {base}img/{session}-941.webp 941w"
+      sizes="100vw"
+      alt=""
+    />
+  </picture>
+
+  <article class="panel">
+    <header class="head">
+      <div class="toolbar">
+        <button class="icon" onclick={goHome} aria-label="Beranda" title="Beranda">
+          <House size={18} />
+        </button>
+        <span class="eyebrow">{sessionLabel[session]}</span>
+        <div class="tools">
+          <button
+            class="icon"
+            onclick={zoomOut}
+            disabled={settings.scale <= SCALE_MIN}
+            aria-label="Perkecil tulisan"
+            title="Perkecil tulisan"
+          >
+            <ZoomOut size={18} />
+          </button>
+          <button
+            class="icon"
+            onclick={zoomIn}
+            disabled={settings.scale >= SCALE_MAX}
+            aria-label="Perbesar tulisan"
+            title="Perbesar tulisan"
+          >
+            <ZoomIn size={18} />
+          </button>
+          <button
+            class="icon"
+            onclick={toggleTheme}
+            aria-label={settings.theme === 'dark' ? 'Mode terang' : 'Mode gelap'}
+            title={settings.theme === 'dark' ? 'Mode terang' : 'Mode gelap'}
+          >
+            {#if settings.theme === 'dark'}<Sun size={18} />{:else}<Moon size={18} />{/if}
+          </button>
+          {#if fullscreen.supported}
+            <button
+              class="icon"
+              onclick={toggleFullscreen}
+              aria-label={fullscreen.active ? 'Keluar layar penuh' : 'Layar penuh'}
+              title={fullscreen.active ? 'Keluar layar penuh' : 'Layar penuh'}
+            >
+              {#if fullscreen.active}<Minimize size={18} />{:else}<Maximize size={18} />{/if}
+            </button>
+          {/if}
+        </div>
+      </div>
+
+      <div class="titleblock">
+        <h1>{current ? current.title : 'Alhamdulillah'}</h1>
+        {#if current}
+          <span class="repeat">{current.repeatLabel}</span>
+        {/if}
+      </div>
+
+      <div class="progress" aria-label="Bacaan {position} dari {total}">
+        <div class="track">
+          <div class="fill" style="width: {(position / total) * 100}%"></div>
+        </div>
+        <span class="step"><b>{position}</b> / {total}</span>
+      </div>
+    </header>
+
+    <div class="scroller" bind:this={scroller} use:swipe={{ onleft: advance, onright: prev }}>
+      {#key index}
+        <div class="page" in:fly={{ x: 36 * direction, duration: 280, opacity: 0 }}>
+          {#if current}
+            <p class="arabic" class:short={isShort} lang="ar" dir="rtl">{current.arabic}</p>
+
+            <section class="block">
+              <h2>Transliterasi</h2>
+              <p class="latin">{current.latin}</p>
+            </section>
+
+            <section class="block">
+              <h2>Artinya</h2>
+              <p class="translation">{current.translation}</p>
+            </section>
+
+            {#if current.note}
+              <aside class="callout note">
+                <h2>Catatan</h2>
+                <p>{current.note}</p>
+              </aside>
+            {/if}
+
+            {#if current.benefit}
+              <aside class="callout">
+                <h2>Keutamaan</h2>
+                <p>{current.benefit}</p>
+              </aside>
+            {/if}
+
+            <p class="source">{current.source}</p>
+          {:else}
+            <div class="finish" in:fade={{ duration: 300 }}>
+              <p class="arabic short" lang="ar" dir="rtl">اَلْحَمْدُ لِلّٰهِ رَبِّ الْعَالَمِيْنَ</p>
+              <p class="finish-text">
+                {sessionLabel[session]} telah selesai dibaca. Semoga Allah menerima amal ibadah kita dan menjaga kita hingga
+                {session === 'pagi' ? 'petang' : 'pagi'} nanti.
+              </p>
+              <div class="finish-actions">
+                <button class="btn primary" onclick={goHome}><House size={17} /> Kembali ke beranda</button>
+                <button class="btn" onclick={restart}><RotateCcw size={17} /> Ulangi dari awal</button>
+                <button class="btn ghost" onclick={() => startSession(other)}>Buka {sessionLabel[other]}</button>
+              </div>
+            </div>
+          {/if}
+        </div>
+      {/key}
+    </div>
+
+    <footer class="foot">
+      <button class="nav" onclick={prev} disabled={index === 0} aria-label="Bacaan sebelumnya">
+        <ChevronLeft size={20} />
+        <span>Sebelumnya</span>
+      </button>
+
+      <div class="center">
+        {#if current && current.repeat > 1}
+          <Counter {count} target={current.repeat} onincrement={increment} onreset={resetCount} />
+        {/if}
+      </div>
+
+      <button class="nav primary" onclick={next} disabled={done} aria-label="Bacaan berikutnya">
+        <span>{index === total - 1 ? 'Selesai' : 'Berikutnya'}</span>
+        <ChevronRight size={20} />
+      </button>
+    </footer>
+  </article>
+</div>
+
+<style>
+  .reader {
+    position: fixed;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    padding: max(10px, env(safe-area-inset-top)) max(10px, env(safe-area-inset-right))
+      max(10px, env(safe-area-inset-bottom)) max(10px, env(safe-area-inset-left));
+  }
+
+  .bg,
+  .bg img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center bottom;
+  }
+
+  :global([data-theme='dark']) .bg img {
+    filter: brightness(0.45) saturate(0.85);
+  }
+
+  /* ───── Panel ───── */
+
+  .panel {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    width: min(100%, 760px);
+    height: 100%;
+    max-height: 980px;
+    background: var(--surface);
+    border: 1px solid rgb(255 255 255 / 0.4);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow);
+    backdrop-filter: blur(14px) saturate(1.2);
+    -webkit-backdrop-filter: blur(14px) saturate(1.2);
+    overflow: hidden;
+  }
+
+  :global([data-theme='dark']) .panel {
+    border-color: rgb(255 255 255 / 0.06);
+  }
+
+  /* ───── Header ───── */
+
+  .head {
+    padding: 10px 14px 14px;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .toolbar {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .eyebrow {
+    flex: 1;
+    min-width: 0;
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--accent);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .tools {
+    display: flex;
+    gap: 2px;
+  }
+
+  .icon {
+    display: grid;
+    place-items: center;
+    width: 38px;
+    height: 38px;
+    border: 0;
+    border-radius: 11px;
+    background: transparent;
+    color: var(--text-muted);
+    cursor: pointer;
+    transition:
+      background-color 0.15s,
+      color 0.15s;
+  }
+
+  .icon:hover:not(:disabled) {
+    background: var(--accent-soft);
+    color: var(--accent);
+  }
+
+  .icon:disabled {
+    opacity: 0.35;
+    cursor: default;
+  }
+
+  .titleblock {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    column-gap: 12px;
+    row-gap: 4px;
+    margin: 6px 4px 12px;
+  }
+
+  h1 {
+    margin: 0;
+    font-size: clamp(1.25rem, 1.05rem + 0.9vw, 1.6rem);
+    line-height: 1.2;
+    font-weight: 700;
+    letter-spacing: -0.015em;
+    text-wrap: balance;
+  }
+
+  .repeat {
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--accent);
+    background: var(--accent-soft);
+    padding: 3px 10px;
+    border-radius: 999px;
+    white-space: nowrap;
+  }
+
+  .progress {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 0 4px;
+  }
+
+  .progress .track {
+    flex: 1;
+    height: 5px;
+    border-radius: 999px;
+    background: var(--line);
+    overflow: hidden;
+  }
+
+  .fill {
+    height: 100%;
+    border-radius: inherit;
+    background: var(--accent);
+    transition: width 0.35s var(--ease);
+  }
+
+  .step {
+    font-size: 0.78rem;
+    color: var(--text-faint);
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+
+  .step b {
+    color: var(--text);
+    font-weight: 700;
+  }
+
+  /* ───── Content ───── */
+
+  .scroller {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+    overflow-x: hidden;
+    overscroll-behavior: contain;
+    touch-action: pan-y;
+    scrollbar-width: thin;
+    scrollbar-color: var(--line) transparent;
+  }
+
+  .page {
+    padding: clamp(20px, 4vw, 36px) clamp(18px, 4.5vw, 44px) 32px;
+  }
+
+  .arabic {
+    margin: 0 0 28px;
+    font-family: var(--font-arabic);
+    font-size: calc(clamp(1.75rem, 1.45rem + 1.4vw, 2.3rem) * var(--scale));
+    line-height: 2.15;
+    text-align: right;
+    color: var(--text);
+    word-spacing: 0.04em;
+  }
+
+  .arabic.short {
+    text-align: center;
+  }
+
+  .block {
+    margin-top: 20px;
+  }
+
+  h2 {
+    margin: 0 0 6px;
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--text-faint);
+  }
+
+  .latin,
+  .translation,
+  .callout p {
+    margin: 0;
+    font-size: calc(1rem * (0.55 + 0.45 * var(--scale)));
+    line-height: 1.7;
+  }
+
+  .latin {
+    font-style: italic;
+    color: var(--accent);
+  }
+
+  .translation {
+    color: var(--text);
+  }
+
+  .callout {
+    margin-top: 24px;
+    padding: 14px 16px;
+    border-radius: var(--radius-md);
+    background: var(--surface-sunk);
+    border-left: 3px solid var(--gold);
+  }
+
+  .callout h2 {
+    color: var(--gold);
+  }
+
+  .callout p {
+    color: var(--text-muted);
+    font-size: calc(0.92rem * (0.55 + 0.45 * var(--scale)));
+  }
+
+  .note {
+    border-left-color: var(--accent);
+  }
+
+  .note h2 {
+    color: var(--accent);
+  }
+
+  .source {
+    margin: 22px 0 0;
+    font-size: 0.8rem;
+    color: var(--text-faint);
+  }
+
+  .source::before {
+    content: '';
+    display: inline-block;
+    width: 18px;
+    height: 1px;
+    margin-right: 8px;
+    vertical-align: middle;
+    background: currentColor;
+  }
+
+  /* ───── Completion ───── */
+
+  .finish {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    padding-top: clamp(16px, 8vh, 80px);
+  }
+
+  .finish .arabic {
+    margin-bottom: 12px;
+    color: var(--accent);
+  }
+
+  .finish-text {
+    max-width: 34ch;
+    margin: 0 0 28px;
+    line-height: 1.7;
+    color: var(--text-muted);
+  }
+
+  .finish-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    width: min(100%, 300px);
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    height: 46px;
+    border-radius: 13px;
+    border: 1px solid var(--line);
+    background: var(--surface-solid);
+    font-weight: 600;
+    font-size: 0.92rem;
+    cursor: pointer;
+  }
+
+  .btn.primary {
+    background: var(--accent);
+    border-color: transparent;
+    color: var(--on-accent);
+  }
+
+  .btn.ghost {
+    background: transparent;
+    border-color: transparent;
+    color: var(--accent);
+  }
+
+  /* ───── Footer ───── */
+
+  .foot {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 14px;
+    border-top: 1px solid var(--line);
+    min-height: 74px;
+  }
+
+  .center {
+    display: grid;
+    place-items: center;
+  }
+
+  .nav {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    height: 46px;
+    padding: 0 14px;
+    border: 1px solid var(--line);
+    border-radius: 13px;
+    background: var(--surface-solid);
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--text);
+    cursor: pointer;
+    justify-self: start;
+    touch-action: manipulation;
+    transition:
+      background-color 0.15s,
+      transform 0.1s;
+  }
+
+  .nav:active:not(:disabled) {
+    transform: scale(0.97);
+  }
+
+  .nav.primary {
+    justify-self: end;
+    background: var(--accent);
+    border-color: transparent;
+    color: var(--on-accent);
+  }
+
+  .nav.primary:hover:not(:disabled) {
+    background: var(--accent-strong);
+  }
+
+  .nav:disabled {
+    opacity: 0.4;
+    cursor: default;
+  }
+
+  @media (max-width: 400px) {
+    .nav:not(.primary) {
+      width: 48px;
+      padding: 0;
+      justify-content: center;
+    }
+    .nav:not(.primary) span {
+      display: none;
+    }
+    .tools .icon,
+    .toolbar > .icon {
+      width: 36px;
+    }
+  }
+
+  @media (min-width: 900px) {
+    .reader {
+      padding: 28px;
+    }
+  }
+</style>

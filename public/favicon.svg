@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#1b6a60"/>
+      <stop offset="1" stop-color="#0c3b37"/>
+    </linearGradient>
+    <radialGradient id="sun" cx=".5" cy=".5" r=".5">
+      <stop offset="0" stop-color="#f6cf6a" stop-opacity=".55"/>
+      <stop offset="1" stop-color="#f6cf6a" stop-opacity="0"/>
+    </radialGradient>
+    <mask id="moon">
+      <rect width="64" height="64" fill="#fff"/>
+      <circle cx="34.6" cy="10.6" r="4" fill="#000"/>
+    </mask>
+  </defs>
+  <rect width="64" height="64" rx="14" fill="url(#bg)"/>
+  <circle cx="32" cy="38" r="24" fill="url(#sun)"/>
+  <circle cx="32" cy="12" r="5" fill="#f2c14e" mask="url(#moon)"/>
+  <rect x="31.1" y="16.5" width="1.8" height="5" rx=".9" fill="#f2c14e"/>
+  <path d="M16 44c0-11.4 7-19.6 16-21.8C41 24.4 48 32.6 48 44z" fill="#f7ecd2"/>
+  <rect x="12" y="44" width="40" height="11" rx="2" fill="#f7ecd2"/>
+  <path d="M28 55v-5.5a4 4 0 0 1 8 0V55z" fill="#0c3b37"/>
+  <rect x="12" y="43" width="40" height="2.4" fill="#e3d2ab"/>
+</svg>

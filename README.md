@@ -1,1 +1,41 @@
-# dzikir
+# Dzikir Pagi & Petang
+
+Web app (Svelte 5 + Vite, frontend-only) untuk membaca dzikir pagi dan petang. Live: https://rendicahya.github.io/dzikir/
+
+## Pengembangan
+
+```sh
+npm install
+npm run dev      # server pengembangan
+npm run check    # type check
+npm run build    # build ke dist/
+```
+
+Deploy otomatis ke GitHub Pages setiap push ke `main` (`.github/workflows/deploy.yml`).
+
+## Data bacaan
+
+Bacaan disimpan di `src/data/pagi.json` dan `src/data/petang.json`, satu objek per halaman, urut sesuai tampilan:
+
+| Field         | Keterangan                                                   |
+| ------------- | ------------------------------------------------------------ |
+| `id`          | Nomor urut                                                   |
+| `title`       | Judul di bagian atas halaman, mis. "Surat Al-Ikhlas"         |
+| `repeat`      | Target penghitung (angka); `1` = tanpa penghitung            |
+| `repeatLabel` | Keterangan jumlah bacaan, mis. "Dibaca 3x"                   |
+| `arabic`      | Teks Arab (`٠` sebagai tanda jeda)                           |
+| `latin`       | Transliterasi                                                |
+| `translation` | Arti                                                         |
+| `source`      | Sumber hadits                                                |
+| `note`        | (opsional) Catatan                                           |
+| `benefit`     | (opsional) Keutamaan                                         |
+
+Tipe TypeScript-nya ada di `src/lib/types.ts`.
+
+## Gambar
+
+Gambar sumber ada di `design/`. Jalankan `npm run images` untuk menghasilkan versi AVIF/WebP responsif di `public/img/` serta ikon PNG dari `public/favicon.svg`.
+
+## Font
+
+Teks Arab menggunakan **LPMQ Isep Misbah**, font Mushaf Standar Indonesia dari Lajnah Pentashihan Mushaf Al-Qur'an, Kementerian Agama RI.
