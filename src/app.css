@@ -15,7 +15,9 @@
   --radius-md: 14px;
   --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
 
-  color-scheme: light;
+  /* `only` stops browsers' forced/auto dark mode (Chrome Android, Samsung
+     Internet) from re-darkening the light theme; the app has its own dark theme. */
+  color-scheme: only light;
   --surface: rgb(255 252 246 / 0.93);
   --surface-solid: #fffcf6;
   --surface-sunk: rgb(60 50 30 / 0.045);
@@ -34,7 +36,7 @@
 }
 
 :root[data-theme='dark'] {
-  color-scheme: dark;
+  color-scheme: only dark;
   --surface: rgb(19 23 23 / 0.9);
   --surface-solid: #131717;
   --surface-sunk: rgb(255 255 255 / 0.04);
