@@ -3,6 +3,7 @@
   import { Settings } from '@lucide/svelte';
   import { startSession } from './router.svelte';
   import SettingsSheet from './SettingsSheet.svelte';
+  import Scene from './Scene.svelte';
   import { settings } from './settings.svelte';
   import { formatMasehi, formatHijri } from './dates';
 
@@ -10,12 +11,8 @@
   let now = $state(new Date());
   const today = $derived(formatMasehi(now));
   const hijriToday = $derived(formatHijri(now, settings.hijriOffset));
-
-  const base = import.meta.env.BASE_URL;
-  const srcset = (ext: string) =>
-    [480, 720, 941].map((w) => `${base}img/home-${w}.${ext} ${w}w`).join(', ');
-  // Frame width is min(100vw, 100dvh × 941/1672).
-  const sizes = '(min-aspect-ratio: 941/1672) 56.3vh, 100vw';
+  // Pagi from Subuh until before Ashar; petang from Ashar through the night.
+  const current = $derived(now.getHours() >= 3 && now.getHours() < 15 ? 'pagi' : 'petang');
 
   onMount(() => {
     // Warm up the Arabic font so the first reading renders without a swap.
@@ -27,25 +24,40 @@
 </script>
 
 <main class="home">
-  <img class="backdrop" src="{base}img/home-480.webp" alt="" aria-hidden="true" />
-
   <div class="frame">
-    <picture>
-      <source type="image/avif" srcset={srcset('avif')} {sizes} />
-      <source type="image/webp" srcset={srcset('webp')} {sizes} />
-      <img
-        src="{base}img/home-720.webp"
-        alt="Dzikir Pagi dan Dzikir Petang"
-        width="941"
-        height="1672"
-        fetchpriority="high"
-        decoding="async"
-      />
-    </picture>
+    <button class="half pagi" onclick={() => startSession('pagi')} aria-label="Buka Dzikir Pagi">
+      <span class="title">
+        <span class="kicker">Dzikir</span>
+        <span class="name">Pagi</span>
+        {#if current === 'pagi'}<span class="now">Waktunya sekarang</span>{/if}
+      </span>
+      <span class="stage"><Scene kind="pagi" /></span>
+    </button>
 
-    <!-- Hit areas follow the wave that divides the artwork. -->
-    <button class="hit pagi" onclick={() => startSession('pagi')} aria-label="Buka Dzikir Pagi"></button>
-    <button class="hit petang" onclick={() => startSession('petang')} aria-label="Buka Dzikir Petang"></button>
+    <button class="half petang" onclick={() => startSession('petang')} aria-label="Buka Dzikir Petang">
+      <svg class="wave" viewBox="0 0 400 22" preserveAspectRatio="none" aria-hidden="true">
+        <path class="wave-fill" d="M0 0 H400 V6 C330 20 260 18 200 12 C130 6 60 10 0 16 Z" />
+        <path class="wave-line" d="M400 6 C330 20 260 18 200 12 C130 6 60 10 0 16" />
+      </svg>
+      <span class="title">
+        <span class="kicker">Dzikir</span>
+        <span class="name">Petang</span>
+        {#if current === 'petang'}<span class="now">Waktunya sekarang</span>{/if}
+      </span>
+      <span class="stage"><Scene kind="petang" /></span>
+    </button>
+
+    <footer class="ayat">
+      <p class="ar" lang="ar" dir="rtl">
+        <span>يَا أَيُّهَا الَّذِينَ آمَنُوا اذْكُرُوا اللَّهَ ذِكْرًا كَثِيرًا ۝</span>
+        <span>وَسَبِّحُوهُ بُكْرَةً وَأَصِيلًا</span>
+      </p>
+      <p class="id">
+        “Wahai orang-orang yang beriman, ingatlah Allah dengan zikir sebanyak-banyaknya, dan bertasbihlah kepada-Nya
+        pada waktu pagi dan petang.”
+      </p>
+      <p class="ref">QS. Al-Ahzab: 41–42</p>
+    </footer>
 
     <p class="date">
       <span class="masehi">{today}</span>
@@ -69,86 +81,241 @@
     display: grid;
     place-items: center;
     overflow: hidden;
-    background: #1d3c4a;
-  }
-
-  .backdrop {
-    position: absolute;
-    inset: -40px;
-    width: calc(100% + 80px);
-    height: calc(100% + 80px);
-    object-fit: cover;
-    filter: blur(28px) saturate(1.1) brightness(0.8);
+    background: linear-gradient(#5fb8e6, #f3d79a 45%, #b86a86 55%, #3b2250);
   }
 
   .frame {
     position: relative;
+    container-type: inline-size;
+    display: flex;
+    flex-direction: column;
     height: 100dvh;
-    width: min(100vw, calc(100dvh * 941 / 1672));
+    width: min(100vw, calc(100dvh * 0.5628));
+    overflow: hidden;
     box-shadow: 0 0 80px rgb(0 0 0 / 0.35);
   }
 
-  picture,
-  img {
-    display: block;
-    width: 100%;
-    height: 100%;
-  }
-
-  .frame img {
-    /* Cropping only ever happens horizontally, so the hit areas stay aligned. */
-    object-fit: cover;
-  }
-
-  .hit {
-    position: absolute;
-    inset: 0;
+  .half {
+    position: relative;
+    flex: 1 1 0;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
     border: 0;
     padding: 0;
-    background: transparent;
+    overflow: hidden;
+    font: inherit;
     cursor: pointer;
-    transition: background-color 0.25s var(--ease);
+    transition: filter 0.25s var(--ease);
   }
 
-  .hit.pagi {
-    clip-path: polygon(0 0, 100% 0, 100% 46%, 80% 48.6%, 55% 50.6%, 25% 51%, 0 51.6%);
+  .half.pagi {
+    padding-top: calc(max(12px, env(safe-area-inset-top)) + 56px);
+    background: linear-gradient(#4fb1e6 0%, #96d4f0 38%, #e9f3e0 66%, #fde9a8 100%);
+    color: #145249;
   }
 
-  .hit.petang {
-    clip-path: polygon(0 51.6%, 25% 51%, 55% 50.6%, 80% 48.6%, 100% 46%, 100% 100%, 0 100%);
+  .half.petang {
+    padding-top: 30px;
+    background: linear-gradient(#4a2e78 0%, #8a4a8e 34%, #df6d86 66%, #f7a35c 100%);
+    color: #fff;
   }
 
   @media (hover: hover) {
-    .hit:hover {
-      background: rgb(255 255 255 / 0.07);
+    .half:hover {
+      filter: brightness(1.05);
     }
   }
 
-  .hit:active {
-    background: rgb(255 255 255 / 0.12);
+  .half:active {
+    filter: brightness(1.08);
+  }
+
+  .half:focus-visible {
+    outline: 3px solid rgb(255 255 255 / 0.85);
+    outline-offset: -6px;
+  }
+
+  .title {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    line-height: 1;
+  }
+
+  .stage {
+    position: relative;
+    flex: 1 1 0;
+    align-self: stretch;
+    min-height: 0;
+    /* Let the empty sky at the top of the scene slide under the title. */
+    margin-top: -14%;
+  }
+
+  .kicker {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: clamp(1rem, 5.4cqw, 1.35rem);
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    opacity: 0.9;
+  }
+
+  .kicker::before,
+  .kicker::after {
+    content: '';
+    width: 26px;
+    height: 2px;
+    border-radius: 2px;
+    background: currentColor;
+    opacity: 0.45;
+  }
+
+  .name {
+    margin-top: 2px;
+    font-size: clamp(2.6rem, 16cqw, 4.2rem);
+    font-weight: 800;
+    letter-spacing: -0.02em;
+  }
+
+  .name::after {
+    content: '';
+    display: block;
+    width: 62%;
+    height: 4px;
+    margin: 6px auto 0;
+    border-radius: 50%;
+    background: #f0b43c;
+  }
+
+  .petang .name::after {
+    background: #ffcf7a;
+  }
+
+  .petang .title {
+    text-shadow: 0 2px 10px rgb(60 20 70 / 0.35);
+  }
+
+  .now {
+    margin-top: 10px;
+    padding: 4px 11px;
+    border-radius: 99px;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    text-shadow: none;
+    background: rgb(255 255 255 / 0.55);
+    color: #145249;
+  }
+
+  .petang .now {
+    background: rgb(255 255 255 / 0.2);
+    color: #fff;
+  }
+
+  .wave {
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: 1;
+    width: 100%;
+    height: 22px;
+  }
+
+  .wave-fill {
+    fill: #67b558;
+  }
+
+  .wave-line {
+    fill: none;
+    stroke: #fbe7a1;
+    stroke-width: 3;
+    vector-effect: non-scaling-stroke;
+  }
+
+  .ayat {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    /* Overlap the scene by a pixel so no seam shows at fractional sizes. */
+    margin-top: -1px;
+    padding: 4px 18px max(12px, env(safe-area-inset-bottom));
+    position: relative;
+    background: #4a2b5e;
+    color: rgb(255 255 255 / 0.88);
+    text-align: center;
+  }
+
+  .ayat p {
+    margin: 0;
+  }
+
+  /* One ayah per line. */
+  .ar span {
+    display: block;
+  }
+
+  .ar {
+    font-family: var(--font-arabic);
+    font-size: clamp(1rem, 5cqw, 1.25rem);
+    line-height: 1.9;
+    color: #fff;
+    text-wrap: balance;
+  }
+
+  .id {
+    font-size: 0.72rem;
+    line-height: 1.45;
+    max-width: 36em;
+    text-wrap: balance;
+  }
+
+  .ref {
+    font-size: 0.66rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    color: #f3c46b;
+  }
+
+  /* Short screens: keep the scenes roomy and drop the translation. */
+  @media (max-height: 680px) {
+    .id {
+      display: none;
+    }
   }
 
   .gear {
     position: absolute;
     top: max(12px, env(safe-area-inset-top));
     right: 12px;
+    z-index: 2;
     display: grid;
     place-items: center;
     width: 42px;
     height: 42px;
     border: 0;
     border-radius: 50%;
-    background: rgb(255 255 255 / 0.22);
+    background: rgb(12 52 72 / 0.22);
     color: #fff;
     backdrop-filter: blur(8px);
     -webkit-backdrop-filter: blur(8px);
     cursor: pointer;
   }
 
+  .gear:hover {
+    background: rgb(12 52 72 / 0.34);
+  }
+
   .date {
     position: absolute;
     top: max(12px, env(safe-area-inset-top));
     left: 12px;
+    z-index: 2;
     max-width: calc(100% - 78px);
     display: flex;
     flex-direction: column;
@@ -156,7 +323,7 @@
     margin: 0;
     padding: 6px 14px;
     border-radius: 14px;
-    background: rgb(255 255 255 / 0.22);
+    background: rgb(12 52 72 / 0.22);
     color: #fff;
     backdrop-filter: blur(8px);
     -webkit-backdrop-filter: blur(8px);
@@ -174,14 +341,5 @@
     font-size: 0.76rem;
     font-weight: 500;
     opacity: 0.95;
-  }
-
-  .gear:hover {
-    background: rgb(255 255 255 / 0.34);
-  }
-
-  .hit:focus-visible {
-    outline: none;
-    background: rgb(255 255 255 / 0.14);
   }
 </style>

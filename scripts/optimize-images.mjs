@@ -7,7 +7,6 @@ const out = 'public/img';
 mkdirSync(out, { recursive: true });
 
 const jobs = [
-  { name: 'home', widths: [480, 720, 941], avif: 52, webp: 78 },
   // Backgrounds sit behind a content panel, so they tolerate stronger compression.
   { name: 'pagi', widths: [480, 941], avif: 42, webp: 70 },
   { name: 'petang', widths: [480, 941], avif: 42, webp: 70 },
