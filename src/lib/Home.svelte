@@ -89,10 +89,18 @@
     container-type: inline-size;
     display: flex;
     flex-direction: column;
-    height: 100dvh;
-    width: min(100vw, calc(100dvh * 0.5628));
+    /* Fill whatever the browser leaves us: phones in a tab keep the full width. */
+    width: 100%;
+    height: 100%;
     overflow: hidden;
-    box-shadow: 0 0 80px rgb(0 0 0 / 0.35);
+  }
+
+  /* Wide screens (tablet landscape, desktop): a centred phone-like column. */
+  @media (min-aspect-ratio: 3/4) {
+    .frame {
+      width: min(100%, max(440px, 56dvh));
+      box-shadow: 0 0 80px rgb(0 0 0 / 0.35);
+    }
   }
 
   .half {
