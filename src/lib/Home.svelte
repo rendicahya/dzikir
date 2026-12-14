@@ -3,8 +3,13 @@
   import { Settings } from '@lucide/svelte';
   import { startSession } from './router.svelte';
   import SettingsSheet from './SettingsSheet.svelte';
+  import { settings } from './settings.svelte';
+  import { formatMasehi, formatHijri } from './dates';
 
   let open = $state(false);
+  let now = $state(new Date());
+  const today = $derived(formatMasehi(now));
+  const hijriToday = $derived(formatHijri(now, settings.hijriOffset));
 
   const base = import.meta.env.BASE_URL;
   const srcset = (ext: string) =>
@@ -15,6 +20,9 @@
   onMount(() => {
     // Warm up the Arabic font so the first reading renders without a swap.
     document.fonts?.load('32px "LPMQ Isep Misbah"', 'بِسْمِ').catch(() => {});
+    // Keep the date right if the app is left open past midnight.
+    const tick = setInterval(() => (now = new Date()), 60_000);
+    return () => clearInterval(tick);
   });
 </script>
 
@@ -38,6 +46,11 @@
     <!-- Hit areas follow the wave that divides the artwork. -->
     <button class="hit pagi" onclick={() => startSession('pagi')} aria-label="Buka Dzikir Pagi"></button>
     <button class="hit petang" onclick={() => startSession('petang')} aria-label="Buka Dzikir Petang"></button>
+
+    <p class="date">
+      <span class="masehi">{today}</span>
+      {#if hijriToday}<span class="hijri">{hijriToday}</span>{/if}
+    </p>
 
     <button class="gear" onclick={() => (open = true)} aria-label="Pengaturan" title="Pengaturan">
       <Settings size={20} />
@@ -130,6 +143,37 @@
     backdrop-filter: blur(8px);
     -webkit-backdrop-filter: blur(8px);
     cursor: pointer;
+  }
+
+  .date {
+    position: absolute;
+    top: max(12px, env(safe-area-inset-top));
+    left: 12px;
+    max-width: calc(100% - 78px);
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+    margin: 0;
+    padding: 6px 14px;
+    border-radius: 14px;
+    background: rgb(255 255 255 / 0.22);
+    color: #fff;
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    text-shadow: 0 1px 2px rgb(0 0 0 / 0.25);
+    line-height: 1.3;
+    pointer-events: none;
+  }
+
+  .masehi {
+    font-size: 0.82rem;
+    font-weight: 700;
+  }
+
+  .hijri {
+    font-size: 0.76rem;
+    font-weight: 500;
+    opacity: 0.95;
   }
 
   .gear:hover {

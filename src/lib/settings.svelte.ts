@@ -13,6 +13,7 @@ interface Saved {
   keepAwake?: boolean;
   reminderPagi?: string;
   reminderPetang?: string;
+  hijriOffset?: number;
 }
 
 function load(): Saved {
@@ -36,6 +37,8 @@ export const settings = $state({
   /** Daily reminder times (HH:MM) used for the calendar events. */
   reminderPagi: isTime(saved.reminderPagi) ? saved.reminderPagi : '05:00',
   reminderPetang: isTime(saved.reminderPetang) ? saved.reminderPetang : '16:00',
+  /** Days added to the computed Hijri date, to follow the local (e.g. Kemenag) calendar. */
+  hijriOffset: Number.isInteger(saved.hijriOffset) ? Math.max(-2, Math.min(2, saved.hijriOffset!)) : 0,
 });
 
 $effect.root(() => {

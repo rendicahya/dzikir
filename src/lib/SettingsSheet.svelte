@@ -1,6 +1,7 @@
 <script lang="ts">
   import { fade, fly } from 'svelte/transition';
-  import { X, CalendarPlus, Download } from '@lucide/svelte';
+  import { X, CalendarPlus, Download, Minus, Plus } from '@lucide/svelte';
+  import { formatHijri } from './dates';
   import { settings } from './settings.svelte';
   import { fullscreen, toggleFullscreen } from './fullscreen.svelte';
   import { wakeLockSupported } from './wakelock';
@@ -23,6 +24,12 @@
     if (!/^\d{2}:\d{2}$/.test(value)) return;
     if (session === 'pagi') settings.reminderPagi = value;
     else settings.reminderPetang = value;
+  }
+
+  const hijriToday = $derived(formatHijri(new Date(), settings.hijriOffset));
+
+  function shiftHijri(by: number) {
+    settings.hijriOffset = Math.max(-2, Math.min(2, settings.hijriOffset + by));
   }
 
   function downloadIcs() {
@@ -101,6 +108,25 @@
               <CalendarPlus size={17} /> Google: {session === 'pagi' ? 'Pagi' : 'Petang'}
             </a>
           {/each}
+        </div>
+      </section>
+
+      <section>
+        <h3>Tanggal Hijriah</h3>
+        <div class="row">
+          <span class="text">
+            <span class="name">{hijriToday ?? 'Tidak didukung di peramban ini'}</span>
+            <span class="hint">Geser bila berbeda dengan kalender setempat</span>
+          </span>
+          <div class="stepper" class:off={!hijriToday}>
+            <button onclick={() => shiftHijri(-1)} disabled={!hijriToday || settings.hijriOffset <= -2} aria-label="Mundurkan satu hari">
+              <Minus size={16} />
+            </button>
+            <span class="offset">{settings.hijriOffset > 0 ? '+' : ''}{settings.hijriOffset}</span>
+            <button onclick={() => shiftHijri(1)} disabled={!hijriToday || settings.hijriOffset >= 2} aria-label="Majukan satu hari">
+              <Plus size={16} />
+            </button>
+          </div>
         </div>
       </section>
     </div>
@@ -298,6 +324,49 @@
     background: var(--accent);
     border-color: transparent;
     color: var(--on-accent);
+  }
+
+  .row:has(.stepper) {
+    cursor: default;
+  }
+
+  .stepper {
+    flex: none;
+    display: flex;
+    align-items: center;
+    gap: 2px;
+    padding: 3px;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+  }
+
+  .stepper button {
+    display: grid;
+    place-items: center;
+    width: 32px;
+    height: 32px;
+    border: 0;
+    border-radius: 9px;
+    background: transparent;
+    color: var(--text);
+    cursor: pointer;
+  }
+
+  .stepper button:hover:not(:disabled) {
+    background: var(--accent-soft);
+    color: var(--accent);
+  }
+
+  .stepper button:disabled {
+    opacity: 0.35;
+    cursor: default;
+  }
+
+  .offset {
+    min-width: 2ch;
+    text-align: center;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
   }
 
   .gcal {
