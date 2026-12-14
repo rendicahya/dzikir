@@ -1,6 +1,16 @@
 # Dzikir Pagi & Petang
 
-Web app (Svelte 5 + Vite, frontend-only) untuk membaca dzikir pagi dan petang. Live: https://rendicahya.github.io/dzikir/
+Web app (Svelte 5 + Vite, frontend-only) untuk membaca dzikir pagi dan petang.
+
+## Fitur
+
+- Satu bacaan per halaman, diawali ta'awudz, dengan progress bar dan judul serta jumlah bacaan di bagian atas
+- Pindah halaman dengan tombol, swipe, atau tombol panah keyboard
+- Penghitung untuk bacaan yang diulang (klik/swipe untuk menambah)
+- Teks Arab dengan font Mushaf Standar Indonesia (LPMQ), transliterasi, arti, serta teks hadits/ayat sumbernya
+- Audio murattal untuk bacaan ayat Al-Qur'an
+- Zoom teks, mode terang/gelap, dan layar penuh
+- PWA: dapat dipasang di HP/desktop dan berjalan offline
 
 ## Pengembangan
 
