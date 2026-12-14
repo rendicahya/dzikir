@@ -1,45 +1,57 @@
 <script lang="ts">
   import { fade, fly } from 'svelte/transition';
-  import { Share2, Download, X, LoaderCircle } from '@lucide/svelte';
-  import { renderCard, type ReadingCard, type FinishCard } from './card';
+  import { Share2, Download, X, LoaderCircle, Link } from '@lucide/svelte';
+  import { renderCard, type ShareItem } from './card';
 
   interface Props {
-    card: ReadingCard | FinishCard;
-    /** File name without extension. */
-    name: string;
-    /** Caption sent alongside the image, for apps that take one. */
-    caption: string;
+    items: ShareItem[];
     onclose: () => void;
     ontoast: (text: string) => void;
   }
 
-  let { card, name, caption, onclose, ontoast }: Props = $props();
+  let { items, onclose, ontoast }: Props = $props();
 
-  let file = $state<File | null>(null);
-  let url = $state('');
-  let error = $state(false);
+  let active = $state(0);
+  const item = $derived(items[active]);
+
+  /** Rendered cards, kept per tab so switching back is instant. */
+  let rendered = $state<({ file: File; url: string } | 'error' | undefined)[]>([]);
+  const done = $derived(rendered[active]);
+  const file = $derived(typeof done === 'object' ? done.file : null);
+  const url = $derived(typeof done === 'object' ? done.url : '');
+  const error = $derived(done === 'error');
 
   $effect(() => {
-    let alive = true;
+    const i = active;
+    if (rendered[i]) return;
+    const { card, name } = items[i];
     renderCard(card)
       .then((blob) => {
-        if (!alive) return;
-        file = new File([blob], `${name}.png`, { type: 'image/png' });
-        url = URL.createObjectURL(blob);
+        rendered[i] = { file: new File([blob], `${name}.png`, { type: 'image/png' }), url: URL.createObjectURL(blob) };
       })
-      .catch(() => alive && (error = true));
-    return () => {
-      alive = false;
-      if (url) URL.revokeObjectURL(url);
-    };
+      .catch(() => (rendered[i] = 'error'));
+  });
+
+  $effect(() => () => {
+    for (const r of rendered) if (typeof r === 'object') URL.revokeObjectURL(r.url);
   });
 
   const canShareFile = $derived(!!file && !!navigator.canShare?.({ files: [file] }));
 
+  async function copyLink() {
+    if (!item.link) return;
+    try {
+      await navigator.clipboard.writeText(item.link);
+      ontoast('Tautan disalin');
+    } catch {
+      ontoast('Gagal menyalin tautan');
+    }
+  }
+
   async function shareFile() {
     if (!file) return;
     try {
-      await navigator.share({ files: [file], text: caption });
+      await navigator.share({ files: [file], text: item.caption });
       onclose();
     } catch (e) {
       if ((e as DOMException).name !== 'AbortError') ontoast('Gagal membagikan, coba unduh gambarnya');
@@ -66,13 +78,23 @@
 <div class="backdrop" transition:fade={{ duration: 160 }} onclick={(e) => e.target === e.currentTarget && onclose()}>
   <div class="sheet" role="dialog" aria-modal="true" aria-label="Bagikan" transition:fly={{ y: 40, duration: 240 }}>
     <div class="top">
-      <h2>Bagikan sebagai gambar</h2>
+      <h2>Bagikan</h2>
       <button class="close" onclick={onclose} aria-label="Tutup"><X size={20} /></button>
     </div>
 
+    {#if items.length > 1}
+      <div class="tabs" role="tablist" aria-label="Yang dibagikan">
+        {#each items as it, i (it.tab)}
+          <button role="tab" aria-selected={i === active} class:on={i === active} onclick={() => (active = i)}>
+            {it.tab}
+          </button>
+        {/each}
+      </div>
+    {/if}
+
     <div class="preview">
       {#if url}
-        <img src={url} alt="Pratinjau kartu {card.kind === 'reading' ? card.title : card.label}" />
+        <img src={url} alt="Pratinjau kartu {item.tab}" />
       {:else if error}
         <p class="msg">Gambar gagal dibuat.</p>
       {:else}
@@ -88,6 +110,9 @@
         <button class="btn primary" onclick={download} disabled={!file}><Download size={17} /> Unduh gambar</button>
       {/if}
     </div>
+    {#if item.link}
+      <button class="btn link" onclick={copyLink}><Link size={17} /> Salin tautan aplikasi</button>
+    {/if}
   </div>
 </div>
 
@@ -142,6 +167,33 @@
     color: var(--accent);
   }
 
+  .tabs {
+    display: flex;
+    gap: 4px;
+    padding: 4px;
+    border-radius: 13px;
+    background: var(--accent-soft);
+  }
+
+  .tabs button {
+    flex: 1;
+    height: 38px;
+    border: 0;
+    border-radius: 10px;
+    background: transparent;
+    color: var(--text-muted);
+    font: inherit;
+    font-weight: 600;
+    font-size: 0.9rem;
+    cursor: pointer;
+  }
+
+  .tabs button.on {
+    background: var(--surface-solid);
+    color: var(--accent);
+    box-shadow: 0 1px 4px rgb(0 0 0 / 0.12);
+  }
+
   .preview {
     flex: 1;
     min-height: 200px;
@@ -188,6 +240,14 @@
     background: var(--accent);
     border-color: transparent;
     color: var(--on-accent);
+  }
+
+  .btn.link {
+    flex: none;
+    height: 42px;
+    border: 0;
+    background: transparent;
+    color: var(--accent);
   }
 
   .btn:disabled {

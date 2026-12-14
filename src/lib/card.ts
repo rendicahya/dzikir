@@ -19,6 +19,27 @@ export interface FinishCard {
   label: string;
 }
 
+/** An invitation to the app itself, drawn over the current session's scene. */
+export interface AppCard {
+  kind: 'app';
+  session: Session;
+}
+
+export type Card = ReadingCard | FinishCard | AppCard;
+
+/** One choice in the share sheet. */
+export interface ShareItem {
+  /** Tab label. */
+  tab: string;
+  card: Card;
+  /** File name without extension. */
+  name: string;
+  /** Caption sent alongside the image, for apps that take one. */
+  caption: string;
+  /** A link worth copying on its own. */
+  link?: string;
+}
+
 const W = 1080;
 const H = 1920;
 const MARGIN = 56;
@@ -246,9 +267,46 @@ function finishBlocks(ctx: Ctx, c: FinishCard): Block[] {
   ];
 }
 
+/** QS. Al-Ahzab 33:41–42: remember Allah much, and glorify Him morning and evening. */
+const AHZAB =
+  'يٰٓاَيُّهَا الَّذِيْنَ اٰمَنُوا اذْكُرُوا اللّٰهَ ذِكْرًا كَثِيْرًا ۙ وَّسَبِّحُوْهُ بُكْرَةً وَّاَصِيْلًا';
+
+function appBlocks(ctx: Ctx, c: AppCard): Block[] {
+  const host = location.host + import.meta.env.BASE_URL.replace(/\/$/, '');
+  return [
+    eyebrow(ctx, 'Aplikasi', c.session),
+    gap(18),
+    textBlock(ctx, 'Dzikir Pagi & Petang', `700 58px ${UI}`, TEXT, 70),
+    gap(48),
+    textBlock(ctx, AHZAB, `54px ${AR}`, ACCENT[c.session], 108, { rtl: true }),
+    gap(30),
+    rule(),
+    gap(30),
+    textBlock(
+      ctx,
+      'Wahai orang-orang yang beriman, ingatlah Allah dengan zikir sebanyak-banyaknya, dan bertasbihlah kepada-Nya pada waktu pagi dan petang.',
+      `500 31px ${UI}`,
+      MUTED,
+      48,
+    ),
+    gap(18),
+    textBlock(ctx, '— QS. Al-Ahzab: 41–42', `500 24px ${UI}`, FAINT, 32),
+    gap(48),
+    textBlock(
+      ctx,
+      'Teks Arab, latin, terjemahan, dan audio. Gratis, tanpa iklan, bisa dipakai offline.',
+      `600 31px ${UI}`,
+      TEXT,
+      46,
+    ),
+    gap(36),
+    pill(ctx, host, c.session),
+  ];
+}
+
 const sum = (blocks: Block[]) => blocks.reduce((h, b) => h + b.height, 0);
 
-export async function renderCard(card: ReadingCard | FinishCard): Promise<Blob> {
+export async function renderCard(card: Card): Promise<Blob> {
   const [scene] = await Promise.all([sceneImage(), ready()]);
 
   const canvas = document.createElement('canvas');
@@ -262,7 +320,8 @@ export async function renderCard(card: ReadingCard | FinishCard): Promise<Blob> 
       blocks = readingBlocks(ctx, card, ar, tr);
       if (sum(blocks) + 2 * (PAD + SAFE_Y) <= H) break;
     }
-  } else blocks = finishBlocks(ctx, card);
+  } else if (card.kind === 'finish') blocks = finishBlocks(ctx, card);
+  else blocks = appBlocks(ctx, card);
 
   const content = sum(blocks);
   canvas.width = W;

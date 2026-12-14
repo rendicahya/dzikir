@@ -22,7 +22,7 @@
   import { loadProgress, saveProgress, clearProgress } from './progress';
   import { holdScreen } from './wakelock';
   import ShareSheet from './ShareSheet.svelte';
-  import type { ReadingCard, FinishCard } from './card';
+  import type { ShareItem } from './card';
   import Counter from './Counter.svelte';
   import AudioPlayer from './AudioPlayer.svelte';
   import Scene from './Scene.svelte';
@@ -156,23 +156,33 @@
     restart();
   }
 
-  let sheet = $state<{ card: ReadingCard | FinishCard; name: string; caption: string } | null>(null);
+  let sheet = $state<ShareItem[] | null>(null);
 
-  /** Opens a share card for the reading on screen, or for the finished session. */
+  /** Opens the share sheet: the reading on screen (or the finished session), or the app itself. */
   function shareCurrent() {
     const appUrl = location.origin + base;
     const label = sessionLabel[session];
-    sheet = current
+    const here: ShareItem = current
       ? {
+          tab: 'Bacaan ini',
           card: { kind: 'reading', session, label, ...current },
           name: `${session}-${index! + 1}`,
           caption: `${current.title} · ${label}\n${appUrl}`,
         }
       : {
+          tab: 'Selesai',
           card: { kind: 'finish', session, label },
           name: `${session}-selesai`,
           caption: `Alhamdulillah, ${label.toLowerCase()} sudah selesai dibaca. Yuk, baca dzikir pagi dan petang bersama:\n${appUrl}`,
         };
+    const app: ShareItem = {
+      tab: 'Aplikasi',
+      card: { kind: 'app', session },
+      name: 'dzikir-pagi-petang',
+      caption: `Dzikir Pagi & Petang: teks Arab, latin, terjemahan, dan audio. Gratis, tanpa iklan, bisa dipakai offline.\n${appUrl}`,
+      link: appUrl,
+    };
+    sheet = [here, app];
   }
 
   const isShort = $derived(current ? current.arabic.length < 110 : false);
@@ -359,7 +369,7 @@
     {/if}
 
     {#if sheet}
-      <ShareSheet {...sheet} onclose={() => (sheet = null)} ontoast={showToast} />
+      <ShareSheet items={sheet} onclose={() => (sheet = null)} ontoast={showToast} />
     {/if}
 
     {#if toast}
