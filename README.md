@@ -9,6 +9,7 @@ Web app (Svelte 5 + Vite, frontend-only) untuk membaca dzikir pagi dan petang.
 - Penghitung untuk bacaan yang diulang: tombol Berikutnya/swipe menambah hitungan dulu sampai target, baru pindah ke bacaan berikutnya
 - Teks Arab dengan font Mushaf Standar Indonesia (LPMQ), transliterasi, arti, serta teks hadits/ayat sumbernya
 - Audio murattal untuk bacaan ayat Al-Qur'an
+- Bagikan bacaan di setiap halaman, atau bagikan aplikasinya setelah dzikir selesai
 - Zoom teks, mode terang/gelap, dan layar penuh
 - PWA: dapat dipasang di HP/desktop dan berjalan offline
 
