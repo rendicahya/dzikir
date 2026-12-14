@@ -5,6 +5,9 @@
     "repeat": 1,
     "repeatLabel": "Dibaca 1x",
     "arabic": "أَعُوْذُ بِاللهِ مِنَ الشَّيْطَانِ الرَّجِيْمِ",
+    "audio": [
+      "audhubillah"
+    ],
     "latin": "A’uudzu billaahi minasy syaithoonir rojiim.",
     "translation": "“Aku berlindung kepada Allah dari godaan setan yang terkutuk.”",
     "source": "QS. An-Nahl: 98",
@@ -19,6 +22,9 @@
     "repeat": 1,
     "repeatLabel": "Dibaca 1x",
     "arabic": "اللَّهُ لاَ إِلَهَ إِلاَّ هُوَ الْحَيُّ الْقَيُّومُ ٠ لاَ تَأْخُذُهُ سِنَةٌ وَلاَ نَوْمٌ ٠ لَهُ مَا فِي السَّمَاوَاتِ وَمَا فِي الْأَرْضِ ٠ مَنْ ذَا الَّذِي يَشْفَعُ عِنْدَهُ إِلاَّ بِإِذْنِهِ ٠ يَعْلَمُ مَا بَيْنَ أَيْدِيهِمْ وَمَا خَلْفَهُمْ ٠ وَلَا يُحِيطُونَ بِشَيْءٍ مِنْ عِلْمِهِ إِلاَّ بِمَا شَاءَ ٠ وَسِعَ كُرْسِيُّهُ السَّمَاوَاتِ وَالْأَرْضَ ٠ وَلَا يَئُودُهُ حِفْظُهُمَا ٠ وَهُوَ الْعَلِيُّ الْعَظِيمُ",
+    "audio": [
+      "002255"
+    ],
     "latin": "Allaahu laa ilaaha illaa huwal hayyul qoyyuum. Laa ta’khudzuhuu sinatuw wa laa naum. Lahuu maa fis samaawaati wa maa fil ardh. Man dzal ladzii yasyfa’u ‘indahuu illaa bi-idznih. Ya’lamu maa baina aidiihim wa maa kholfahum. Wa laa yuhiithuuna bi syai-im min ‘ilmihii illaa bimaa syaa’. Wasi’a kursiyyuhus samaawaati wal ardh. Wa laa ya-uuduhuu hifzhuhumaa. Wa huwal ‘aliyyul ‘azhiim.",
     "translation": "“Allah, tidak ada ilah (yang berhak disembah) melainkan Dia, yang hidup kekal lagi terus menerus mengurus (makhluk-Nya). Dia tidak mengantuk dan tidak tidur. Kepunyaan-Nya apa yang di langit dan di bumi. Tiada yang dapat memberi syafa’at di sisi-Nya tanpa seizin-Nya. Dia mengetahui apa-apa yang di hadapan mereka dan di belakang mereka. Mereka tidak mengetahui apa-apa dari ilmu Allah melainkan apa yang dikehendaki-Nya. Kursi Allah meliputi langit dan bumi. Dia tidak merasa berat memelihara keduanya. Dan Dia Maha Tinggi lagi Maha besar.” (QS. Al Baqarah: 255)",
     "source": "HR. Al Hakim (1: 562)",
@@ -34,6 +40,13 @@
     "repeat": 3,
     "repeatLabel": "Dibaca 3x",
     "arabic": "بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيمِ ٠ قُلْ هُوَ اللَّهُ أَحَدٌ ٠ اللَّهُ الصَّمَدُ ٠ لَمْ يَلِدْ وَلَمْ يُولَدْ ٠ وَلَمْ يَكُن لَّهُ كُفُوًا أَحَدٌ",
+    "audio": [
+      "bismillah",
+      "112001",
+      "112002",
+      "112003",
+      "112004"
+    ],
     "latin": "Bismillaahir rohmaanir rohiim. Qul huwallaahu ahad. Allaahush shomad. Lam yalid wa lam yuulad. Wa lam yakul lahuu kufuwan ahad.",
     "translation": "“Dengan menyebut nama Allah Yang Maha Pengasih lagi Maha Penyayang. Katakanlah: Dialah Allah, Yang Maha Esa. Allah adalah ilah yang bergantung kepada-Nya segala urusan. Dia tidak beranak dan tiada pula diperanakkan, dan tidak ada seorang pun yang setara dengan Dia.” (QS. Al Ikhlas: 1-4)",
     "source": "HR. Abu Daud no. 5082, Tirmidzi no. 3575",
@@ -49,6 +62,14 @@
     "repeat": 3,
     "repeatLabel": "Dibaca 3x",
     "arabic": "بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيمِ ٠ قُلْ أَعُوذُ بِرَبِّ الْفَلَقِ ٠ مِن شَرِّ مَا خَلَقَ ٠ وَمِن شَرِّ غَاسِقٍ إِذَا وَقَبَ ٠ وَمِن شَرِّ النَّفَّاثَاتِ فِي الْعُقَدِ ٠ وَمِن شَرِّ حَاسِدٍ إِذَا حَسَدَ",
+    "audio": [
+      "bismillah",
+      "113001",
+      "113002",
+      "113003",
+      "113004",
+      "113005"
+    ],
     "latin": "Bismillaahir rohmaanir rohiim. Qul a’uudzu birobbil falaq. Min syarri maa kholaq. Wa min syarri ghoosiqin idzaa waqob. Wa min syarrin naffaatsaati fil ‘uqod. Wa min syarri haasidin idzaa hasad.",
     "translation": "“Dengan menyebut nama Allah Yang Maha Pengasih lagi Maha Penyayang. Katakanlah: Aku berlindung kepada Rabb yang menguasai Shubuh, dari kejahatan makhluk-Nya, dan dari kejahatan malam apabila telah gelap gulita, dan dari kejahatan-kejahatan wanita tukang sihir yang menghembus pada buhul-buhul, dan dari kejahatan orang yang dengki apabila ia dengki”. (QS. Al Falaq: 1-5)",
     "source": "HR. Abu Daud no. 5082, Tirmidzi no. 3575",
@@ -64,6 +85,15 @@
     "repeat": 3,
     "repeatLabel": "Dibaca 3x",
     "arabic": "بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيمِ ٠ قُلْ أَعُوذُ بِرَبِّ النَّاسِ ٠ مَلِكِ النَّاسِ ٠ إِلَهِ النَّاسِ ٠ مِن شَرِّ الْوَسْوَاسِ الْخَنَّاسِ ٠ الَّذِي يُوَسْوِسُ فِي صُدُورِ النَّاسِ ٠ مِنَ الْجِنَّةِ وَ النَّاسِ",
+    "audio": [
+      "bismillah",
+      "114001",
+      "114002",
+      "114003",
+      "114004",
+      "114005",
+      "114006"
+    ],
     "latin": "Bismillaahir rohmaanir rohiim. Qul a’uudzu birobbin naas. Malikin naas. Ilaahin naas. Min syarril waswaasil khonnaas. Alladzii yuwaswisu fii shuduurin naas. Minal jinnati wan naas.",
     "translation": "“Dengan menyebut nama Allah Yang Maha Pengasih lagi Maha Penyayang. Katakanlah: Aku berlindung kepada Rabb manusia. Raja manusia. Sembahan manusia, dari kejahatan (bisikan) syaitan yang biasa bersembunyi, yang membisikkan (kejahatan) ke dalam dada manusia, dari jin dan manusia.” (QS. An Naas: 1-6)",
     "source": "HR. Abu Daud no. 5082, Tirmidzi no. 3575",

@@ -13,6 +13,7 @@
     RotateCcw,
   } from '@lucide/svelte';
   import Counter from './Counter.svelte';
+  import AudioPlayer from './AudioPlayer.svelte';
   import { readings, sessionLabel } from './data';
   import { navigate, goHome, startSession } from './router.svelte';
   import { settings, zoomIn, zoomOut, toggleTheme, SCALE_MIN, SCALE_MAX } from './settings.svelte';
@@ -176,6 +177,10 @@
         <div class="page" in:fly={{ x: 36 * direction, duration: 280, opacity: 0 }}>
           {#if current}
             <p class="arabic" class:short={isShort} lang="ar" dir="rtl">{current.arabic}</p>
+
+            {#if current.audio}
+              <AudioPlayer clips={current.audio} title={current.title} album={sessionLabel[session]} />
+            {/if}
 
             <section class="block">
               <h2>Transliterasi</h2>

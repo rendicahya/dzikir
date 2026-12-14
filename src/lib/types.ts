@@ -9,6 +9,8 @@ export interface Dzikir {
   /** Human-readable instruction, e.g. "Dibaca 3x". */
   repeatLabel: string;
   arabic: string;
+  /** Recitation clips in public/audio/ (without .mp3), played in order. Qur'anic readings only. */
+  audio?: string[];
   latin: string;
   translation: string;
   /** Short citation, e.g. "HR. Muslim no. 2723" or "QS. An-Nahl: 98". */

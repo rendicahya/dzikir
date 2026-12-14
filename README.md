@@ -24,6 +24,7 @@ Bacaan disimpan di `src/data/pagi.json` dan `src/data/petang.json`, satu objek p
 | `repeat`      | Target penghitung (angka); `1` = tanpa penghitung            |
 | `repeatLabel` | Keterangan jumlah bacaan, mis. "Dibaca 3x"                   |
 | `arabic`      | Teks Arab (`٠` sebagai tanda jeda)                           |
+| `audio`       | (opsional) Nama file di `public/audio/` yang diputar berurutan |
 | `latin`       | Transliterasi                                                |
 | `translation` | Arti                                                         |
 | `source`      | Rujukan singkat, mis. `HR. Muslim no. 2723`                  |
@@ -36,6 +37,14 @@ Tipe TypeScript-nya ada di `src/lib/types.ts`.
 ## Gambar
 
 Gambar sumber ada di `design/`. Jalankan `npm run images` untuk menghasilkan versi AVIF/WebP responsif di `public/img/` serta ikon PNG dari `public/favicon.svg`.
+
+## Audio
+
+Bacaan ayat Al-Qur'an (ta'awudz, Ayat Kursi, Al-Ikhlas, Al-Falaq, An-Nas) memiliki audio murattal Mishary Rashid Alafasy (64 kbps) dari [everyayah.com](https://everyayah.com), disimpan per ayat di `public/audio/`. Jalankan `npm run audio` untuk mengunduh ulang file yang belum ada.
+
+## PWA
+
+App dapat dipasang (install) dan berjalan offline. Service worker dibuat oleh `vite-plugin-pwa` saat build dan menyimpan seluruh aset (termasuk audio) di cache; pembaruan dipasang otomatis. Manifest ada di `public/manifest.webmanifest`.
 
 ## Font
 
