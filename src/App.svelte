@@ -3,6 +3,7 @@
   import Reader from './lib/Reader.svelte';
   import { route } from './lib/router.svelte';
   import { sessionLabel } from './lib/data';
+  import UpdateButton from './lib/UpdateButton.svelte';
 
   $effect(() => {
     document.title = route.session ? `${sessionLabel[route.session]} · Dzikir` : 'Dzikir Pagi & Petang';
@@ -16,3 +17,5 @@
 {:else}
   <Home />
 {/if}
+
+<UpdateButton home={!route.session} />

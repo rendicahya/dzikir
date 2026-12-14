@@ -8,8 +8,9 @@ export default defineConfig({
   plugins: [
     svelte(),
     VitePWA({
-      registerType: 'autoUpdate',
-      injectRegister: 'script-defer',
+      // The app polls for a new version and shows an update button (src/lib/update.svelte.ts).
+      registerType: 'prompt',
+      injectRegister: false,
       // The manifest lives in public/manifest.webmanifest and is linked from index.html.
       manifest: false,
       workbox: {
