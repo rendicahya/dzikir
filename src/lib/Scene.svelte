@@ -102,6 +102,12 @@
       <stop offset="0.35" stop-color={pagi ? '#fff0b0' : '#ffb070'} stop-opacity="0.55" />
       <stop offset="1" stop-color={pagi ? '#ffe89a' : '#ff8a6a'} stop-opacity="0" />
     </radialGradient>
+    {#if !pagi}
+      <linearGradient id="meteor-tail" gradientUnits="userSpaceOnUse" x1="-34" y1="0" x2="0" y2="0">
+        <stop offset="0" stop-color="#fff" stop-opacity="0" />
+        <stop offset="1" stop-color="#fff" stop-opacity="0.95" />
+      </linearGradient>
+    {/if}
   </defs>
 
   {#if !pagi}
@@ -110,6 +116,18 @@
         <circle cx={x} cy={y} r="1.3" style="animation-delay: -{d}s" />
       {/each}
     </g>
+
+    <!-- Shooting stars: each streaks across for a moment, then waits out the
+         rest of its long cycle. The group is rotated so the streak travels
+         along its own x axis, down and to the left. -->
+    {#each [[404, 16, 13, 3], [104, 4, 21, 14]] as [x, y, t, d]}
+      <g transform="translate({x} {y}) rotate(152)">
+        <g class="meteor" style="animation-duration: {t}s; animation-delay: {d}s">
+          <path d="M-34 0H0" stroke="url(#meteor-tail)" />
+          <circle r="1.1" />
+        </g>
+      </g>
+    {/each}
   {/if}
 
   <!-- Sun -->
@@ -281,6 +299,14 @@
   .cloud { fill: var(--cloud); }
   .stars circle { fill: #fff; }
 
+  /* Hidden unless animating, so reduced-motion users see no frozen streak. */
+  .meteor {
+    opacity: 0;
+    fill: #fff;
+    stroke-width: 1.4;
+    stroke-linecap: round;
+  }
+
   .bird {
     fill: none;
     stroke: var(--bird);
@@ -326,6 +352,10 @@
 
     .stars circle {
       animation: twinkle 3.4s ease-in-out infinite alternate;
+    }
+
+    .meteor {
+      animation: shoot 13s ease-out infinite backwards;
     }
 
     .falling {
@@ -374,6 +404,14 @@
   @keyframes twinkle {
     from { opacity: 0.2; }
     to { opacity: 1; }
+  }
+
+  @keyframes shoot {
+    0% { transform: translateX(0); opacity: 0; }
+    1% { opacity: 1; }
+    5% { opacity: 0.9; }
+    7% { transform: translateX(150px); opacity: 0; }
+    100% { transform: translateX(150px); opacity: 0; }
   }
 
   @keyframes fall {
