@@ -61,7 +61,7 @@
   }
 
   .update :global(.spin) {
-    animation: spin 0.9s linear infinite;
+    animation: spin 1.8s linear infinite;
   }
 
   @keyframes spin {
