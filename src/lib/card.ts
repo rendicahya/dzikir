@@ -292,9 +292,6 @@ function appBlocks(ctx: Ctx, c: AppCard): Block[] {
     gap(18),
     textBlock(ctx, '— QS. Al-Ahzab: 41–42', `500 24px ${UI}`, FAINT, 32),
     gap(48),
-    textBlock(ctx, 'Tidak perlu instal, langsung pakai di browser.', `600 31px ${UI}`, TEXT, 46),
-    textBlock(ctx, 'Gratis, tanpa iklan, bisa dipakai offline.', `600 31px ${UI}`, TEXT, 46),
-    gap(36),
     pill(ctx, host, c.session),
   ];
 }
