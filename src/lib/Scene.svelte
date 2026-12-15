@@ -7,6 +7,23 @@
    */
   let { kind }: { kind: 'pagi' | 'petang' } = $props();
   const pagi = $derived(kind === 'pagi');
+
+  /** A pointed (ogee-ish) arch standing on (x, y), w wide and h tall. */
+  function arch(x: number, y: number, w: number, h: number) {
+    const top = y - h;
+    const m = x + w / 2;
+    return (
+      `M${x} ${y}V${top + w * 0.6}C${x} ${top + w * 0.2} ${m - w * 0.12} ${top + w * 0.06} ${m} ${top}` +
+      `C${m + w * 0.12} ${top + w * 0.06} ${x + w} ${top + w * 0.2} ${x + w} ${top + w * 0.6}V${y}Z`
+    );
+  }
+
+  /** A row of small merlons along a parapet, from x0 to x1 with their feet on y. */
+  function merlons(x0: number, x1: number, y: number) {
+    let d = '';
+    for (let x = x0; x <= x1 - 2.6; x += 5) d += `M${x} ${y}h2.6v-3h-2.6Z`;
+    return d;
+  }
 </script>
 
 {#snippet cloud(y: number, s: number, delay: number, dur: number)}
@@ -30,6 +47,46 @@
       <circle class="leaf-hi" cx="-3" cy="-21" r="5" />
     </g>
   </g>
+{/snippet}
+
+{#snippet minaret(cx: number)}
+  <!-- An Ottoman-style minaret: square base, two balconies, pencil cap. -->
+  <rect class="wall" x={cx - 8} y="180" width="16" height="34" />
+  <rect class="wall-shade" x={cx + 2} y="180" width="6" height="34" />
+  <rect class="roof" x={cx - 9} y="177" width="18" height="3" />
+  <rect class="wall" x={cx - 5.5} y="150" width="11" height="27" />
+  <rect class="wall-shade" x={cx + 1.5} y="150" width="4" height="27" />
+  <path class="roof-shade" d="M{cx - 5.5} 154 L{cx - 8.5} 149 H{cx + 8.5} L{cx + 5.5} 154 Z" />
+  <rect class="roof" x={cx - 9} y="145" width="18" height="4" rx="0.6" />
+  <rect class="wall" x={cx - 4.5} y="121" width="9" height="24" />
+  <rect class="wall-shade" x={cx + 1} y="121" width="3.5" height="24" />
+  <path class="roof-shade" d="M{cx - 4.5} 124 L{cx - 7} 120 H{cx + 7} L{cx + 4.5} 124 Z" />
+  <rect class="roof" x={cx - 7.5} y="117" width="15" height="3.5" rx="0.6" />
+  <rect class="wall" x={cx - 4} y="108" width="8" height="9" />
+  <rect class="wall-shade" x={cx + 1} y="108" width="3" height="9" />
+  <rect class="roof" x={cx - 5} y="105.5" width="10" height="2.5" rx="0.6" />
+  <path class="roof" d="M{cx - 4.6} 106 L{cx} 82 L{cx + 4.6} 106 Z" />
+  <path class="roof-shade" d="M{cx} 82 L{cx + 4.6} 106 H{cx + 1.2} Z" />
+  <rect class="trim" x={cx - 0.5} y="74" width="1" height="9" />
+  <circle class="trim" cx={cx} cy="79" r="1.3" />
+  <circle class="trim" cx={cx} cy="75.5" r="0.9" />
+  <path class="win" d="{arch(cx - 2.5, 200, 5, 9)} {arch(cx - 1.5, 172, 3, 8)} {arch(cx - 1.3, 140, 2.6, 7)}" />
+{/snippet}
+
+{#snippet wing(cx: number)}
+  <!-- A side hall with its own small dome. -->
+  <rect class="wall" x={cx - 8} y="155" width="16" height="9" />
+  <rect class="wall-shade" x={cx + 2} y="155" width="6" height="9" />
+  <path class="roof" d="M{cx - 9} 156 C{cx - 9} 146 {cx - 4} 141 {cx} 137.5 C{cx + 4} 141 {cx + 9} 146 {cx + 9} 156 Z" />
+  <path class="roof-shade" d="M{cx} 137.5 C{cx + 4} 141 {cx + 9} 146 {cx + 9} 156 H{cx + 4} C{cx + 4} 148 {cx + 3} 142 {cx} 137.5 Z" />
+  <rect class="trim" x={cx - 0.5} y="131" width="1" height="7" />
+  <circle class="trim" cx={cx} cy="134" r="1" />
+  <rect class="wall" x={cx - 16} y="166" width="32" height="48" />
+  <rect class="wall-shade" x={cx - 16} y="167" width="32" height="2.5" />
+  <rect class="roof" x={cx - 18} y="163" width="36" height="4" />
+  <path class="roof" d={merlons(cx - 17.5, cx + 18, 163)} />
+  <path class="win" d="{arch(cx - 11, 198, 7, 17)} {arch(cx + 4, 198, 7, 17)}" />
+  <circle class="win" cx={cx} cy="176" r="2.2" />
 {/snippet}
 
 {#snippet bird(x: number, y: number, delay: number)}
@@ -71,29 +128,42 @@
   <path class="hill-mid" d="M-320 196 Q-150 178 0 204 Q80 178 160 194 T320 188 T400 194 Q550 176 720 196 V260 H-320 Z" />
 
   <!-- Mosque -->
-  <g class="mosque">
-    <!-- minarets -->
-    <rect class="wall" x="113" y="122" width="13" height="88" />
-    <rect class="roof" x="110" y="142" width="19" height="4" rx="1" />
-    <path class="roof" d="M111 123 Q119.5 104 128 123 Z" />
-    <rect class="roof" x="118.6" y="96" width="1.8" height="10" />
-    <rect class="wall" x="274" y="122" width="13" height="88" />
-    <rect class="roof" x="271" y="142" width="19" height="4" rx="1" />
-    <path class="roof" d="M272 123 Q280.5 104 289 123 Z" />
-    <rect class="roof" x="279.6" y="96" width="1.8" height="10" />
-    <path class="win" d="M117 160 v-6 a2.5 2.5 0 0 1 5 0 v6 Z M278 160 v-6 a2.5 2.5 0 0 1 5 0 v6 Z" />
+  <!-- Shading is drawn on the right; in the morning the sun is on the right,
+       so the (symmetric) building is mirrored to throw its shadow left. It is
+       also scaled to 92% about its foot (200, 214) to keep the crescent clear
+       of the heading above. -->
+  <g class="mosque" transform={pagi ? 'matrix(-0.92 0 0 0.92 384 17.12)' : 'matrix(0.92 0 0 0.92 16 17.12)'}>
+    {@render minaret(116)}
+    {@render minaret(284)}
+    {@render wing(152)}
+    {@render wing(248)}
 
-    <!-- body -->
-    <rect class="wall" x="140" y="160" width="120" height="52" />
-    <rect class="roof" x="135" y="153" width="130" height="8" rx="1.5" />
-    <path class="roof" d="M156 154 C156 124 180 112 200 99 C220 112 244 124 244 154 Z" />
-    <rect class="roof" x="199" y="84" width="2" height="16" />
-    <path class="roof" d="M204 72 A7 7 0 1 0 204 86 A5.4 5.4 0 1 1 204 72 Z" />
-    <path class="door" d="M189 212 V188 Q200 172 211 188 V212 Z" />
+    <!-- main dome on its drum -->
+    <rect class="wall" x="174" y="124" width="52" height="22" />
+    <rect class="wall-shade" x="210" y="124" width="16" height="22" />
     <path
       class="win"
-      d="M151 190 v-10 a4 4 0 0 1 8 0 v10 Z M166 190 v-10 a4 4 0 0 1 8 0 v10 Z M226 190 v-10 a4 4 0 0 1 8 0 v10 Z M241 190 v-10 a4 4 0 0 1 8 0 v10 Z"
+      d="{arch(179, 142, 4, 11)} {arch(187, 142, 4, 11)} {arch(195, 142, 4, 11)} {arch(203, 142, 4, 11)} {arch(211, 142, 4, 11)} {arch(219, 142, 4, 11)}"
     />
+    <rect class="roof" x="172" y="121" width="56" height="3.5" rx="0.8" />
+    <path class="roof" d="M172 122 C168 104 184 92 200 84 C216 92 232 104 228 122 Z" />
+    <path class="roof-shade" d="M200 84 C216 92 232 104 228 122 H212 C216 106 210 92 200 84 Z" />
+    <path class="roof-hi" d="M180 113 C181 104 188 96 195 91" />
+    <rect class="trim" x="199.3" y="70" width="1.4" height="15" />
+    <circle class="trim" cx="200" cy="80" r="2.2" />
+    <circle class="trim" cx="200" cy="74.5" r="1.5" />
+    <path class="trim" d="M202 61.42 A5 5 0 1 0 202 70.58 A4.7 4.7 0 0 1 202 61.42 Z" />
+
+    <!-- prayer hall with its portal -->
+    <rect class="wall" x="168" y="146" width="64" height="68" />
+    <rect class="wall-shade" x="168" y="147" width="64" height="2.5" />
+    <rect class="roof" x="166" y="143" width="68" height="4" />
+    <path class="roof" d={merlons(166.5, 234, 143)} />
+    <path class="trim" d="M182 214 V178 C182 167 191 160 200 155 C209 160 218 167 218 178 V214 Z" />
+    <path class="wall-shade" d="M186 214 V179 C186 170 193 164 200 160 C207 164 214 170 214 179 V214 Z" />
+    <path class="door" d="M192 214 V192 C192 187 196 184 200 182 C204 184 208 187 208 192 V214 Z" />
+    <circle class="win" cx="200" cy="172" r="3" />
+    <path class="win" d="{arch(172, 198, 6, 14)} {arch(222, 198, 6, 14)} {arch(173, 168, 4, 9)} {arch(223, 168, 4, 9)}" />
   </g>
 
   <!-- Trees -->
@@ -156,7 +226,11 @@
     --tree-hi: #5aab5c;
     --trunk: #6b5136;
     --wall: #fbf1dc;
+    --wall-shade: #e6d3ae;
     --roof: #3c8a4f;
+    --roof-shade: #2c6f3e;
+    --roof-hi: #6cb87c;
+    --trim: #d4a94a;
     --door: #4f6a4a;
     --win: #6c8064;
     --sun: #fff6cf;
@@ -172,7 +246,11 @@
     --tree-hi: #6e4282;
     --trunk: #3d2149;
     --wall: #f4d6bb;
+    --wall-shade: #d9b096;
     --roof: #6b3a6e;
+    --roof-shade: #532a57;
+    --roof-hi: #8f5796;
+    --trim: #f0b562;
     --door: #4a2240;
     --win: #ffc768;
     --sun: #ffd58a;
@@ -185,6 +263,15 @@
   .ground { fill: var(--ground); }
   .wall { fill: var(--wall); }
   .roof { fill: var(--roof); }
+  .wall-shade { fill: var(--wall-shade); }
+  .roof-shade { fill: var(--roof-shade); }
+  .trim { fill: var(--trim); }
+  .roof-hi {
+    fill: none;
+    stroke: var(--roof-hi);
+    stroke-width: 1.6;
+    stroke-linecap: round;
+  }
   .door { fill: var(--door); }
   .win { fill: var(--win); }
   .trunk { fill: var(--trunk); }

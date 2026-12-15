@@ -443,7 +443,7 @@ function drawApp(ctx: Ctx, c: AppCard, scene: HTMLImageElement | null, icon: HTM
   // Centre the content between the top safe line and the top of the hills.
   const blocks = appBlocks(ctx, c, icon);
   const content = sum(blocks);
-  const bottom = sceneTop + SCENE_H * 0.3;
+  const bottom = sceneTop + SCENE_H * 0.24;
   let y = Math.max(SAFE_Y, (SAFE_Y + bottom - content) / 2);
   ctx.save();
   ctx.shadowColor = 'rgba(0,0,0,0.25)';
