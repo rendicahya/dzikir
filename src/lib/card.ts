@@ -150,11 +150,19 @@ interface Block {
 
 const gap = (height: number): Block => ({ height, draw: () => {} });
 
-function textBlock(ctx: Ctx, text: string, font: string, color: string, lh: number, opts: { rtl?: boolean; spacing?: number; align?: CanvasTextAlign } = {}): Block {
+function textBlock(
+  ctx: Ctx,
+  text: string,
+  font: string,
+  color: string,
+  lh: number,
+  opts: { rtl?: boolean; spacing?: number; align?: CanvasTextAlign; width?: number } = {},
+): Block {
+  const width = opts.width ?? TEXT_W;
   ctx.font = font;
   setSpacing(ctx, opts.spacing ?? 0);
   ctx.direction = opts.rtl ? 'rtl' : 'ltr';
-  const lines = wrap(ctx, text, TEXT_W);
+  const lines = text.split('\n').flatMap((part) => wrap(ctx, part, width));
   return {
     height: lines.length * lh,
     draw(ctx, x, y) {
@@ -165,7 +173,7 @@ function textBlock(ctx: Ctx, text: string, font: string, color: string, lh: numb
       ctx.textBaseline = 'middle';
       const align = opts.align ?? 'center';
       ctx.textAlign = align;
-      const tx = align === 'center' ? x + TEXT_W / 2 : align === 'right' ? x + TEXT_W : x;
+      const tx = align === 'center' ? x + width / 2 : align === 'right' ? x + width : x;
       lines.forEach((l, i) => ctx.fillText(l, tx, y + lh * (i + 0.5)));
       setSpacing(ctx, 0);
       ctx.direction = 'ltr';
@@ -271,38 +279,205 @@ function finishBlocks(ctx: Ctx, c: FinishCard): Block[] {
 const AHZAB =
   'يٰٓاَيُّهَا الَّذِيْنَ اٰمَنُوا اذْكُرُوا اللّٰهَ ذِكْرًا كَثِيْرًا ۙ وَّسَبِّحُوْهُ بُكْرَةً وَّاَصِيْلًا';
 
-function appBlocks(ctx: Ctx, c: AppCard): Block[] {
+/*
+ * The app card is a poster rather than a panel: light text straight on a deeper sky,
+ * a faint geometric pattern, the app icon, and the landscape along the bottom.
+ */
+
+const POSTER_W = W - 2 * 100;
+
+const POSTER_SKY: Record<Session, [number, string][]> = {
+  pagi: [[0, '#0b3d44'], [0.3, '#15606a'], [0.58, '#3f9cb8'], [0.8, '#a9dcec'], [1, '#fde9a8']],
+  petang: [[0, '#140d2e'], [0.3, '#33215e'], [0.58, '#7a3f86'], [0.8, '#d9678a'], [1, '#f7a35c']],
+};
+
+/** The gold of the icon's crescent. */
+const GOLD = '#f2c45a';
+
+function ornament(): Block {
+  return {
+    height: 20,
+    draw(ctx, x, y) {
+      const cx = x + POSTER_W / 2;
+      const cy = y + 10;
+      ctx.fillStyle = 'rgba(255,255,255,0.45)';
+      ctx.fillRect(cx - 150, cy - 1, 120, 2);
+      ctx.fillRect(cx + 30, cy - 1, 120, 2);
+      ctx.fillStyle = GOLD;
+      ctx.beginPath();
+      ctx.moveTo(cx, cy - 10);
+      ctx.lineTo(cx + 10, cy);
+      ctx.lineTo(cx, cy + 10);
+      ctx.lineTo(cx - 10, cy);
+      ctx.closePath();
+      ctx.fill();
+    },
+  };
+}
+
+function iconBlock(icon: HTMLImageElement | null, size: number): Block {
+  return {
+    height: size,
+    draw(ctx, x, y) {
+      const cx = x + POSTER_W / 2;
+      const glow = ctx.createRadialGradient(cx, y + size / 2, size * 0.2, cx, y + size / 2, size * 1.3);
+      glow.addColorStop(0, 'rgba(255,240,200,0.35)');
+      glow.addColorStop(1, 'rgba(255,240,200,0)');
+      ctx.fillStyle = glow;
+      ctx.fillRect(cx - size * 1.3, y - size * 0.8, size * 2.6, size * 2.6);
+      if (!icon) return;
+      ctx.save();
+      ctx.shadowColor = 'rgba(0,0,0,0.35)';
+      ctx.shadowBlur = 40;
+      ctx.shadowOffsetY = 14;
+      ctx.drawImage(icon, cx - size / 2, y, size, size);
+      ctx.restore();
+    },
+  };
+}
+
+function cta(ctx: Ctx, text: string, session: Session): Block {
+  const font = `700 36px ${UI}`;
+  ctx.font = font;
+  const h = 86;
+  const w = ctx.measureText(text).width + 96;
+  return {
+    height: h,
+    draw(ctx, x, y) {
+      const px = x + (POSTER_W - w) / 2;
+      ctx.save();
+      ctx.shadowColor = 'rgba(0,0,0,0.28)';
+      ctx.shadowBlur = 30;
+      ctx.shadowOffsetY = 10;
+      ctx.fillStyle = '#fffcf6';
+      ctx.beginPath();
+      ctx.roundRect(px, y, w, h, h / 2);
+      ctx.fill();
+      ctx.restore();
+      ctx.font = font;
+      ctx.fillStyle = ACCENT[session];
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText(text, px + w / 2, y + h / 2 + 2);
+    },
+  };
+}
+
+/** Eight-pointed stars on a grid, fading out towards the landscape. */
+function pattern(ctx: Ctx, bottom: number) {
+  const step = 132;
+  ctx.save();
+  ctx.strokeStyle = '#ffffff';
+  ctx.lineWidth = 2;
+  for (let row = 0, y = 40; y < bottom; row++, y += step) {
+    ctx.globalAlpha = 0.075 * (1 - y / bottom);
+    for (let x = row % 2 ? step / 2 : 0; x <= W + step; x += step) {
+      for (const turn of [0, Math.PI / 4]) {
+        ctx.save();
+        ctx.translate(x, y);
+        ctx.rotate(turn);
+        ctx.strokeRect(-26, -26, 52, 52);
+        ctx.restore();
+      }
+    }
+  }
+  ctx.restore();
+}
+
+/** A fixed scatter of stars for the evening sky. */
+function stars(ctx: Ctx, bottom: number) {
+  let seed = 7;
+  const rand = () => ((seed = (seed * 16807) % 2147483647) - 1) / 2147483646;
+  ctx.save();
+  ctx.fillStyle = '#ffffff';
+  for (let i = 0; i < 70; i++) {
+    const y = rand() * bottom;
+    ctx.globalAlpha = (0.25 + rand() * 0.6) * (1 - y / bottom);
+    ctx.beginPath();
+    ctx.arc(rand() * W, y, 1.2 + rand() * 2.2, 0, Math.PI * 2);
+    ctx.fill();
+  }
+  ctx.restore();
+}
+
+function appBlocks(ctx: Ctx, c: AppCard, icon: HTMLImageElement | null): Block[] {
   const host = location.host + import.meta.env.BASE_URL.replace(/\/$/, '');
+  const width = POSTER_W;
   return [
-    eyebrow(ctx, 'Aplikasi', c.session),
-    gap(18),
-    textBlock(ctx, 'Dzikir Pagi & Petang', `700 58px ${UI}`, TEXT, 70),
-    gap(48),
-    textBlock(ctx, AHZAB, `54px ${AR}`, ACCENT[c.session], 108, { rtl: true }),
-    gap(30),
-    rule(),
-    gap(30),
+    iconBlock(icon, 184),
+    gap(56),
+    textBlock(ctx, 'Dzikir\nPagi & Petang', `800 104px ${UI}`, '#ffffff', 116, { width }),
+    gap(40),
+    ornament(),
+    gap(40),
+    textBlock(ctx, AHZAB, `58px ${AR}`, '#ffffff', 118, { rtl: true, width }),
+    gap(24),
     textBlock(
       ctx,
-      'Wahai orang-orang yang beriman, ingatlah Allah dengan zikir sebanyak-banyaknya, dan bertasbihlah kepada-Nya pada waktu pagi dan petang.',
-      `500 31px ${UI}`,
-      MUTED,
-      48,
+      '“Wahai orang-orang yang beriman, ingatlah Allah dengan zikir sebanyak-banyaknya, dan bertasbihlah kepada-Nya pada waktu pagi dan petang.”',
+      `italic 400 31px ${UI}`,
+      'rgba(255,255,255,0.86)',
+      47,
+      { width },
     ),
-    gap(18),
-    textBlock(ctx, '— QS. Al-Ahzab: 41–42', `500 24px ${UI}`, FAINT, 32),
-    gap(48),
-    pill(ctx, host, c.session),
+    gap(16),
+    textBlock(ctx, 'QS. Al-Ahzab: 41–42', `700 23px ${UI}`, GOLD, 32, { spacing: 3, width }),
+    gap(60),
+    cta(ctx, host, c.session),
   ];
 }
 
 const sum = (blocks: Block[]) => blocks.reduce((h, b) => h + b.height, 0);
 
+function drawApp(ctx: Ctx, c: AppCard, scene: HTMLImageElement | null, icon: HTMLImageElement | null) {
+  const sky = ctx.createLinearGradient(0, 0, 0, H);
+  for (const [at, color] of POSTER_SKY[c.session]) sky.addColorStop(at, color);
+  ctx.fillStyle = sky;
+  ctx.fillRect(0, 0, W, H);
+
+  const sceneTop = H - SCENE_H;
+  pattern(ctx, sceneTop + 200);
+  if (c.session === 'petang') stars(ctx, sceneTop);
+  if (scene) ctx.drawImage(scene, 0, sceneTop, W, SCENE_H);
+
+  // Centre the content between the top safe line and the top of the hills.
+  const blocks = appBlocks(ctx, c, icon);
+  const content = sum(blocks);
+  const bottom = sceneTop + SCENE_H * 0.3;
+  let y = Math.max(SAFE_Y, (SAFE_Y + bottom - content) / 2);
+  ctx.save();
+  ctx.shadowColor = 'rgba(0,0,0,0.25)';
+  ctx.shadowBlur = 18;
+  ctx.shadowOffsetY = 4;
+  for (const b of blocks) {
+    b.draw(ctx, (W - POSTER_W) / 2, y);
+    y += b.height;
+  }
+  ctx.restore();
+}
+
+function toPng(canvas: HTMLCanvasElement): Promise<Blob> {
+  return new Promise((resolve, reject) =>
+    canvas.toBlob((b) => (b ? resolve(b) : reject(new Error('toBlob failed'))), 'image/png'),
+  );
+}
+
 export async function renderCard(card: Card): Promise<Blob> {
-  const [scene] = await Promise.all([sceneImage(), ready()]);
+  const [scene, icon] = await Promise.all([
+    sceneImage(),
+    card.kind === 'app' ? loadImage(`${import.meta.env.BASE_URL}icon-512.png`) : null,
+    ready(),
+  ]);
 
   const canvas = document.createElement('canvas');
   const ctx = canvas.getContext('2d')!;
+
+  if (card.kind === 'app') {
+    canvas.width = W;
+    canvas.height = H;
+    drawApp(ctx, card, scene, icon);
+    return toPng(canvas);
+  }
 
   // Pick the largest type that keeps the panel inside the story's safe area.
   let blocks: Block[] = [];
@@ -312,8 +487,7 @@ export async function renderCard(card: Card): Promise<Blob> {
       blocks = readingBlocks(ctx, card, ar, tr);
       if (sum(blocks) + 2 * (PAD + SAFE_Y) <= H) break;
     }
-  } else if (card.kind === 'finish') blocks = finishBlocks(ctx, card);
-  else blocks = appBlocks(ctx, card);
+  } else blocks = finishBlocks(ctx, card);
 
   const content = sum(blocks);
   canvas.width = W;
@@ -345,7 +519,5 @@ export async function renderCard(card: Card): Promise<Blob> {
     y += b.height;
   }
 
-  return new Promise((resolve, reject) =>
-    canvas.toBlob((b) => (b ? resolve(b) : reject(new Error('toBlob failed'))), 'image/png'),
-  );
+  return toPng(canvas);
 }
