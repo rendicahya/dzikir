@@ -219,6 +219,20 @@
     "benefit": "Barangsiapa mengucapkan dzikir ini di siang hari dalam keadaan penuh keyakinan, lalu ia mati pada hari tersebut sebelum petang hari, maka ia termasuk penghuni surga. Barangsiapa yang mengucapkannya di malam hari dalam keadaan penuh keyakinan, lalu ia mati sebelum pagi, maka ia termasuk penghuni surga."
   },
   {
+    "id": 20,
+    "title": "Persaksian Tauhid",
+    "repeat": 4,
+    "repeatLabel": "Dibaca 4x",
+    "arabic": "اَللَّهُمَّ إِنِّيْ أَمْسَيْتُ أُشْهِدُكَ وَأُشْهِدُ حَمَلَةَ عَرْشِكَ ٠ وَمَلاَئِكَتَكَ ٠ وَجَمِيْعَ خَلْقِكَ ٠ أَنَّكَ أَنْتَ اللهُ لاَ إِلَـهَ إِلاَّ أَنْتَ ٠ وَحْدَكَ لاَ شَرِيْكَ لَكَ ٠ وَأَنَّ مُحَمَّدًا عَبْدُكَ وَرَسُوْلُكَ",
+    "latin": "Allāhumma innī amsaitu usyhiduka wa usyhidu ḥamalata ‘arsyika, wa malā’ikataka, wa jamī‘a khalqika, annaka antallāhu lā ilāha illā anta, waḥdaka lā syarīka laka, wa anna Muḥammadan ‘abduka wa rasūluk.",
+    "translation": "“Ya Allah, sesungguhnya di waktu petang ini aku mempersaksikan Engkau, malaikat yang memikul ‘Arsy-Mu, malaikat-malaikat-Mu, dan seluruh makhluk-Mu, bahwa sesungguhnya Engkau adalah Allah, tidak ada Ilah yang berhak diibadahi dengan benar kecuali Engkau semata, tidak ada sekutu bagi-Mu, dan bahwa Muhammad adalah hamba dan utusan-Mu.”",
+    "source": "HR. Abu Daud no. 5069",
+    "hadith": [
+      "Dari Anas bin Malik radhiyallahu ‘anhu, Rasulullah ﷺ bersabda, “Barangsiapa mengucapkan di waktu pagi atau petang: Allāhumma innī aṣbaḥtu usyhiduka … hingga akhir doa, maka Allah membebaskan seperempat dirinya dari neraka. Barangsiapa mengucapkannya dua kali, Allah membebaskan separuh dirinya dari neraka. Barangsiapa mengucapkannya tiga kali, Allah membebaskan tiga perempat dirinya dari neraka. Dan barangsiapa mengucapkannya empat kali, Allah membebaskannya dari neraka.”"
+    ],
+    "benefit": "Barangsiapa membacanya empat kali di waktu pagi atau petang, Allah membebaskannya dari api neraka."
+  },
+  {
     "id": 10,
     "title": "Doa Memohon Kesehatan",
     "repeat": 3,
@@ -238,7 +252,7 @@
     ],
     "latin": "Allāhumma ‘āfinī fī badanī, Allāhumma ‘āfinī fī sam‘ī, Allāhumma ‘āfinī fī baṣarī, lā ilāha illā anta. Allāhumma innī a‘ūżu bika minal-kufri wal-faqr, wa a‘ūżu bika min ‘ażābil-qabr, lā ilāha illā anta.",
     "translation": "“Ya Allah, selamatkanlah tubuhku (dari penyakit dan dari apa yang tidak aku inginkan). Ya Allah, selamatkanlah pendengaranku (dari penyakit dan maksiat atau dari apa yang tidak aku inginkan). Ya Allah, selamatkanlah penglihatanku, tidak ada Ilah yang berhak diibadahi dengan benar kecuali Engkau. Ya Allah, sesungguhnya aku berlindung kepada-Mu dari kekufuran dan kefakiran. Aku berlindung kepada-Mu dari siksa kubur, tidak ada Ilah yang berhak diibadahi dengan benar kecuali Engkau.”",
-    "source": "HR. Al-Bukhari dalam Shahiib al-Adabil Mufrad no. 701",
+    "source": "HR. Abu Daud no. 5090 dan Al-Bukhari dalam Shahih al-Adabil Mufrad no. 701",
     "hadith": [
       "Dari ‘Abdurrahman bin Abi Bakrah, ia berkata kepada ayahnya, “Wahai ayahku, aku mendengar engkau berdoa setiap pagi: Allāhumma ‘āfinī fī badanī, Allāhumma ‘āfinī fī sam‘ī, Allāhumma ‘āfinī fī baṣarī, lā ilāha illā anta. Engkau mengulanginya tiga kali di waktu pagi dan tiga kali di waktu petang.”",
       "Ayahnya menjawab, “Sesungguhnya aku mendengar Rasulullah ﷺ berdoa dengan doa ini, maka aku senang mengikuti sunnah beliau.”"
@@ -402,15 +416,15 @@
     "title": "Istighfar",
     "repeat": 100,
     "repeatLabel": "Dibaca 100x dalam sehari",
-    "arabic": "أَسْتَغْفِرُ اللهَ وَأَتُوْبُ إِلَيْهِ",
+    "arabic": "أَسْتَغْفِرُ اللهَ",
     "audio": [
-      "hm096"
+      "hm096a"
     ],
     "sync": [
       [0, 0]
     ],
-    "latin": "Astagfirullāha wa atūbu ilaih.",
-    "translation": "\"Aku memohon ampun kepada Allah dan bertobat kepada-Nya.”",
+    "latin": "Astagfirullāh.",
+    "translation": "“Aku memohon ampun kepada Allah.”",
     "source": "HR. Bukhari no. 6307 dan Muslim no. 2702",
     "hadith": [
       "Dari Abu Hurairah radhiyallahu ‘anhu, ia berkata: Aku mendengar Rasulullah ﷺ bersabda, “Demi Allah, sungguh aku beristighfar kepada Allah dan bertaubat kepada-Nya dalam sehari lebih dari tujuh puluh kali.” (HR. Bukhari)",

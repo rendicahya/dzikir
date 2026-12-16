@@ -22,6 +22,7 @@ const hisn = [
   ['hm078a', 78, 0, 12.0], // Allahumma bika ashbahnaa
   ['hm078b', 78, 14.9, 0], // Allahumma bika amsainaa (the clip's evening wording)
   ['hm079', 79, 0, 0], // Sayyidul istighfar
+  ['hm080', 80, 0, 21.0], // Allahumma innii ashbahtu usyhiduka (morning wording only)
   ['hm082', 82, 0, 27.2], // Allahumma 'aafinii fii badanii
   ['hm084', 84, 0, 0], // Allahumma innii as-alukal 'afwa
   ['hm085', 85, 0, 0], // Allahumma 'aalimal ghaibi
@@ -32,7 +33,7 @@ const hisn = [
   ['hm092', 92, 0, 11.6], // Laa ilaaha illallaah wahdahu …
   ['hm094', 94, 0, 12.0], // Subhaanallaahi wa bihamdihi 'adada khalqih
   ['hm095', 95, 0, 9.6], // Allahumma innii as-aluka 'ilman naafi'an
-  ['hm096', 96, 0, 4.6], // Astaghfirullaaha wa atuubu ilaih
+  ['hm096a', 96, 0, 2.1], // Astaghfirullaah (the clip's "wa atuubu ilaih" cut off at the dip before it)
   ['hm097', 97, 0, 6.0], // A'uudzu bikalimaatillaahit taammaat
 ];
 
