@@ -227,11 +227,25 @@
     const opts = { passive: true };
     el.addEventListener('wheel', noteHandScroll, opts);
     el.addEventListener('touchmove', noteHandScroll, opts);
+    el.addEventListener('click', jumpToPhrase);
     return () => {
       el.removeEventListener('wheel', noteHandScroll);
       el.removeEventListener('touchmove', noteHandScroll);
+      el.removeEventListener('click', jumpToPhrase);
     };
   });
+
+  // Tapping a phrase plays the recitation from that phrase. Delegated from the
+  // scroller; keyboard users still have the play button.
+  let player: { seek: (clip: number, at: number) => void } | undefined = $state();
+
+  function jumpToPhrase(e: MouseEvent) {
+    const el = (e.target as Element).closest<HTMLElement>('.phrase[data-i]');
+    if (!el || !phrases || !player || getSelection()?.toString()) return;
+    const [clip, at] = phrases.sync[Number(el.dataset.i)];
+    handScrolledAt = 0;
+    player.seek(clip, at);
+  }
 
   $effect(() => {
     if (spoken < 0 || !scroller) return;
@@ -353,6 +367,7 @@
                 clips={current.audio}
                 title={current.title}
                 album={sessionLabel[session]}
+                bind:this={player}
                 onposition={(p) => (playback = p)}
               />
             {/if}
@@ -361,12 +376,13 @@
               {@const first = split.basmalah ? 1 : 0}
               {#if split.basmalah}
                 <p class="arabic basmalah" lang="ar" dir="rtl">
-                  <span class="phrase" class:spoken={spoken === 0}>{phrases.ar[0]}</span>
+                  <span class="phrase" data-i="0" class:spoken={spoken === 0}>{phrases.ar[0]}</span>
                 </p>
               {/if}
               <p class="arabic" class:short={isShort} lang="ar" dir="rtl">
                 {#each phrases.ar as part, i (i)}{#if i >= first}{#if i > first}{' ٠ '}{/if}<span
                       class="phrase"
+                      data-i={i}
                       class:spoken={spoken === i}>{part}</span
                     >{/if}{/each}
               </p>
@@ -374,7 +390,7 @@
               <section class="block">
                 <h2>Transliterasi</h2>
                 <p class="latin">
-                  {#each phrases.la as part, i (i)}{#if i > 0}{' '}{/if}<span class="phrase" class:spoken={spoken === i}
+                  {#each phrases.la as part, i (i)}{#if i > 0}{' '}{/if}<span class="phrase" data-i={i} class:spoken={spoken === i}
                       >{part}</span
                     >{/each}
                 </p>
@@ -877,6 +893,18 @@
     transition:
       background-size 0.5s var(--ease),
       background-position 0s;
+  }
+
+  /* Each phrase can be tapped to play the recitation from there. */
+  .phrase {
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  @media (hover: hover) {
+    .phrase:not(.spoken):hover {
+      background-color: rgb(250 204 21 / 0.12);
+    }
   }
 
   :global(:root[data-theme='dark']) .phrase {

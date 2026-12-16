@@ -64,17 +64,39 @@
     frame = requestAnimationFrame(follow);
   }
 
-  async function playClip(i: number) {
+  let loaded = -1; // which clip audio.src currently holds
+
+  /** Jumps to `at` seconds into clip `i` and plays from there. */
+  export function seek(i: number, at: number) {
+    if (i === loaded && !loading && !failed && audio.duration) {
+      token++;
+      clip = i;
+      audio.currentTime = at;
+      time = at;
+      fraction = at / audio.duration;
+      if (audio.paused) audio.play().catch(() => (failed = true));
+      return;
+    }
+    playClip(i, at);
+  }
+
+  async function playClip(i: number, at = 0) {
     const mine = ++token;
     clip = i;
     fraction = 0;
-    time = 0;
+    time = at;
     loading = true;
     failed = false;
     try {
       const src = await load(`${base}audio/${clips[i]}.mp3`);
       if (mine !== token) return;
       if (audio.src !== src) audio.src = src;
+      loaded = i;
+      if (at > 0) {
+        if (audio.readyState < 1) await new Promise((r) => audio.addEventListener('loadedmetadata', r, { once: true }));
+        if (mine !== token) return;
+        audio.currentTime = at;
+      }
       await audio.play();
     } catch {
       if (mine === token) {
