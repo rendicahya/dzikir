@@ -30,7 +30,6 @@
       <span class="title">
         <span class="kicker">Dzikir</span>
         <span class="name">Pagi</span>
-        {#if current === 'pagi'}<span class="now">Waktunya sekarang</span>{/if}
         <span class="cta" class:current={current === 'pagi'}>Mulai baca <ArrowRight size={18} strokeWidth={2.5} /></span>
       </span>
       <span class="stage"><Scene kind="pagi" /></span>
@@ -44,7 +43,6 @@
       <span class="title">
         <span class="kicker">Dzikir</span>
         <span class="name">Petang</span>
-        {#if current === 'petang'}<span class="now">Waktunya sekarang</span>{/if}
         <span class="cta" class:current={current === 'petang'}>Mulai baca <ArrowRight size={18} strokeWidth={2.5} /></span>
       </span>
       <span class="stage"><Scene kind="petang" /></span>
@@ -223,23 +221,6 @@
     text-shadow: 0 2px 10px rgb(60 20 70 / 0.35);
   }
 
-  .now {
-    margin-top: 10px;
-    padding: 4px 11px;
-    border-radius: 99px;
-    font-size: 0.72rem;
-    font-weight: 700;
-    letter-spacing: 0.02em;
-    text-shadow: none;
-    background: rgb(255 255 255 / 0.55);
-    color: #145249;
-  }
-
-  .petang .now {
-    background: rgb(255 255 255 / 0.2);
-    color: #fff;
-  }
-
   /* A clear button inside each half, so the scenes read as something to tap.
      It is a span: the whole half is already the button. */
   .cta {
@@ -262,10 +243,6 @@
     transition:
       transform 0.2s var(--ease),
       box-shadow 0.2s var(--ease);
-  }
-
-  .now + .cta {
-    margin-top: 8px;
   }
 
   .petang .cta {
