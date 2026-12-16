@@ -805,25 +805,33 @@
     text-align: center;
   }
 
-  /* The phrase being recited. The highlight is drawn with background and shadow
-     only, so turning it on or off never moves the text. */
+  /* The phrase being recited, marked like a yellow highlighter. The highlight is
+     drawn with background, padding and shadow only; vertical padding on an
+     inline box does not change line height, so turning it on or off never
+     moves the text. */
   .phrase {
+    --highlight: rgb(250 204 21 / 0.38);
     border-radius: 0.3em;
     box-decoration-break: clone;
     -webkit-box-decoration-break: clone;
     transition:
       background-color 0.25s var(--ease),
-      box-shadow 0.25s var(--ease),
-      color 0.25s var(--ease);
+      box-shadow 0.25s var(--ease);
+  }
+
+  :global(:root[data-theme='dark']) .phrase {
+    --highlight: rgb(250 204 21 / 0.24);
   }
 
   .phrase.spoken {
-    background-color: color-mix(in srgb, var(--accent) 16%, transparent);
-    box-shadow: 0 0 0 0.14em color-mix(in srgb, var(--accent) 16%, transparent);
+    background-color: var(--highlight);
+    box-shadow: 0 0 0 0.14em var(--highlight);
   }
 
-  .arabic .phrase.spoken {
-    color: var(--accent-strong);
+  /* Arabic harakat sit well above and below the font's content box, so the
+     box is stretched to take them in. The line height (2.15) leaves room. */
+  .arabic .phrase {
+    padding-block: 0.32em 0.38em;
   }
 
   .block {
