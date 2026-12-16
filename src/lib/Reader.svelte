@@ -806,32 +806,59 @@
   }
 
   /* The phrase being recited, marked like a yellow highlighter. The highlight is
-     drawn with background, padding and shadow only; vertical padding on an
-     inline box does not change line height, so turning it on or off never
-     moves the text. */
+     a background stroke only; padding on an inline box (cancelled by an equal
+     negative margin sideways) does not change line height or flow, so the
+     text never moves.
+
+     The stroke is swept in the reading direction: it grows from the start of
+     the phrase as recitation reaches it, and leaves by shrinking towards the
+     end, so the mark appears to travel from one phrase to the next. This works
+     because a transition follows the state being entered: the anchor side
+     (background-position) flips instantly and only the width animates. */
   .phrase {
     --highlight: rgb(250 204 21 / 0.38);
+    --from: 0%;
+    --to: 100%;
+    padding: 0.12em 0.14em;
+    margin-inline: -0.14em;
     border-radius: 0.3em;
     box-decoration-break: clone;
     -webkit-box-decoration-break: clone;
+    background-image: linear-gradient(var(--highlight), var(--highlight));
+    background-repeat: no-repeat;
+    background-size: 0% 100%;
+    background-position: var(--to) 0;
     transition:
-      background-color 0.25s var(--ease),
-      box-shadow 0.25s var(--ease);
+      background-size 0.4s var(--ease),
+      background-position 0s;
+  }
+
+  .phrase.spoken {
+    background-size: 100% 100%;
+    background-position: var(--from) 0;
+    transition:
+      background-size 0.5s var(--ease),
+      background-position 0s;
   }
 
   :global(:root[data-theme='dark']) .phrase {
     --highlight: rgb(250 204 21 / 0.24);
   }
 
-  .phrase.spoken {
-    background-color: var(--highlight);
-    box-shadow: 0 0 0 0.14em var(--highlight);
+  /* Arabic reads right to left, and its harakat sit well above and below the
+     font's content box, so the box is stretched to take them in. The line
+     height (2.15) leaves room. */
+  .arabic .phrase {
+    --from: 100%;
+    --to: 0%;
+    padding-block: 0.32em 0.38em;
   }
 
-  /* Arabic harakat sit well above and below the font's content box, so the
-     box is stretched to take them in. The line height (2.15) leaves room. */
-  .arabic .phrase {
-    padding-block: 0.32em 0.38em;
+  @media (prefers-reduced-motion: reduce) {
+    .phrase,
+    .phrase.spoken {
+      transition: none;
+    }
   }
 
   .block {
