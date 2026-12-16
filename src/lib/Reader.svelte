@@ -214,6 +214,41 @@
     });
     return at;
   });
+
+  // Follow the recitation: when the highlighted Arabic phrase drifts out of the
+  // comfortable middle of the view, glide it back to about a quarter down.
+  // A reader who scrolls by hand is left alone for a few seconds.
+  let handScrolledAt = 0;
+  const noteHandScroll = () => (handScrolledAt = performance.now());
+
+  $effect(() => {
+    const el = scroller;
+    if (!el) return;
+    const opts = { passive: true };
+    el.addEventListener('wheel', noteHandScroll, opts);
+    el.addEventListener('touchmove', noteHandScroll, opts);
+    return () => {
+      el.removeEventListener('wheel', noteHandScroll);
+      el.removeEventListener('touchmove', noteHandScroll);
+    };
+  });
+
+  $effect(() => {
+    if (spoken < 0 || !scroller) return;
+    if (performance.now() - handScrolledAt < 4000) return;
+    const el = scroller.querySelector<HTMLElement>('.arabic .phrase.spoken');
+    if (!el) return;
+    const view = scroller.getBoundingClientRect();
+    const box = el.getBoundingClientRect();
+    const top = box.top - view.top;
+    const bottom = box.bottom - view.top;
+    if (top >= view.height * 0.1 && bottom <= view.height * 0.75) return;
+    const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    scroller.scrollTo({
+      top: scroller.scrollTop + top - view.height * 0.25,
+      behavior: still ? 'auto' : 'smooth',
+    });
+  });
 </script>
 
 <svelte:window {onkeydown} />
@@ -306,7 +341,10 @@
       </div>
     </header>
 
-    <div class="scroller" bind:this={scroller} use:swipe={{ onleft: advance, onright: prev }}>
+    <div
+      class="scroller"
+      bind:this={scroller}
+      use:swipe={{ onleft: advance, onright: prev }}>
       {#key index}
         <div class="page" in:fly={{ x: 36 * direction, duration: 280, opacity: 0 }}>
           {#if current}
