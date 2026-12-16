@@ -29,9 +29,11 @@
     /** Reading title, shown on the lock screen / media notification. */
     title: string;
     album: string;
+    /** Playback position while a recitation is under way (playing or paused mid-way), else null. */
+    onposition?: (pos: { clip: number; time: number } | null) => void;
   }
 
-  let { clips, title, album }: Props = $props();
+  let { clips, title, album, onposition }: Props = $props();
 
   const RECITER = 'Mishary Rashid Alafasy';
   const base = import.meta.env.BASE_URL;
@@ -43,14 +45,30 @@
   let loading = $state(false);
   let failed = $state(false);
   let fraction = $state(0); // position within the current clip, 0–1
+  let time = $state(0); // seconds into the current clip, updated every frame while playing
   let token = 0; // invalidates stale loads when the user toggles quickly
+  let frame = 0;
 
   const progress = $derived((clip + fraction) / clips.length);
+  const active = $derived(playing || loading || (fraction > 0 && fraction < 1));
+
+  $effect(() => {
+    onposition?.(active ? { clip, time } : null);
+  });
+
+  // timeupdate fires only ~4 times a second; follow the audio per frame so highlights land on time.
+  function follow() {
+    cancelAnimationFrame(frame);
+    if (audio.paused) return;
+    time = audio.currentTime;
+    frame = requestAnimationFrame(follow);
+  }
 
   async function playClip(i: number) {
     const mine = ++token;
     clip = i;
     fraction = 0;
+    time = 0;
     loading = true;
     failed = false;
     try {
@@ -82,6 +100,7 @@
   audio.onplay = () => {
     playing = true;
     setMediaSession();
+    follow();
   };
   audio.onpause = () => (playing = false);
   audio.ontimeupdate = () => {
@@ -110,6 +129,8 @@
 
   onDestroy(() => {
     token++;
+    cancelAnimationFrame(frame);
+    onposition?.(null);
     audio.pause();
     audio.removeAttribute('src');
     audio.load();

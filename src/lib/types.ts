@@ -11,6 +11,11 @@ export interface Dzikir {
   arabic: string;
   /** Recitation clips in public/audio/ (without .mp3), played in order. Absent when no recording matches the text. */
   audio?: string[];
+  /**
+   * Where each phrase starts in the audio, as [clip index, seconds]. The phrases are the
+   * `arabic` parts split on "٠" and the `latin` clauses split after , . ; ! ? — one entry each.
+   */
+  sync?: number[][];
   latin: string;
   translation: string;
   /** Short citation, e.g. "HR. Muslim no. 2723" or "QS. An-Nahl: 98". */

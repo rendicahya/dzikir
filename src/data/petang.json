@@ -8,6 +8,9 @@
     "audio": [
       "audhubillah"
     ],
+    "sync": [
+      [0, 0]
+    ],
     "latin": "A‘ūżu billāhi minasy-syaiṭānir-rajīm.",
     "translation": "“Aku berlindung kepada Allah dari godaan setan yang terkutuk.”",
     "source": "QS. An-Nahl: 98",
@@ -23,6 +26,17 @@
     "arabic": "اللَّهُ لاَ إِلَهَ إِلاَّ هُوَ الْحَيُّ الْقَيُّومُ ٠ لاَ تَأْخُذُهُ سِنَةٌ وَلاَ نَوْمٌ ٠ لَهُ مَا فِي السَّمَاوَاتِ وَمَا فِي الْأَرْضِ ٠ مَنْ ذَا الَّذِي يَشْفَعُ عِنْدَهُ إِلاَّ بِإِذْنِهِ ٠ يَعْلَمُ مَا بَيْنَ أَيْدِيهِمْ وَمَا خَلْفَهُمْ ٠ وَلَا يُحِيطُونَ بِشَيْءٍ مِنْ عِلْمِهِ إِلاَّ بِمَا شَاءَ ٠ وَسِعَ كُرْسِيُّهُ السَّمَاوَاتِ وَالْأَرْضَ ٠ وَلَا يَئُودُهُ حِفْظُهُمَا ٠ وَهُوَ الْعَلِيُّ الْعَظِيمُ",
     "audio": [
       "002255"
+    ],
+    "sync": [
+      [0, 0],
+      [0, 8.11],
+      [0, 13.89],
+      [0, 18.31],
+      [0, 25.92],
+      [0, 30.23],
+      [0, 40.08],
+      [0, 44.59],
+      [0, 47.91]
     ],
     "latin": "Allāhu lā ilāha illā huwal-ḥayyul-qayyūm. Lā ta’khużuhū sinatun wa lā naum. Lahū mā fis-samāwāti wa mā fil-arḍ. Man żal-lażī yasyfa‘u ‘indahū illā bi’iżnih. Ya‘lamu mā baina aidīhim wa mā khalfahum. Wa lā yuḥīṭūna bisyai’in min ‘ilmihī illā bimā syā’. Wasi‘a kursiyyuhus-samāwāti wal-arḍ. Wa lā ya’ūduhū ḥifẓuhumā. Wa huwal-‘aliyyul-‘aẓīm.",
     "translation": "“Allah, tidak ada ilah (yang berhak disembah) melainkan Dia, yang hidup kekal lagi terus menerus mengurus (makhluk-Nya). Dia tidak mengantuk dan tidak tidur. Kepunyaan-Nya apa yang di langit dan di bumi. Tiada yang dapat memberi syafa’at di sisi-Nya tanpa seizin-Nya. Dia mengetahui apa-apa yang di hadapan mereka dan di belakang mereka. Mereka tidak mengetahui apa-apa dari ilmu Allah melainkan apa yang dikehendaki-Nya. Kursi Allah meliputi langit dan bumi. Dia tidak merasa berat memelihara keduanya. Dan Dia Maha Tinggi lagi Maha besar.” (QS. Al Baqarah: 255)",
@@ -45,6 +59,13 @@
       "112002",
       "112003",
       "112004"
+    ],
+    "sync": [
+      [0, 0],
+      [1, 0],
+      [2, 0],
+      [3, 0],
+      [4, 0]
     ],
     "latin": "Bismillāhir-raḥmānir-raḥīm. Qul huwallāhu aḥad. Allāhuṣ-ṣamad. Lam yalid wa lam yūlad. Wa lam yakun lahū kufuwan aḥad.",
     "translation": "“Dengan menyebut nama Allah Yang Maha Pengasih lagi Maha Penyayang. Katakanlah: Dialah Allah, Yang Maha Esa. Allah adalah ilah yang bergantung kepada-Nya segala urusan. Dia tidak beranak dan tiada pula diperanakkan, dan tidak ada seorang pun yang setara dengan Dia.” (QS. Al Ikhlas: 1-4)",
@@ -69,6 +90,14 @@
       "113004",
       "113005"
     ],
+    "sync": [
+      [0, 0],
+      [1, 0],
+      [2, 0],
+      [3, 0],
+      [4, 0],
+      [5, 0]
+    ],
     "latin": "Bismillāhir-raḥmānir-raḥīm. Qul a‘ūżu birabbil-falaq. Min syarri mā khalaq. Wa min syarri gāsiqin iżā waqab. Wa min syarrin-naffāṡāti fil-‘uqad. Wa min syarri ḥāsidin iżā ḥasad.",
     "translation": "“Dengan menyebut nama Allah Yang Maha Pengasih lagi Maha Penyayang. Katakanlah: Aku berlindung kepada Rabb yang menguasai Shubuh, dari kejahatan makhluk-Nya, dan dari kejahatan malam apabila telah gelap gulita, dan dari kejahatan-kejahatan wanita tukang sihir yang menghembus pada buhul-buhul, dan dari kejahatan orang yang dengki apabila ia dengki”. (QS. Al Falaq: 1-5)",
     "source": "HR. Abu Daud no. 5082, Tirmidzi no. 3575",
@@ -92,6 +121,15 @@
       "114004",
       "114005",
       "114006"
+    ],
+    "sync": [
+      [0, 0],
+      [1, 0],
+      [2, 0],
+      [3, 0],
+      [4, 0],
+      [5, 0],
+      [6, 0]
     ],
     "latin": "Bismillāhir-raḥmānir-raḥīm. Qul a‘ūżu birabbin-nās. Malikin-nās. Ilāhin-nās. Min syarril-waswāsil-khannās. Allażī yuwaswisu fī ṣudūrin-nās. Minal-jinnati wan-nās.",
     "translation": "“Dengan menyebut nama Allah Yang Maha Pengasih lagi Maha Penyayang. Katakanlah: Aku berlindung kepada Rabb manusia. Raja manusia. Sembahan manusia, dari kejahatan (bisikan) syaitan yang biasa bersembunyi, yang membisikkan (kejahatan) ke dalam dada manusia, dari jin dan manusia.” (QS. An Naas: 1-6)",
@@ -125,6 +163,13 @@
     "audio": [
       "hm078b"
     ],
+    "sync": [
+      [0, 0],
+      [0, 2.2],
+      [0, 3.15],
+      [0, 4.2],
+      [0, 6.25]
+    ],
     "latin": "Allāhumma bika amsainā, wa bika aṣbaḥnā, wa bika naḥyā, wa bika namūtu, wa ilaikal-maṣīr.",
     "translation": "“Ya Allah, dengan rahmat dan pertolongan-Mu kami memasuki waktu petang, dan dengan rahmat dan pertolongan-Mu kami memasuki waktu pagi. Dengan rahmat dan pertolonganMu kami hidup dan dengan kehendakMu kami mati. Dan kepada-Mu tempat kembali (bagi semua makhluk).”",
     "source": "HR. Tirmidzi no. 3391 dan Abu Daud no. 5068",
@@ -150,9 +195,19 @@
     "title": "Sayyidul Istighfar",
     "repeat": 1,
     "repeatLabel": "Dibaca 1x",
-    "arabic": "اَللَّهُمَّ أَنْتَ رَبِّيْ لاَ إِلَـهَ إِلاَّ أَنْتَ ٠ خَلَقْتَنِيْ وَأَنَا عَبْدُكَ ٠ وَأَنَا عَلَى عَهْدِكَ وَوَعْدِكَ مَا اسْتَطَعْتُ ٠ أَعُوْذُ بِكَ مِنْ شَرِّ مَا صَنَعْتُ ٠ أَبُوْءُ لَكَ بِنِعْمَتِكَ عَلَيَّ ٠ وَأَبُوْءُ بِذَنْبِيْ فَاغْفِرْ لِيْ فَإِنَّهُ لاَ يَغْفِرُ الذُّنُوْبَ إِلاَّ أَنْتَ",
+    "arabic": "اَللَّهُمَّ أَنْتَ رَبِّيْ لاَ إِلَـهَ إِلاَّ أَنْتَ ٠ خَلَقْتَنِيْ وَأَنَا عَبْدُكَ ٠ وَأَنَا عَلَى عَهْدِكَ وَوَعْدِكَ مَا اسْتَطَعْتُ ٠ أَعُوْذُ بِكَ مِنْ شَرِّ مَا صَنَعْتُ ٠ أَبُوْءُ لَكَ بِنِعْمَتِكَ عَلَيَّ ٠ وَأَبُوْءُ بِذَنْبِيْ ٠ فَاغْفِرْ لِيْ ٠ فَإِنَّهُ لاَ يَغْفِرُ الذُّنُوْبَ إِلاَّ أَنْتَ",
     "audio": [
       "hm079"
+    ],
+    "sync": [
+      [0, 0],
+      [0, 5.02],
+      [0, 8.32],
+      [0, 12.86],
+      [0, 16.28],
+      [0, 19.23],
+      [0, 21.77],
+      [0, 22.6]
     ],
     "latin": "Allāhumma anta rabbī lā ilāha illā anta, khalaqtanī wa ana ‘abduka, wa ana ‘alā ‘ahdika wa wa‘dika mastaṭa‘tu. A‘ūżu bika min syarri mā ṣana‘tu. Abū’u laka bini‘matika ‘alayya, wa abū’u biżanbī, fagfir lī, fa innahū lā yagfiruż-żunūba illā anta.",
     "translation": "“Ya Allah, Engkau adalah Rabbku, tidak ada ilah yang berhak disembah kecuali Engkau, Engkaulah yang menciptakanku. Aku adalah hamba-Mu. Aku akan setia pada perjanjianku pada-Mu (yaitu aku akan mentauhidkan-Mu) semampuku dan aku yakin akan janji-Mu (berupa surga untukku). Aku berlindung kepada-Mu dari kejelekan yang kuperbuat. Aku mengakui nikmat-Mu kepadaku dan aku mengakui dosaku. Oleh karena itu, ampunilah aku. Sesungguhnya tiada yang mengampuni dosa kecuali Engkau.\"",
@@ -168,9 +223,18 @@
     "title": "Doa Memohon Kesehatan",
     "repeat": 3,
     "repeatLabel": "Dibaca 3x",
-    "arabic": "اَللَّهُمَّ عَافِنِيْ فِيْ بَدَنِيْ ٠ اَللَّهُمَّ عَافِنِيْ فِيْ سَمْعِيْ ٠ اَللَّهُمَّ عَافِنِيْ فِيْ بَصَرِيْ ٠ لاَ إِلَـهَ إِلاَّ أَنْتَ. اَللَّهُمَّ إِنِّي أَعُوْذُ بِكَ مِنَ الْكُفْرِ وَالْفَقْرِ ٠ وَأَعُوْذُ بِكَ مِنْ عَذَابِ الْقَبْرِ ٠ لاَ إِلَـهَ إِلاَّ أَنْتَ",
+    "arabic": "اَللَّهُمَّ عَافِنِيْ فِيْ بَدَنِيْ ٠ اَللَّهُمَّ عَافِنِيْ فِيْ سَمْعِيْ ٠ اَللَّهُمَّ عَافِنِيْ فِيْ بَصَرِيْ ٠ لاَ إِلَـهَ إِلاَّ أَنْتَ ٠ اَللَّهُمَّ إِنِّي أَعُوْذُ بِكَ مِنَ الْكُفْرِ وَالْفَقْرِ ٠ وَأَعُوْذُ بِكَ مِنْ عَذَابِ الْقَبْرِ ٠ لاَ إِلَـهَ إِلاَّ أَنْتَ",
     "audio": [
       "hm082"
+    ],
+    "sync": [
+      [0, 0],
+      [0, 4.15],
+      [0, 7.83],
+      [0, 11.19],
+      [0, 15.24],
+      [0, 20.21],
+      [0, 23.81]
     ],
     "latin": "Allāhumma ‘āfinī fī badanī, Allāhumma ‘āfinī fī sam‘ī, Allāhumma ‘āfinī fī baṣarī, lā ilāha illā anta. Allāhumma innī a‘ūżu bika minal-kufri wal-faqr, wa a‘ūżu bika min ‘ażābil-qabr, lā ilāha illā anta.",
     "translation": "“Ya Allah, selamatkanlah tubuhku (dari penyakit dan dari apa yang tidak aku inginkan). Ya Allah, selamatkanlah pendengaranku (dari penyakit dan maksiat atau dari apa yang tidak aku inginkan). Ya Allah, selamatkanlah penglihatanku, tidak ada Ilah yang berhak diibadahi dengan benar kecuali Engkau. Ya Allah, sesungguhnya aku berlindung kepada-Mu dari kekufuran dan kefakiran. Aku berlindung kepada-Mu dari siksa kubur, tidak ada Ilah yang berhak diibadahi dengan benar kecuali Engkau.”",
@@ -185,9 +249,20 @@
     "title": "Doa Memohon Ampunan & Perlindungan",
     "repeat": 1,
     "repeatLabel": "Dibaca 1x",
-    "arabic": "اَللَّهُمَّ إِنِّيْ أَسْأَلُكَ الْعَفْوَ وَالْعَافِيَةَ فِي الدُّنْيَا وَاْلآخِرَةِ ٠ اَللَّهُمَّ إِنِّيْ أَسْأَلُكَ الْعَفْوَ وَالْعَافِيَةَ فِي دِيْنِيْ وَدُنْيَايَ وَأَهْلِيْ وَمَالِيْ اللَّهُمَّ اسْتُرْ عَوْرَاتِى وَآمِنْ رَوْعَاتِى. اَللَّهُمَّ احْفَظْنِيْ مِنْ بَيْنِ يَدَيَّ ٠ وَمِنْ خَلْفِيْ ٠ وَعَنْ يَمِيْنِيْ وَعَنْ شِمَالِيْ ٠ وَمِنْ فَوْقِيْ ٠ وَأَعُوْذُ بِعَظَمَتِكَ أَنْ أُغْتَالَ مِنْ تَحْتِيْ",
+    "arabic": "اَللَّهُمَّ إِنِّيْ أَسْأَلُكَ الْعَفْوَ وَالْعَافِيَةَ فِي الدُّنْيَا وَاْلآخِرَةِ ٠ اَللَّهُمَّ إِنِّيْ أَسْأَلُكَ الْعَفْوَ وَالْعَافِيَةَ فِي دِيْنِيْ وَدُنْيَايَ وَأَهْلِيْ وَمَالِيْ ٠ اللَّهُمَّ اسْتُرْ عَوْرَاتِى وَآمِنْ رَوْعَاتِى ٠ اَللَّهُمَّ احْفَظْنِيْ مِنْ بَيْنِ يَدَيَّ ٠ وَمِنْ خَلْفِيْ ٠ وَعَنْ يَمِيْنِيْ ٠ وَعَنْ شِمَالِيْ ٠ وَمِنْ فَوْقِيْ ٠ وَأَعُوْذُ بِعَظَمَتِكَ أَنْ أُغْتَالَ مِنْ تَحْتِيْ",
     "audio": [
       "hm084"
+    ],
+    "sync": [
+      [0, 0],
+      [0, 6.95],
+      [0, 15.69],
+      [0, 22.33],
+      [0, 26.57],
+      [0, 27.28],
+      [0, 27.98],
+      [0, 30.1],
+      [0, 32.38]
     ],
     "latin": "Allāhumma innī as’alukal-‘afwa wal-‘āfiyata fid-dunyā wal-ākhirah. Allāhumma innī as’alukal-‘afwa wal-‘āfiyata fī dīnī wa dunyāya wa ahlī wa mālī. Allāhummastur ‘aurātī wa āmin rau‘ātī. Allāhummaḥfaẓnī min baini yadayya, wa min khalfī, wa ‘an yamīnī, wa ‘an syimālī, wa min fauqī, wa a‘ūżu bi‘aẓamatika an ugtāla min taḥtī.",
     "translation": "“Ya Allah, sesungguhnya aku memohon kebajikan dan keselamatan di dunia dan akhirat. Ya Allah, sesungguhnya aku memohon kebajikan dan keselamatan dalam agama, dunia, keluarga dan hartaku. Ya Allah, tutupilah auratku (aib dan sesuatu yang tidak layak dilihat orang) dan tenteramkanlah aku dari rasa takut. Ya Allah, peliharalah aku dari muka, belakang, kanan, kiri dan atasku. Aku berlindung dengan kebesaran-Mu, agar aku tidak disambar dari bawahku (oleh ular atau tenggelam dalam bumi dan lain-lain yang membuat aku jatuh).”",
@@ -202,9 +277,18 @@
     "title": "Doa Berlindung dari Keburukan Diri",
     "repeat": 1,
     "repeatLabel": "Dibaca 1x",
-    "arabic": "اَللَّهُمَّ عَالِمَ الْغَيْبِ وَالشَّهَادَةِ فَاطِرَ السَّمَاوَاتِ وَاْلأَرْضِ ٠ رَبَّ كُلِّ شَيْءٍ وَمَلِيْكَهُ ٠ أَشْهَدُ أَنْ لاَ إِلَـهَ إِلاَّ أَنْتَ ٠ أَعُوْذُ بِكَ مِنْ شَرِّ نَفْسِيْ ٠ وَمِنْ شَرِّ الشَّيْطَانِ وَشِرْكِهِ ٠ وَأَنْ أَقْتَرِفَ عَلَى نَفْسِيْ سُوْءًا أَوْ أَجُرَّهُ إِلَى مُسْلِمٍ",
+    "arabic": "اَللَّهُمَّ عَالِمَ الْغَيْبِ وَالشَّهَادَةِ ٠ فَاطِرَ السَّمَاوَاتِ وَاْلأَرْضِ ٠ رَبَّ كُلِّ شَيْءٍ وَمَلِيْكَهُ ٠ أَشْهَدُ أَنْ لاَ إِلَـهَ إِلاَّ أَنْتَ ٠ أَعُوْذُ بِكَ مِنْ شَرِّ نَفْسِيْ ٠ وَمِنْ شَرِّ الشَّيْطَانِ وَشِرْكِهِ ٠ وَأَنْ أَقْتَرِفَ عَلَى نَفْسِيْ سُوْءًا أَوْ أَجُرَّهُ إِلَى مُسْلِمٍ",
     "audio": [
       "hm085"
+    ],
+    "sync": [
+      [0, 0],
+      [0, 4.54],
+      [0, 8.06],
+      [0, 11.63],
+      [0, 15.84],
+      [0, 17.64],
+      [0, 22.27]
     ],
     "latin": "Allāhumma ‘ālimal-gaibi wasy-syahādah, fāṭiras-samāwāti wal-arḍ, rabba kulli syai’in wa malīkah. Asyhadu an lā ilāha illā anta. A‘ūżu bika min syarri nafsī, wa min syarrisy-syaiṭāni wa syirkih, wa an aqtarifa ‘alā nafsī sū’an au ajurrahū ilā muslim.",
     "translation": "“Ya Allah, Yang Maha Mengetahui yang ghaib dan yang nyata, wahai Rabb pencipta langit dan bumi, Rabb segala sesuatu dan yang merajainya. Aku bersaksi bahwa tidak ada ilah yang berhak disembah kecuali Engkau. Aku berlindung kepadaMu dari kejahatan diriku, setan dan balatentaranya (godaan untuk berbuat syirik pada Allah), dan aku (berlindung kepada-Mu) dari berbuat kejelekan terhadap diriku atau menyeretnya kepada seorang muslim.”",
@@ -219,9 +303,13 @@
     "title": "Doa Terhindar dari Segala Bahaya",
     "repeat": 3,
     "repeatLabel": "Dibaca 3x",
-    "arabic": "بِسْمِ اللهِ الَّذِي لاَ يَضُرُّ مَعَ اسْمِهِ شَيْءٌ فِي اْلأَرْضِ وَلاَ فِي السَّمَاءِ وَهُوَ السَّمِيْعُ الْعَلِيْمُ",
+    "arabic": "بِسْمِ اللهِ الَّذِي لاَ يَضُرُّ مَعَ اسْمِهِ شَيْءٌ فِي اْلأَرْضِ وَلاَ فِي السَّمَاءِ ٠ وَهُوَ السَّمِيْعُ الْعَلِيْمُ",
     "audio": [
       "hm086"
+    ],
+    "sync": [
+      [0, 0],
+      [0, 6.79]
     ],
     "latin": "Bismillāhil-lażī lā yaḍurru ma‘asmihī syai’un fil-arḍi wa lā fis-samā’, wa huwas-samī‘ul-‘alīm.",
     "translation": "“Dengan Menyebut Nama Allah, yang dengan Nama-Nya tidak ada satupun yang membahayakan, baik di bumi maupun dilangit. Dia-lah Yang Mahamendengar dan Maha mengetahui.”",
@@ -239,6 +327,11 @@
     "arabic": "رَضِيْتُ بِاللهِ رَبًّا ٠ وَبِاْلإِسْلاَمِ دِيْنًا ٠ وَبِمُحَمَّدٍ صَلَّى اللهُ عَلَيْهِ وَسَلَّمَ نَبِيًّا",
     "audio": [
       "hm087"
+    ],
+    "sync": [
+      [0, 0],
+      [0, 3.17],
+      [0, 5.98]
     ],
     "latin": "Raḍītu billāhi rabbā, wa bil-islāmi dīnā, wa bi Muḥammadin ṣallallāhu ‘alaihi wa sallama nabiyyā.",
     "translation": "“Aku ridha Allah sebagai Rabb, Islam sebagai agama dan Muhammad shallallahu ‘alaihi wa sallam sebagai nabi.”",
@@ -271,6 +364,10 @@
     "audio": [
       "hm092"
     ],
+    "sync": [
+      [0, 0],
+      [0, 5.53]
+    ],
     "latin": "Lā ilāha illallāhu waḥdahū lā syarīka lah, lahul-mulku wa lahul-ḥamdu wa huwa ‘alā kulli syai’in qadīr.",
     "translation": "“Tidak ada ilah yang berhak disembah selain Allah semata, tidak ada sekutu bagiNya. Bagi-Nya kerajaan dan segala pujian. Dia-lah yang berkuasa atas segala sesuatu.”",
     "source": "HR. Abu Dawud no. 5077, An-Nasai dalam 'Amalul Yaum wal Lailah no. 24, HR. Al-Bukhari no. 3293 dan 640",
@@ -289,6 +386,9 @@
     "audio": [
       "hm091"
     ],
+    "sync": [
+      [0, 0]
+    ],
     "latin": "Subḥānallāhi wa biḥamdih.",
     "translation": "“Maha suci Allah, aku memuji-Nya.”",
     "source": "HR. Muslim no. 2692",
@@ -306,6 +406,9 @@
     "audio": [
       "hm096"
     ],
+    "sync": [
+      [0, 0]
+    ],
     "latin": "Astagfirullāha wa atūbu ilaih.",
     "translation": "\"Aku memohon ampun kepada Allah dan bertobat kepada-Nya.”",
     "source": "HR. Bukhari no. 6307 dan Muslim no. 2702",
@@ -322,6 +425,9 @@
     "arabic": "أَعُوْذُ بِكَلِمَاتِ اللهِ التَّامَّاتِ مِنْ شَرِّ مَا خَلَقَ",
     "audio": [
       "hm097"
+    ],
+    "sync": [
+      [0, 0]
     ],
     "latin": "A‘ūżu bikalimātillāhit-tāmmāti min syarri mā khalaq.",
     "translation": "\"Aku berlindung dengan kalimat-kalimat Allah yang sempurna, dari kejahatan sesuatu yang diciptakan-Nya.”",

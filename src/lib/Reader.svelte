@@ -193,6 +193,27 @@
   });
 
   const isShort = $derived(split.text.length < 110);
+
+  // Phrases highlighted in step with the recitation (see Dzikir.sync).
+  const phrases = $derived.by(() => {
+    const sync = current?.sync;
+    if (!sync) return null;
+    const ar = current!.arabic.split('٠').map((s) => s.trim());
+    const la = current!.latin.split(/(?<=[.,;!?])\s+/);
+    return ar.length === sync.length && la.length === sync.length ? { ar, la, sync } : null;
+  });
+
+  let playback = $state<{ clip: number; time: number } | null>(null);
+
+  const spoken = $derived.by(() => {
+    if (!playback || !phrases) return -1;
+    const { clip, time } = playback;
+    let at = -1;
+    phrases.sync.forEach(([c, t], i) => {
+      if (c < clip || (c === clip && t <= time)) at = i;
+    });
+    return at;
+  });
 </script>
 
 <svelte:window {onkeydown} />
@@ -290,18 +311,47 @@
         <div class="page" in:fly={{ x: 36 * direction, duration: 280, opacity: 0 }}>
           {#if current}
             {#if current.audio}
-              <AudioPlayer clips={current.audio} title={current.title} album={sessionLabel[session]} />
+              <AudioPlayer
+                clips={current.audio}
+                title={current.title}
+                album={sessionLabel[session]}
+                onposition={(p) => (playback = p)}
+              />
             {/if}
 
-            {#if split.basmalah}
-              <p class="arabic basmalah" lang="ar" dir="rtl">{split.basmalah}</p>
-            {/if}
-            <p class="arabic" class:short={isShort} lang="ar" dir="rtl">{split.text}</p>
+            {#if phrases}
+              {@const first = split.basmalah ? 1 : 0}
+              {#if split.basmalah}
+                <p class="arabic basmalah" lang="ar" dir="rtl">
+                  <span class="phrase" class:spoken={spoken === 0}>{phrases.ar[0]}</span>
+                </p>
+              {/if}
+              <p class="arabic" class:short={isShort} lang="ar" dir="rtl">
+                {#each phrases.ar as part, i (i)}{#if i >= first}{#if i > first}{' ٠ '}{/if}<span
+                      class="phrase"
+                      class:spoken={spoken === i}>{part}</span
+                    >{/if}{/each}
+              </p>
 
-            <section class="block">
-              <h2>Transliterasi</h2>
-              <p class="latin">{current.latin}</p>
-            </section>
+              <section class="block">
+                <h2>Transliterasi</h2>
+                <p class="latin">
+                  {#each phrases.la as part, i (i)}{#if i > 0}{' '}{/if}<span class="phrase" class:spoken={spoken === i}
+                      >{part}</span
+                    >{/each}
+                </p>
+              </section>
+            {:else}
+              {#if split.basmalah}
+                <p class="arabic basmalah" lang="ar" dir="rtl">{split.basmalah}</p>
+              {/if}
+              <p class="arabic" class:short={isShort} lang="ar" dir="rtl">{split.text}</p>
+
+              <section class="block">
+                <h2>Transliterasi</h2>
+                <p class="latin">{current.latin}</p>
+              </section>
+            {/if}
 
             <section class="block">
               <h2>Artinya</h2>
@@ -753,6 +803,27 @@
   .arabic.basmalah {
     margin-bottom: 14px;
     text-align: center;
+  }
+
+  /* The phrase being recited. The highlight is drawn with background and shadow
+     only, so turning it on or off never moves the text. */
+  .phrase {
+    border-radius: 0.3em;
+    box-decoration-break: clone;
+    -webkit-box-decoration-break: clone;
+    transition:
+      background-color 0.25s var(--ease),
+      box-shadow 0.25s var(--ease),
+      color 0.25s var(--ease);
+  }
+
+  .phrase.spoken {
+    background-color: color-mix(in srgb, var(--accent) 16%, transparent);
+    box-shadow: 0 0 0 0.14em color-mix(in srgb, var(--accent) 16%, transparent);
+  }
+
+  .arabic .phrase.spoken {
+    color: var(--accent-strong);
   }
 
   .block {
