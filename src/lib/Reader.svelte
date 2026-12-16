@@ -819,7 +819,7 @@
     --highlight: rgb(250 204 21 / 0.38);
     --from: 0%;
     --to: 100%;
-    padding: 0.12em 0.14em;
+    padding: 0.18em 0.14em;
     margin-inline: -0.14em;
     border-radius: 0.3em;
     box-decoration-break: clone;
@@ -851,7 +851,7 @@
   .arabic .phrase {
     --from: 100%;
     --to: 0%;
-    padding-block: 0.32em 0.38em;
+    padding-block: 0.42em 0.48em;
   }
 
   @media (prefers-reduced-motion: reduce) {
