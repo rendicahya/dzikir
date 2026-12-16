@@ -1,6 +1,6 @@
 <script lang="ts">
   import { onMount } from 'svelte';
-  import { Maximize, Minimize, Settings } from '@lucide/svelte';
+  import { ArrowRight, Maximize, Minimize, Settings } from '@lucide/svelte';
   import { fullscreen, toggleFullscreen } from './fullscreen.svelte';
   import { startSession } from './router.svelte';
   import SettingsSheet from './SettingsSheet.svelte';
@@ -31,6 +31,7 @@
         <span class="kicker">Dzikir</span>
         <span class="name">Pagi</span>
         {#if current === 'pagi'}<span class="now">Waktunya sekarang</span>{/if}
+        <span class="cta" class:current={current === 'pagi'}>Mulai baca <ArrowRight size={18} strokeWidth={2.5} /></span>
       </span>
       <span class="stage"><Scene kind="pagi" /></span>
     </button>
@@ -44,6 +45,7 @@
         <span class="kicker">Dzikir</span>
         <span class="name">Petang</span>
         {#if current === 'petang'}<span class="now">Waktunya sekarang</span>{/if}
+        <span class="cta" class:current={current === 'petang'}>Mulai baca <ArrowRight size={18} strokeWidth={2.5} /></span>
       </span>
       <span class="stage"><Scene kind="petang" /></span>
     </button>
@@ -236,6 +238,117 @@
   .petang .now {
     background: rgb(255 255 255 / 0.2);
     color: #fff;
+  }
+
+  /* A clear button inside each half, so the scenes read as something to tap.
+     It is a span: the whole half is already the button. */
+  .cta {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin-top: 12px;
+    padding: 9px 16px 9px 20px;
+    border-radius: 99px;
+    font-size: 0.92rem;
+    font-weight: 700;
+    letter-spacing: 0.01em;
+    text-shadow: none;
+    background: rgb(255 255 255 / 0.5);
+    color: #145249;
+    box-shadow: 0 4px 14px rgb(20 82 73 / 0.18);
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+    transition:
+      transform 0.2s var(--ease),
+      box-shadow 0.2s var(--ease);
+  }
+
+  .now + .cta {
+    margin-top: 8px;
+  }
+
+  .petang .cta {
+    background: rgb(255 255 255 / 0.18);
+    color: #fff;
+    box-shadow:
+      inset 0 0 0 1.5px rgb(255 255 255 / 0.45),
+      0 4px 14px rgb(40 10 60 / 0.25);
+  }
+
+  /* The session due now gets a solid button that gently calls for attention. */
+  .pagi .cta.current {
+    background: #145249;
+    color: #fff;
+    box-shadow: 0 6px 18px rgb(20 82 73 / 0.35);
+  }
+
+  .petang .cta.current {
+    background: #fff;
+    color: #5b2f78;
+    box-shadow: 0 6px 18px rgb(40 10 60 / 0.35);
+  }
+
+  .cta :global(svg) {
+    transition: transform 0.2s var(--ease);
+  }
+
+  @media (hover: hover) {
+    .half:hover .cta {
+      transform: translateY(-1px);
+    }
+    .half:hover .cta :global(svg) {
+      transform: translateX(3px);
+    }
+  }
+
+  .half:active .cta {
+    transform: scale(0.96);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .cta.current::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      box-shadow: 0 0 0 0 currentColor;
+      animation: cta-pulse 2.4s ease-out infinite;
+      pointer-events: none;
+    }
+
+    .pagi .cta.current::after {
+      color: rgb(20 82 73 / 0.45);
+    }
+
+    .petang .cta.current::after {
+      color: rgb(255 255 255 / 0.55);
+    }
+
+    .cta.current :global(svg) {
+      animation: cta-nudge 2.4s var(--ease) infinite;
+    }
+  }
+
+  @keyframes cta-pulse {
+    0% {
+      box-shadow: 0 0 0 0 currentColor;
+    }
+    70%,
+    100% {
+      box-shadow: 0 0 0 12px transparent;
+    }
+  }
+
+  @keyframes cta-nudge {
+    0%,
+    60%,
+    100% {
+      transform: translateX(0);
+    }
+    75% {
+      transform: translateX(4px);
+    }
   }
 
   .wave {
