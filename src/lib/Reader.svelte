@@ -185,13 +185,23 @@
     sheet = [here, app];
   }
 
-  const isShort = $derived(current ? current.arabic.length < 110 : false);
+  // A surah opens with the basmalah; it gets its own line above the verses.
+  const BASMALAH = /^(بِسْمِ\s+اللَّهِ\s+الرَّحْمَنِ\s+الرَّحِيمِ)\s*٠?\s*/;
+  const split = $derived.by(() => {
+    const m = current?.arabic.match(BASMALAH);
+    return m ? { basmalah: m[1], text: current!.arabic.slice(m[0].length) } : { basmalah: null, text: current?.arabic ?? '' };
+  });
+
+  const isShort = $derived(split.text.length < 110);
 </script>
 
 <svelte:window {onkeydown} />
 
 <div class="reader" data-session={session} style="--scale: {settings.scale}">
   <div class="bg {session}" aria-hidden="true">
+    <div class="sky"></div>
+    <div class="orb one"></div>
+    <div class="orb two"></div>
     <div class="stage"><Scene kind={session} /></div>
   </div>
 
@@ -283,7 +293,10 @@
               <AudioPlayer clips={current.audio} title={current.title} album={sessionLabel[session]} />
             {/if}
 
-            <p class="arabic" class:short={isShort} lang="ar" dir="rtl">{current.arabic}</p>
+            {#if split.basmalah}
+              <p class="arabic basmalah" lang="ar" dir="rtl">{split.basmalah}</p>
+            {/if}
+            <p class="arabic" class:short={isShort} lang="ar" dir="rtl">{split.text}</p>
 
             <section class="block">
               <h2>Transliterasi</h2>
@@ -394,12 +407,83 @@
     overflow: hidden;
   }
 
-  .bg.pagi {
-    background: linear-gradient(#4fb1e6 0%, #96d4f0 38%, #e9f3e0 66%, #fde9a8 100%);
+  /* The sky is taller than the screen and slowly rises and settles, so its
+     colours shift; two soft glows drift across it. All of it moves by
+     transform, so the blurred panel above needs no repaint of the gradient. */
+  .sky {
+    position: absolute;
+    inset: -30% 0 0;
   }
 
-  .bg.petang {
-    background: linear-gradient(#4a2e78 0%, #8a4a8e 34%, #df6d86 66%, #f7a35c 100%);
+  .pagi .sky {
+    background: linear-gradient(#3f9fdc 0%, #4fb1e6 18%, #96d4f0 44%, #e9f3e0 70%, #fde9a8 100%);
+  }
+
+  .petang .sky {
+    background: linear-gradient(#352062 0%, #4a2e78 18%, #8a4a8e 42%, #df6d86 70%, #f7a35c 100%);
+  }
+
+  .orb {
+    position: absolute;
+    width: 75vmax;
+    height: 75vmax;
+    border-radius: 50%;
+    pointer-events: none;
+  }
+
+  .orb.one {
+    top: -25vmax;
+    left: -20vmax;
+  }
+
+  .orb.two {
+    bottom: -30vmax;
+    right: -25vmax;
+  }
+
+  .pagi .orb.one {
+    background: radial-gradient(closest-side, rgb(255 246 200 / 0.75), transparent);
+  }
+
+  .pagi .orb.two {
+    background: radial-gradient(closest-side, rgb(190 232 255 / 0.7), transparent);
+  }
+
+  .petang .orb.one {
+    background: radial-gradient(closest-side, rgb(255 170 120 / 0.55), transparent);
+  }
+
+  .petang .orb.two {
+    background: radial-gradient(closest-side, rgb(176 110 220 / 0.6), transparent);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .sky {
+      animation: sky 26s ease-in-out infinite alternate;
+    }
+
+    .orb.one {
+      animation: orb-one 34s ease-in-out infinite alternate;
+    }
+
+    .orb.two {
+      animation: orb-two 41s ease-in-out infinite alternate;
+    }
+  }
+
+  @keyframes sky {
+    from { transform: translateY(0); }
+    to { transform: translateY(18%); }
+  }
+
+  @keyframes orb-one {
+    from { transform: translate(0, 0) scale(1); }
+    to { transform: translate(45vw, 30vh) scale(1.2); }
+  }
+
+  @keyframes orb-two {
+    from { transform: translate(0, 0) scale(1.1); }
+    to { transform: translate(-50vw, -35vh) scale(0.9); }
   }
 
   /* The landscape sits along the bottom; the sky gradient fills the rest. */
@@ -663,6 +747,11 @@
   }
 
   .arabic.short {
+    text-align: center;
+  }
+
+  .arabic.basmalah {
+    margin-bottom: 14px;
     text-align: center;
   }
 
