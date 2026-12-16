@@ -296,10 +296,10 @@
             </section>
 
             {#if current.note}
-              <aside class="callout note">
+              <section class="dalil">
                 <h2>Catatan</h2>
                 <p>{current.note}</p>
-              </aside>
+              </section>
             {/if}
 
             {#if current.benefit}
@@ -680,8 +680,7 @@
   }
 
   .latin,
-  .translation,
-  .callout p {
+  .translation {
     margin: 0;
     font-size: calc(1rem * (0.55 + 0.45 * var(--scale)));
     line-height: 1.7;
@@ -694,31 +693,6 @@
 
   .translation {
     color: var(--text);
-  }
-
-  .callout {
-    margin-top: 24px;
-    padding: 14px 16px;
-    border-radius: var(--radius-md);
-    background: var(--surface-sunk);
-    border-left: 3px solid var(--gold);
-  }
-
-  .callout h2 {
-    color: var(--gold);
-  }
-
-  .callout p {
-    color: var(--text-muted);
-    font-size: calc(0.92rem * (0.55 + 0.45 * var(--scale)));
-  }
-
-  .note {
-    border-left-color: var(--accent);
-  }
-
-  .note h2 {
-    color: var(--accent);
   }
 
   .dalil {
