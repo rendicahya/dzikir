@@ -221,49 +221,18 @@
     text-shadow: 0 2px 10px rgb(60 20 70 / 0.35);
   }
 
-  /* A clear button inside each half, so the scenes read as something to tap.
-     It is a span: the whole half is already the button. */
+  /* A plain "read" prompt inside each half, so the scenes read as something to
+     tap. It is a span: the whole half is already the button. */
   .cta {
     position: relative;
     display: inline-flex;
     align-items: center;
     gap: 6px;
-    margin-top: 12px;
-    padding: 9px 16px 9px 20px;
-    border-radius: 99px;
-    font-size: 0.92rem;
+    margin-top: 14px;
+    font-size: 0.95rem;
     font-weight: 700;
     letter-spacing: 0.01em;
-    text-shadow: none;
-    background: rgb(255 255 255 / 0.5);
-    color: #145249;
-    box-shadow: 0 4px 14px rgb(20 82 73 / 0.18);
-    backdrop-filter: blur(6px);
-    -webkit-backdrop-filter: blur(6px);
-    transition:
-      transform 0.2s var(--ease),
-      box-shadow 0.2s var(--ease);
-  }
-
-  .petang .cta {
-    background: rgb(255 255 255 / 0.18);
-    color: #fff;
-    box-shadow:
-      inset 0 0 0 1.5px rgb(255 255 255 / 0.45),
-      0 4px 14px rgb(40 10 60 / 0.25);
-  }
-
-  /* The session due now gets a solid button that gently calls for attention. */
-  .pagi .cta.current {
-    background: #145249;
-    color: #fff;
-    box-shadow: 0 6px 18px rgb(20 82 73 / 0.35);
-  }
-
-  .petang .cta.current {
-    background: #fff;
-    color: #5b2f78;
-    box-shadow: 0 6px 18px rgb(40 10 60 / 0.35);
+    transition: transform 0.2s var(--ease);
   }
 
   .cta :global(svg) {
@@ -284,36 +253,9 @@
   }
 
   @media (prefers-reduced-motion: no-preference) {
-    .cta.current::after {
-      content: '';
-      position: absolute;
-      inset: 0;
-      border-radius: inherit;
-      box-shadow: 0 0 0 0 currentColor;
-      animation: cta-pulse 2.4s ease-out infinite;
-      pointer-events: none;
-    }
-
-    .pagi .cta.current::after {
-      color: rgb(20 82 73 / 0.45);
-    }
-
-    .petang .cta.current::after {
-      color: rgb(255 255 255 / 0.55);
-    }
-
+    /* The session due now nudges its arrow to call for attention. */
     .cta.current :global(svg) {
       animation: cta-nudge 2.4s var(--ease) infinite;
-    }
-  }
-
-  @keyframes cta-pulse {
-    0% {
-      box-shadow: 0 0 0 0 currentColor;
-    }
-    70%,
-    100% {
-      box-shadow: 0 0 0 12px transparent;
     }
   }
 
@@ -437,13 +379,11 @@
     flex-direction: column;
     gap: 1px;
     margin: 0;
-    padding: 6px 14px;
-    border-radius: 14px;
-    background: rgb(12 52 72 / 0.22);
+    padding: 4px 6px;
     color: #fff;
-    backdrop-filter: blur(8px);
-    -webkit-backdrop-filter: blur(8px);
-    text-shadow: 0 1px 2px rgb(0 0 0 / 0.25);
+    text-shadow:
+      0 1px 2px rgb(12 52 72 / 0.45),
+      0 0 10px rgb(12 52 72 / 0.3);
     line-height: 1.3;
     pointer-events: none;
   }
