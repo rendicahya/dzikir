@@ -1,10 +1,10 @@
 <script lang="ts">
   import { fade, fly } from 'svelte/transition';
-  import { X, CalendarPlus, Download, Minus, Plus } from '@lucide/svelte';
+  import { X, Download, Minus, Plus } from '@lucide/svelte';
   import { formatHijri } from './dates';
   import { settings } from './settings.svelte';
   import { wakeLockSupported } from './wakelock';
-  import { calendarFile, googleCalendarUrl } from './reminders';
+  import { calendarFile } from './reminders';
   import { push, enablePush, disablePush, syncTimes } from './push.svelte';
   import { sessionLabel } from './data';
   import type { Session } from './types';
@@ -133,13 +133,6 @@
         <button class="btn primary" onclick={downloadIcs}>
           <Download size={17} /> Tambahkan ke kalender (.ics)
         </button>
-        <div class="gcal">
-          {#each sessions as session (session)}
-            <a class="btn" href={googleCalendarUrl(session, times[session])} target="_blank" rel="noopener">
-              <CalendarPlus size={17} /> Google: {session === 'pagi' ? 'Pagi' : 'Petang'}
-            </a>
-          {/each}
-        </div>
       </section>
 
       <section>
@@ -403,11 +396,5 @@
     text-align: center;
     font-weight: 700;
     font-variant-numeric: tabular-nums;
-  }
-
-  .gcal {
-    display: flex;
-    gap: 10px;
-    margin-top: 10px;
   }
 </style>

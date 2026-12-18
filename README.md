@@ -13,7 +13,7 @@ Web app (Svelte 5 + Vite, frontend-only) untuk membaca dzikir pagi dan petang.
 - Melanjutkan otomatis dari bacaan dan hitungan terakhir saat sesi dibuka lagi (berlaku 10 jam), dengan pilihan mulai dari awal
 - Daftar bacaan (ketuk penunjuk "3 / 20") untuk melompat ke bacaan mana pun, lengkap dengan status selesai dan hitungan
 - Getar saat menghitung dan layar tetap menyala selama membaca (bisa dimatikan di Pengaturan, bila didukung perangkat)
-- Pengingat harian dzikir pagi dan petang dengan jam yang bisa diatur: lewat push notification (di iPhone/iPad app harus dipasang ke Layar Utama dulu), atau dipasang ke aplikasi kalender (.ics atau Google Kalender)
+- Pengingat harian dzikir pagi dan petang dengan jam yang bisa diatur: lewat push notification (di iPhone/iPad app harus dipasang ke Layar Utama dulu), atau dipasang ke aplikasi kalender (.ics)
 - Beranda bergambar pemandangan pagi dan petang yang digambar dengan SVG, dengan burung, awan, dan daun yang bergerak, serta QS. Al-Ahzab: 41–42
 - Tanggal Masehi dan Hijriah (Umm al-Qura) di beranda, dengan koreksi ±2 hari di Pengaturan agar sesuai kalender setempat
 - Zoom teks, mode terang/gelap, dan layar penuh

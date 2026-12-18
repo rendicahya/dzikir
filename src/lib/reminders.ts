@@ -61,17 +61,3 @@ export function calendarFile(times: Record<Session, string>): File {
   ];
   return new File([lines.join('\r\n') + '\r\n'], 'pengingat-dzikir.ics', { type: 'text/calendar' });
 }
-
-/** A Google Calendar "add event" link for one daily reminder. */
-export function googleCalendarUrl(session: Session, time: string): string {
-  const [start, end] = stamps(time);
-  const params = new URLSearchParams({
-    action: 'TEMPLATE',
-    text: sessionLabel[session],
-    dates: `${start}/${end}`,
-    recur: 'RRULE:FREQ=DAILY',
-    details: details(session),
-    ctz: Intl.DateTimeFormat().resolvedOptions().timeZone,
-  });
-  return `https://calendar.google.com/calendar/render?${params}`;
-}
