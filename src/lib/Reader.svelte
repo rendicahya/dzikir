@@ -185,8 +185,10 @@
     sheet = [here, app];
   }
 
-  // A surah opens with the basmalah; it gets its own line above the verses.
-  const BASMALAH = /^(بِسْمِ\s+اللَّهِ\s+الرَّحْمَنِ\s+الرَّحِيمِ)\s*٠?\s*/;
+  // A surah opens with the basmalah, Ayat Kursi with the ta'awudz; the opening
+  // gets its own line above the verses.
+  const BASMALAH =
+    /^(بِسْمِ\s+اللَّهِ\s+الرَّحْمَنِ\s+الرَّحِيمِ|أَعُوْذُ\s+بِاللهِ\s+مِنَ\s+الشَّيْطَانِ\s+الرَّجِيْمِ)\s*٠?\s*/;
   const split = $derived.by(() => {
     const m = current?.arabic.match(BASMALAH);
     return m ? { basmalah: m[1], text: current!.arabic.slice(m[0].length) } : { basmalah: null, text: current?.arabic ?? '' };
