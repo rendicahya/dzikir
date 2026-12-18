@@ -34,7 +34,7 @@ export const settings = $state({
   vibrate: saved.vibrate ?? true,
   /** Keep the screen on while a session is open. */
   keepAwake: saved.keepAwake ?? true,
-  /** Daily reminder times (HH:MM) used for the calendar events. */
+  /** Daily reminder times (HH:MM) for push notifications and calendar events. */
   reminderPagi: isTime(saved.reminderPagi) ? saved.reminderPagi : '05:00',
   reminderPetang: isTime(saved.reminderPetang) ? saved.reminderPetang : '16:00',
   /** Days added to the computed Hijri date, to follow the local (e.g. Kemenag) calendar. */

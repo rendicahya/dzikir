@@ -7,20 +7,28 @@
     "dev": "vite",
     "build": "vite build",
     "preview": "vite preview",
-    "check": "svelte-check --tsconfig ./tsconfig.json",
+    "check": "svelte-check --tsconfig ./tsconfig.json && tsc -p worker",
     "images": "node scripts/optimize-images.mjs",
-    "audio": "node scripts/fetch-audio.mjs"
+    "audio": "node scripts/fetch-audio.mjs",
+    "test": "vitest run",
+    "worker:deploy": "wrangler deploy -c worker/wrangler.jsonc",
+    "worker:dev": "wrangler dev -c worker/wrangler.jsonc --test-scheduled",
+    "worker:schema": "wrangler d1 execute dzikir-push --remote -y --file worker/schema.sql -c worker/wrangler.jsonc"
   },
   "devDependencies": {
+    "@cloudflare/workers-types": "^5.20261217.1",
     "@sveltejs/vite-plugin-svelte": "^7.3.3",
     "@tsconfig/svelte": "^5.0.9",
+    "http_ece": "^1.2.3",
     "sharp": "^0.35.6",
     "svelte": "^5.61.0",
     "svelte-check": "^4.8.0",
     "typescript": "^6.0.0",
     "vite": "^8.4.2",
     "vite-plugin-pwa": "^2.0.0",
-    "workbox-window": "^7.4.1"
+    "vitest": "^5.1.2",
+    "workbox-window": "^7.4.1",
+    "wrangler": "^4.176.0"
   },
   "dependencies": {
     "@fontsource-variable/plus-jakarta-sans": "^5.3.1",

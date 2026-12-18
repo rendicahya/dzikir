@@ -1,0 +1,16 @@
+{
+  "$schema": "../node_modules/wrangler/config-schema.json",
+  "name": "dzikir-push",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-12-01",
+  "workers_dev": true,
+  "preview_urls": false,
+  "d1_databases": [
+    { "binding": "DB", "database_name": "dzikir-push", "database_id": "b47a6fbb-f9e6-4d97-a7e7-0a91f967fc10" },
+  ],
+  // Calls this Worker's own Sender entrypoint to split the sending.
+  "services": [{ "binding": "SENDER", "service": "dzikir-push", "entrypoint": "Sender" }],
+  // Every minute: each user picks their own reminder times.
+  "triggers": { "crons": ["* * * * *"] },
+  "observability": { "enabled": true },
+}

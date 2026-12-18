@@ -5,6 +5,7 @@
   import { settings } from './settings.svelte';
   import { wakeLockSupported } from './wakelock';
   import { calendarFile, googleCalendarUrl } from './reminders';
+  import { push, enablePush, disablePush, syncTimes } from './push.svelte';
   import { sessionLabel } from './data';
   import type { Session } from './types';
 
@@ -23,6 +24,26 @@
     if (!/^\d{2}:\d{2}$/.test(value)) return;
     if (session === 'pagi') settings.reminderPagi = value;
     else settings.reminderPetang = value;
+    syncTimes();
+  }
+
+  const pushHint = $derived(
+    {
+      loading: '',
+      on: 'Aktif di perangkat ini, muncul pada jam di atas',
+      off: 'Muncul pada jam di atas, walau app ini tertutup',
+      denied: 'Notifikasi diblokir. Izinkan dulu di pengaturan situs peramban',
+      'needs-install': 'Di iPhone/iPad, tambahkan app ini ke Layar Utama dulu',
+      unsupported: 'Tidak didukung di peramban ini',
+    }[push.status],
+  );
+
+  function togglePush(e: Event & { currentTarget: HTMLInputElement }) {
+    const want = e.currentTarget.checked;
+    // The switch follows push.status, which only changes once the browser and Worker agree.
+    e.currentTarget.checked = push.status === 'on';
+    if (want) enablePush();
+    else disablePush();
   }
 
   const hijriToday = $derived(formatHijri(new Date(), settings.hijriOffset));
@@ -89,8 +110,25 @@
             />
           </label>
         {/each}
+        {#if push.status !== 'loading'}
+          {@const usable = push.status === 'on' || push.status === 'off'}
+          <label class="row" class:off={!usable}>
+            <span class="text">
+              <span class="name">Notifikasi</span>
+              <span class="hint">{push.busy ? 'Memproses…' : pushHint}</span>
+            </span>
+            <input
+              type="checkbox"
+              class="switch"
+              checked={push.status === 'on'}
+              disabled={!usable || push.busy}
+              onchange={togglePush}
+            />
+          </label>
+          {#if push.error}<p class="note error" role="alert">{push.error}</p>{/if}
+        {/if}
         <p class="note">
-          Pengingat dipasang sebagai acara harian di aplikasi kalender, jadi tetap berbunyi walau app ini tertutup.
+          Bisa juga dipasang sebagai acara harian di aplikasi kalender, yang tetap berbunyi walau notifikasi mati.
         </p>
         <button class="btn primary" onclick={downloadIcs}>
           <Download size={17} /> Tambahkan ke kalender (.ics)
@@ -236,6 +274,11 @@
 
   .note {
     margin: 6px 0 12px;
+  }
+
+  .note.error {
+    margin-top: 0;
+    color: #c0392b;
   }
 
   .switch {

@@ -2,10 +2,9 @@ import { sessionLabel } from './data';
 import type { Session } from './types';
 
 /**
- * Daily reminders are added to the user's calendar app: a web app on GitHub
- * Pages has no push server, and browsers cannot schedule local notifications,
- * whereas calendar alarms fire reliably on every platform even when the app is
- * closed.
+ * Daily reminders as events in the user's calendar app, the fallback to push
+ * notifications (push.svelte.ts): calendar alarms fire on every platform even
+ * where push is unavailable or blocked.
  */
 
 const appUrl = () => location.origin + import.meta.env.BASE_URL;

@@ -18,6 +18,8 @@ export default defineConfig({
         globPatterns: ['**/*.{js,css,html,svg,png,avif,webp,woff2,mp3,webmanifest}'],
         navigateFallback: 'index.html',
         cleanupOutdatedCaches: true,
+        // Push reminder handling (see worker/).
+        importScripts: ['push-sw.js'],
       },
     }),
   ],

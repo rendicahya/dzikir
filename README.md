@@ -13,7 +13,7 @@ Web app (Svelte 5 + Vite, frontend-only) untuk membaca dzikir pagi dan petang.
 - Melanjutkan otomatis dari bacaan dan hitungan terakhir saat sesi dibuka lagi (berlaku 10 jam), dengan pilihan mulai dari awal
 - Daftar bacaan (ketuk penunjuk "3 / 20") untuk melompat ke bacaan mana pun, lengkap dengan status selesai dan hitungan
 - Getar saat menghitung dan layar tetap menyala selama membaca (bisa dimatikan di Pengaturan, bila didukung perangkat)
-- Pengingat harian dzikir pagi dan petang dengan jam yang bisa diatur, dipasang ke aplikasi kalender (.ics atau Google Kalender) agar tetap berbunyi walau app tertutup
+- Pengingat harian dzikir pagi dan petang dengan jam yang bisa diatur: lewat push notification (di iPhone/iPad app harus dipasang ke Layar Utama dulu), atau dipasang ke aplikasi kalender (.ics atau Google Kalender)
 - Beranda bergambar pemandangan pagi dan petang yang digambar dengan SVG, dengan burung, awan, dan daun yang bergerak, serta QS. Al-Ahzab: 41–42
 - Tanggal Masehi dan Hijriah (Umm al-Qura) di beranda, dengan koreksi ±2 hari di Pengaturan agar sesuai kalender setempat
 - Zoom teks, mode terang/gelap, dan layar penuh
@@ -24,11 +24,27 @@ Web app (Svelte 5 + Vite, frontend-only) untuk membaca dzikir pagi dan petang.
 ```sh
 npm install
 npm run dev      # server pengembangan
-npm run check    # type check
+npm run check    # type check (app dan Worker)
+npm test         # unit test
 npm run build    # build ke dist/
 ```
 
 Deploy otomatis ke GitHub Pages setiap push ke `main` (`.github/workflows/deploy.yml`).
+
+## Push notification (Cloudflare Worker)
+
+Kode ada di `worker/`. Worker `dzikir-push` menyimpan langganan push beserta jam pengingat pagi dan petang (dalam menit UTC) di database D1 `dzikir-push`, lalu cron tiap menit (`* * * * *`) mengirim notifikasi ke langganan yang jamnya tiba. Langganan yang sudah tidak berlaku (404/410) dihapus otomatis. App mengirim ulang jamnya saat diubah di Pengaturan atau saat offset UTC perangkat berubah (`src/lib/push.svelte.ts`). Notifikasi ditangani oleh `public/push-sw.js` yang dimuat ke service worker.
+
+Worker ikut di-deploy oleh GitHub Actions pada setiap push ke `main` jika secret repositori `CLOUDFLARE_API_TOKEN` (template token "Edit Cloudflare Workers") dan `CLOUDFLARE_ACCOUNT_ID` sudah diatur. Tanpa secret itu, langkah tersebut dilewati dengan peringatan.
+
+```sh
+npx wrangler login     # sekali saja
+npm run worker:schema  # buat tabel D1 (worker/schema.sql)
+npm run worker:deploy  # deploy Worker manual
+npm run worker:dev     # coba lokal; cron dipicu lewat /__scheduled?cron=*+*+*+*+*
+```
+
+Kunci publik VAPID ada di `src/lib/push-config.ts`. Kunci privatnya disimpan sebagai secret `VAPID_PRIVATE_JWK` (`npx wrangler secret put VAPID_PRIVATE_JWK -c worker/wrangler.jsonc`). Jika kunci diganti, semua pengguna harus mengaktifkan ulang notifikasi.
 
 ## Data bacaan
 
