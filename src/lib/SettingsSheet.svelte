@@ -1,20 +1,18 @@
 <script lang="ts">
   import { fade, fly } from 'svelte/transition';
-  import { X, Download, Minus, Plus } from '@lucide/svelte';
+  import { X, Minus, Plus } from '@lucide/svelte';
   import { formatHijri } from './dates';
   import { settings } from './settings.svelte';
   import { wakeLockSupported } from './wakelock';
-  import { calendarFile } from './reminders';
   import { push, enablePush, disablePush, syncTimes } from './push.svelte';
   import { sessionLabel } from './data';
   import type { Session } from './types';
 
   interface Props {
     onclose: () => void;
-    ontoast?: (text: string) => void;
   }
 
-  let { onclose, ontoast }: Props = $props();
+  let { onclose }: Props = $props();
 
   const canVibrate = typeof navigator.vibrate === 'function';
   const sessions: Session[] = ['pagi', 'petang'];
@@ -50,17 +48,6 @@
 
   function shiftHijri(by: number) {
     settings.hijriOffset = Math.max(-2, Math.min(2, settings.hijriOffset + by));
-  }
-
-  function downloadIcs() {
-    const file = calendarFile(times);
-    const url = URL.createObjectURL(file);
-    const a = document.createElement('a');
-    a.href = url;
-    a.download = file.name;
-    a.click();
-    setTimeout(() => URL.revokeObjectURL(url), 10_000);
-    ontoast?.('Buka file .ics untuk menambahkannya ke kalender');
   }
 
   function onkeydown(e: KeyboardEvent) {
@@ -127,12 +114,6 @@
           </label>
           {#if push.error}<p class="note error" role="alert">{push.error}</p>{/if}
         {/if}
-        <p class="note">
-          Bisa juga dipasang sebagai acara harian di aplikasi kalender, yang tetap berbunyi walau notifikasi mati.
-        </p>
-        <button class="btn primary" onclick={downloadIcs}>
-          <Download size={17} /> Tambahkan ke kalender (.ics)
-        </button>
       </section>
 
       <section>
@@ -330,29 +311,6 @@
     font-weight: 600;
     font-variant-numeric: tabular-nums;
     color-scheme: light dark;
-  }
-
-  .btn {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 8px;
-    width: 100%;
-    height: 46px;
-    border-radius: 13px;
-    border: 1px solid var(--line);
-    background: var(--surface-solid);
-    color: var(--text);
-    font-weight: 600;
-    font-size: 0.9rem;
-    text-decoration: none;
-    cursor: pointer;
-  }
-
-  .btn.primary {
-    background: var(--accent);
-    border-color: transparent;
-    color: var(--on-accent);
   }
 
   .row:has(.stepper) {

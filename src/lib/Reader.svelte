@@ -484,7 +484,7 @@
     {#if panel === 'toc'}
       <TocSheet {items} current={index} {counts} visited={furthest} onpick={pick} onclose={() => (panel = null)} />
     {:else if panel === 'settings'}
-      <SettingsSheet onclose={() => (panel = null)} ontoast={showToast} />
+      <SettingsSheet onclose={() => (panel = null)} />
     {/if}
 
     {#if sheet}
