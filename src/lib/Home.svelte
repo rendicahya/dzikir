@@ -1,12 +1,14 @@
 <script lang="ts">
   import { onMount } from 'svelte';
-  import { ArrowRight, Maximize, Minimize, Settings } from '@lucide/svelte';
+  import { ArrowRight, CircleCheck, Flame, Maximize, Minimize, Settings } from '@lucide/svelte';
   import { fullscreen, toggleFullscreen } from './fullscreen.svelte';
   import { startSession } from './router.svelte';
   import SettingsSheet from './SettingsSheet.svelte';
   import Scene from './Scene.svelte';
   import { settings } from './settings.svelte';
   import { formatMasehi, formatHijri } from './dates';
+  import { doneOn, loadHistory, streak } from './history';
+  import type { Session } from './types';
 
   let open = $state(false);
   let now = $state(new Date());
@@ -14,6 +16,14 @@
   const hijriToday = $derived(formatHijri(now, settings.hijriOffset));
   // Pagi from Subuh until before Ashar; petang from Ashar through the night.
   const current = $derived(now.getHours() >= 3 && now.getHours() < 15 ? 'pagi' : 'petang');
+
+  // Home is remounted after every session, so reading the history once is enough.
+  const history = loadHistory();
+  const status = $derived(
+    Object.fromEntries(
+      (['pagi', 'petang'] as Session[]).map((s) => [s, { done: doneOn(history[s], now), streak: streak(history[s], now) }]),
+    ) as Record<Session, { done: boolean; streak: number }>,
+  );
 
   onMount(() => {
     // Warm up the Arabic font so the first reading renders without a swap.
@@ -26,16 +36,23 @@
 
 <main class="home">
   <div class="frame">
-    <button class="half pagi" onclick={() => startSession('pagi')} aria-label="Buka Dzikir Pagi">
+    <button class="half pagi" onclick={() => startSession('pagi')} aria-label={`Buka Dzikir Pagi${status.pagi.done ? ' (sudah dibaca hari ini)' : ''}`}>
       <span class="title">
         <span class="kicker">Dzikir</span>
         <span class="name">Pagi</span>
-        <span class="cta" class:current={current === 'pagi'}>Mulai baca <ArrowRight size={18} strokeWidth={2.5} /></span>
+        {#if status.pagi.done}
+          <span class="cta read">Sudah dibaca hari ini <CircleCheck size={18} strokeWidth={2.5} /></span>
+        {:else}
+          <span class="cta" class:current={current === 'pagi'}>Mulai baca <ArrowRight size={18} strokeWidth={2.5} /></span>
+        {/if}
+        {#if status.pagi.streak >= 2}
+          <span class="streak"><Flame size={14} strokeWidth={2.5} /> {status.pagi.streak} hari berturut-turut</span>
+        {/if}
       </span>
       <span class="stage"><Scene kind="pagi" /></span>
     </button>
 
-    <button class="half petang" onclick={() => startSession('petang')} aria-label="Buka Dzikir Petang">
+    <button class="half petang" onclick={() => startSession('petang')} aria-label={`Buka Dzikir Petang${status.petang.done ? ' (sudah dibaca hari ini)' : ''}`}>
       <svg class="wave" viewBox="0 0 400 22" preserveAspectRatio="none" aria-hidden="true">
         <path class="wave-fill" d="M0 0 H400 V6 C330 20 260 18 200 12 C130 6 60 10 0 16 Z" />
         <path class="wave-line" d="M400 6 C330 20 260 18 200 12 C130 6 60 10 0 16" />
@@ -43,7 +60,14 @@
       <span class="title">
         <span class="kicker">Dzikir</span>
         <span class="name">Petang</span>
-        <span class="cta" class:current={current === 'petang'}>Mulai baca <ArrowRight size={18} strokeWidth={2.5} /></span>
+        {#if status.petang.done}
+          <span class="cta read">Sudah dibaca hari ini <CircleCheck size={18} strokeWidth={2.5} /></span>
+        {:else}
+          <span class="cta" class:current={current === 'petang'}>Mulai baca <ArrowRight size={18} strokeWidth={2.5} /></span>
+        {/if}
+        {#if status.petang.streak >= 2}
+          <span class="streak"><Flame size={14} strokeWidth={2.5} /> {status.petang.streak} hari berturut-turut</span>
+        {/if}
       </span>
       <span class="stage"><Scene kind="petang" /></span>
     </button>
@@ -268,6 +292,30 @@
     75% {
       transform: translateX(4px);
     }
+  }
+
+  /* Today's session already read: a quiet check instead of the call to read. */
+  .cta.read {
+    font-weight: 600;
+    opacity: 0.85;
+  }
+
+  .streak {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    margin-top: 6px;
+    font-size: 0.78rem;
+    font-weight: 600;
+    opacity: 0.85;
+  }
+
+  .streak :global(svg) {
+    color: #f08a24;
+  }
+
+  .petang .streak :global(svg) {
+    color: #ffcf7a;
   }
 
   .wave {

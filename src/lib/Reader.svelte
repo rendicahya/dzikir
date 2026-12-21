@@ -20,6 +20,7 @@
   import SettingsSheet from './SettingsSheet.svelte';
   import TocSheet from './TocSheet.svelte';
   import { loadProgress, saveProgress, clearProgress } from './progress';
+  import { markDone } from './history';
   import { holdScreen } from './wakelock';
   import ShareSheet from './ShareSheet.svelte';
   import type { ShareItem } from './card';
@@ -57,6 +58,11 @@
     const at = index ?? total;
     if (at > furthest) furthest = at;
     saveProgress(session, { index, counts: $state.snapshot(counts), furthest });
+  });
+
+  // Reaching the closing page marks this session as read today.
+  $effect(() => {
+    if (done) markDone(session);
   });
 
   // Keep the screen on while reading, if the user wants it.
