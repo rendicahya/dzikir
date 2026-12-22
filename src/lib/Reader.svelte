@@ -208,7 +208,10 @@
     if (!sync) return null;
     const ar = current!.arabic.split('٠').map((s) => s.trim());
     const la = current!.latin.split(/(?<=[.,;!?])\s+/);
-    return ar.length === sync.length && la.length === sync.length ? { ar, la, sync } : null;
+    if (ar.length !== sync.length || la.length !== sync.length) return null;
+    const parts = sync.length === 1 ? [current!.translation] : current!.translationParts;
+    const tr = parts?.length === sync.length ? parts : null;
+    return { ar, la, tr, sync };
   });
 
   let playback = $state<{ clip: number; time: number } | null>(null);
@@ -419,7 +422,15 @@
 
             <section class="block">
               <h2>Artinya</h2>
-              <p class="translation">{current.translation}</p>
+              {#if phrases?.tr}
+                <p class="translation">
+                  {#each phrases.tr as part, i (i)}{#if i > 0}{' '}{/if}<span class="phrase" data-i={i} class:spoken={spoken === i}
+                      >{part}</span
+                    >{/each}
+                </p>
+              {:else}
+                <p class="translation">{current.translation}</p>
+              {/if}
             </section>
 
             {#if current.note}
