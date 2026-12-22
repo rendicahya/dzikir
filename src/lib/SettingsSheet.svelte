@@ -84,7 +84,7 @@
         <label class="row" class:off={!canVibrate}>
           <span class="text">
             <span class="name">Getar saat menghitung</span>
-            <span class="hint">{canVibrate ? 'Getar singkat tiap hitungan, lebih panjang saat target tercapai' : 'Tidak didukung di perangkat ini'}</span>
+            <span class="hint">{canVibrate ? 'Getar singkat tiap hitungan' : 'Tidak didukung di perangkat ini'}</span>
           </span>
           <input type="checkbox" class="switch" bind:checked={settings.vibrate} disabled={!canVibrate} />
         </label>

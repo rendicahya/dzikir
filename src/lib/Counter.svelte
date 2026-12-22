@@ -49,7 +49,7 @@
     {/if}
     {#if onskip && !done}
       <button class="skip" onclick={onskip} aria-label="Lewati hitungan, lanjut ke bacaan berikutnya" title="Lewati hitungan">
-        Lewati <ChevronsRight size={12} strokeWidth={2.4} />
+        <ChevronsRight size={14} strokeWidth={2.2} />
       </button>
     {/if}
   </div>
@@ -158,17 +158,14 @@
   }
 
   .skip {
-    display: inline-flex;
-    align-items: center;
-    gap: 1px;
+    display: grid;
+    place-items: center;
+    width: 20px;
     height: 20px;
-    margin-left: 2px;
-    padding: 0 4px 0 7px;
-    border: 1px solid var(--line);
-    border-radius: 999px;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
     background: transparent;
-    font: inherit;
-    font-size: 0.68rem;
     color: var(--text-faint);
     cursor: pointer;
     touch-action: manipulation;
@@ -176,7 +173,7 @@
 
   .skip:hover {
     color: var(--accent);
-    border-color: var(--accent);
+    background: var(--accent-soft);
   }
 
   .reset:hover {
