@@ -1,15 +1,17 @@
 <script lang="ts">
   import { fly } from 'svelte/transition';
-  import { Check, RotateCcw } from '@lucide/svelte';
+  import { Check, ChevronsRight, RotateCcw } from '@lucide/svelte';
 
   interface Props {
     count: number;
     target: number;
     onincrement: () => void;
     onreset: () => void;
+    /** Moves on without finishing the count, for readers who keep count themselves. */
+    onskip?: () => void;
   }
 
-  let { count, target, onincrement, onreset }: Props = $props();
+  let { count, target, onincrement, onreset, onskip }: Props = $props();
 
   const R = 30;
   const C = 2 * Math.PI * R;
@@ -43,6 +45,11 @@
     {#if count > 0}
       <button class="reset" onclick={onreset} aria-label="Ulangi hitungan" title="Ulangi hitungan">
         <RotateCcw size={13} strokeWidth={2.2} />
+      </button>
+    {/if}
+    {#if onskip && !done}
+      <button class="skip" onclick={onskip} aria-label="Lewati hitungan, lanjut ke bacaan berikutnya" title="Lewati hitungan">
+        Lewati <ChevronsRight size={12} strokeWidth={2.4} />
       </button>
     {/if}
   </div>
@@ -148,6 +155,28 @@
     background: transparent;
     color: var(--text-faint);
     cursor: pointer;
+  }
+
+  .skip {
+    display: inline-flex;
+    align-items: center;
+    gap: 1px;
+    height: 20px;
+    margin-left: 2px;
+    padding: 0 4px 0 7px;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    background: transparent;
+    font: inherit;
+    font-size: 0.68rem;
+    color: var(--text-faint);
+    cursor: pointer;
+    touch-action: manipulation;
+  }
+
+  .skip:hover {
+    color: var(--accent);
+    border-color: var(--accent);
   }
 
   .reset:hover {

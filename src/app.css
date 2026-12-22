@@ -35,6 +35,21 @@
   --on-accent: #fff;
 }
 
+/* Arabic typeface chosen in Pengaturan. LPMQ stays behind each one for any
+   mark the font lacks. Set on <html>, and on each sample in the picker. */
+[data-arabic='lpmq'] {
+  --font-arabic: 'LPMQ Isep Misbah', 'Scheherazade New', 'Amiri', serif;
+}
+[data-arabic='amiri'] {
+  --font-arabic: 'Amiri', 'LPMQ Isep Misbah', serif;
+}
+[data-arabic='scheherazade'] {
+  --font-arabic: 'Scheherazade New', 'LPMQ Isep Misbah', serif;
+}
+[data-arabic='noto'] {
+  --font-arabic: 'Noto Naskh Arabic', 'LPMQ Isep Misbah', serif;
+}
+
 :root[data-theme='dark'] {
   color-scheme: only dark;
   --surface: rgb(19 23 23 / 0.9);

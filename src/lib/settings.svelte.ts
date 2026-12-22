@@ -6,8 +6,19 @@ export const SCALE_MIN = 0.8;
 export const SCALE_MAX = 1.8;
 const SCALE_STEP = 0.1;
 
+/** Typefaces offered for the Arabic text; see the [data-arabic] rules in app.css. */
+export const ARABIC_FONTS = [
+  { id: 'lpmq', name: 'Mushaf Indonesia', hint: 'LPMQ Isep Misbah, standar Kemenag' },
+  { id: 'amiri', name: 'Naskh klasik', hint: 'Amiri, bergaya cetakan lama' },
+  { id: 'scheherazade', name: 'Naskh lebar', hint: 'Scheherazade New, harakat jelas' },
+  { id: 'noto', name: 'Naskh modern', hint: 'Noto Naskh Arabic, ringkas' },
+] as const;
+export type ArabicFont = (typeof ARABIC_FONTS)[number]['id'];
+const isArabicFont = (v: unknown): v is ArabicFont => ARABIC_FONTS.some((f) => f.id === v);
+
 interface Saved {
   theme?: Theme;
+  arabicFont?: string;
   scale?: number;
   vibrate?: boolean;
   keepAwake?: boolean;
@@ -30,6 +41,7 @@ const isTime = (v: unknown): v is string => typeof v === 'string' && /^\d{2}:\d{
 export const settings = $state({
   theme: (saved.theme ?? (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light')) as Theme,
   scale: typeof saved.scale === 'number' ? saved.scale : 1,
+  arabicFont: (isArabicFont(saved.arabicFont) ? saved.arabicFont : 'lpmq') as ArabicFont,
   /** Haptic feedback on each count. */
   vibrate: saved.vibrate ?? true,
   /** Keep the screen on while a session is open. */
@@ -44,6 +56,7 @@ export const settings = $state({
 $effect.root(() => {
   $effect(() => {
     document.documentElement.dataset.theme = settings.theme;
+    document.documentElement.dataset.arabic = settings.arabicFont;
     localStorage.setItem(KEY, JSON.stringify($state.snapshot(settings)));
   });
 });

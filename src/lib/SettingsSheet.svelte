@@ -2,7 +2,7 @@
   import { fade, fly } from 'svelte/transition';
   import { X, Minus, Plus } from '@lucide/svelte';
   import { formatHijri } from './dates';
-  import { settings } from './settings.svelte';
+  import { settings, ARABIC_FONTS } from './settings.svelte';
   import { wakeLockSupported } from './wakelock';
   import { push, enablePush, disablePush, syncTimes } from './push.svelte';
   import { sessionLabel } from './data';
@@ -66,6 +66,22 @@
     </div>
 
     <div class="body">
+      <section>
+        <h3>Tulisan Arab</h3>
+        <div class="fonts" role="radiogroup" aria-label="Jenis tulisan Arab">
+          {#each ARABIC_FONTS as font (font.id)}
+            <label class="font" class:picked={settings.arabicFont === font.id} data-arabic={font.id}>
+              <input type="radio" name="arabic-font" value={font.id} bind:group={settings.arabicFont} />
+              <span class="sample" lang="ar" dir="rtl">سُبْحَانَ اللّٰهِ وَبِحَمْدِهِ</span>
+              <span class="text">
+                <span class="name">{font.name}</span>
+                <span class="hint">{font.hint}</span>
+              </span>
+            </label>
+          {/each}
+        </div>
+      </section>
+
       <section>
         <h3>Saat membaca</h3>
         <label class="row" class:off={!canVibrate}>
@@ -311,6 +327,63 @@
     font-weight: 600;
     font-variant-numeric: tabular-nums;
     color-scheme: light dark;
+  }
+
+  .fonts {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+    gap: 8px;
+    margin: 8px 0 4px;
+  }
+
+  .font {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding: 10px 12px 12px;
+    border: 1.5px solid var(--line);
+    border-radius: 14px;
+    cursor: pointer;
+    transition:
+      border-color 0.15s,
+      background-color 0.15s;
+  }
+
+  .font:hover {
+    border-color: var(--accent);
+  }
+
+  .font.picked {
+    border-color: var(--accent);
+    background: var(--accent-soft);
+  }
+
+  .font:has(input:focus-visible) {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+
+  .font input {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  /* Each sample is set in its own typeface: data-arabic on the card sets --font-arabic. */
+  .sample {
+    font-family: var(--font-arabic);
+    font-size: 1.45rem;
+    line-height: 1.9;
+    text-align: center;
+    color: var(--text);
+  }
+
+  .font .name {
+    font-size: 0.85rem;
+  }
+
+  .font .hint {
+    font-size: 0.72rem;
   }
 
   .row:has(.stepper) {

@@ -388,7 +388,7 @@
                 </p>
               {/if}
               <p class="arabic" class:short={isShort} lang="ar" dir="rtl">
-                {#each phrases.ar as part, i (i)}{#if i >= first}{#if i > first}{' ٠ '}{/if}<span
+                {#each phrases.ar as part, i (i)}{#if i >= first}{#if i > first}{' '}<span class="mark">٠</span>{' '}{/if}<span
                       class="phrase"
                       data-i={i}
                       class:spoken={spoken === i}>{part}</span
@@ -407,7 +407,9 @@
               {#if split.basmalah}
                 <p class="arabic basmalah" lang="ar" dir="rtl">{split.basmalah}</p>
               {/if}
-              <p class="arabic" class:short={isShort} lang="ar" dir="rtl">{split.text}</p>
+              <p class="arabic" class:short={isShort} lang="ar" dir="rtl">
+                {#each split.text.split('٠') as part, i (i)}{#if i > 0}<span class="mark">٠</span>{/if}{part}{/each}
+              </p>
 
               <section class="block">
                 <h2>Transliterasi</h2>
@@ -470,7 +472,7 @@
 
       <div class="center">
         {#if current && current.repeat > 1}
-          <Counter {count} target={current.repeat} onincrement={increment} onreset={resetCount} />
+          <Counter {count} target={current.repeat} onincrement={increment} onreset={resetCount} onskip={next} />
         {/if}
       </div>
 
@@ -860,6 +862,15 @@
 
   .arabic.short {
     text-align: center;
+  }
+
+  /* The verse/phrase separator (٠), enlarged and tinted so it reads as a stop.
+     Zero line height keeps the bigger glyph from opening up the line. */
+  .mark {
+    font-size: 1.7em;
+    line-height: 0;
+    color: var(--accent);
+    margin-inline: 0.06em;
   }
 
   .arabic.basmalah {
