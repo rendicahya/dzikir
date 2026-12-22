@@ -73,10 +73,7 @@
             <label class="font" class:picked={settings.arabicFont === font.id} data-arabic={font.id}>
               <input type="radio" name="arabic-font" value={font.id} bind:group={settings.arabicFont} />
               <span class="sample" lang="ar" dir="rtl">سُبْحَانَ اللّٰهِ وَبِحَمْدِهِ</span>
-              <span class="text">
-                <span class="name">{font.name}</span>
-                <span class="hint">{font.hint}</span>
-              </span>
+              <span class="name">{font.name}</span>
             </label>
           {/each}
         </div>
@@ -331,18 +328,18 @@
 
   .fonts {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
-    gap: 8px;
-    margin: 8px 0 4px;
+    grid-template-columns: repeat(auto-fill, minmax(118px, 1fr));
+    gap: 6px;
+    margin: 6px 0 4px;
   }
 
   .font {
     display: flex;
     flex-direction: column;
-    gap: 6px;
-    padding: 10px 12px 12px;
+    align-items: center;
+    padding: 4px 8px 7px;
     border: 1.5px solid var(--line);
-    border-radius: 14px;
+    border-radius: 12px;
     cursor: pointer;
     transition:
       border-color 0.15s,
@@ -372,18 +369,15 @@
   /* Each sample is set in its own typeface: data-arabic on the card sets --font-arabic. */
   .sample {
     font-family: var(--font-arabic);
-    font-size: 1.45rem;
-    line-height: 1.9;
+    font-size: 1.15rem;
+    line-height: 1.8;
     text-align: center;
+    white-space: nowrap;
     color: var(--text);
   }
 
   .font .name {
-    font-size: 0.85rem;
-  }
-
-  .font .hint {
-    font-size: 0.72rem;
+    font-size: 0.78rem;
   }
 
   .row:has(.stepper) {

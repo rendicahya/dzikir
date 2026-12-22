@@ -8,10 +8,10 @@ const SCALE_STEP = 0.1;
 
 /** Typefaces offered for the Arabic text; see the [data-arabic] rules in app.css. */
 export const ARABIC_FONTS = [
-  { id: 'lpmq', name: 'Mushaf Indonesia', hint: 'LPMQ Isep Misbah, standar Kemenag' },
-  { id: 'amiri', name: 'Naskh klasik', hint: 'Amiri, bergaya cetakan lama' },
-  { id: 'scheherazade', name: 'Naskh lebar', hint: 'Scheherazade New, harakat jelas' },
-  { id: 'noto', name: 'Naskh modern', hint: 'Noto Naskh Arabic, ringkas' },
+  { id: 'lpmq', name: 'Mushaf Indonesia' },
+  { id: 'amiri', name: 'Naskh klasik' },
+  { id: 'scheherazade', name: 'Naskh lebar' },
+  { id: 'noto', name: 'Naskh modern' },
 ] as const;
 export type ArabicFont = (typeof ARABIC_FONTS)[number]['id'];
 const isArabicFont = (v: unknown): v is ArabicFont => ARABIC_FONTS.some((f) => f.id === v);
