@@ -400,14 +400,14 @@
               {@const first = split.basmalah ? 1 : 0}
               {#if split.basmalah}
                 <p class="arabic basmalah" lang="ar" dir="rtl">
-                  <span class="phrase" data-i="0" class:spoken={spoken === 0}>{phrases.ar[0]}</span>
+                  <span class="phrase" data-i="0" class:spoken={spoken === 0}><span class="ink">{phrases.ar[0]}</span></span>
                 </p>
               {/if}
               <p class="arabic" class:short={isShort} lang="ar" dir="rtl">
                 {#each phrases.ar as part, i (i)}{#if i >= first}{#if i > first}{' '}<span class="mark">٠</span>{' '}{/if}<span
                       class="phrase"
                       data-i={i}
-                      class:spoken={spoken === i}>{part}</span
+                      class:spoken={spoken === i}><span class="ink">{part}</span></span
                     >{/if}{/each}
               </p>
 
@@ -960,7 +960,31 @@
   .arabic .phrase {
     --from: 100%;
     --to: 0%;
-    padding-block: 0.42em 0.48em;
+    padding-block: 0.36em 0.42em;
+  }
+
+  /* A phrase that wraps can have its line boxes overlap where the stretched
+     padding meets, and a see-through yellow would show darker there. So the
+     Arabic highlight is solid (the same yellow, pre-mixed with the card), and
+     the letters and verse marks are lifted above every highlight so no harakat
+     disappear under the next line's box. */
+  .arabic .phrase {
+    --highlight: color-mix(in srgb, rgb(250 204 21) 38%, var(--surface-solid));
+  }
+
+  :global(:root[data-theme='dark']) .arabic .phrase {
+    --highlight: color-mix(in srgb, rgb(250 204 21) 24%, var(--surface-solid));
+  }
+
+  @media (hover: hover) {
+    .arabic .phrase:not(.spoken):hover {
+      background-color: color-mix(in srgb, rgb(250 204 21) 12%, var(--surface-solid));
+    }
+  }
+
+  .arabic .ink,
+  .arabic .mark {
+    position: relative;
   }
 
   @media (prefers-reduced-motion: reduce) {
