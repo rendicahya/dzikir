@@ -97,19 +97,24 @@
 
   let advanceTimer: ReturnType<typeof setTimeout> | undefined;
 
-  /**
-   * Next button / swipe-left / space / →: count first; the press that reaches the target
-   * shows the check for a moment, then moves on by itself.
-   */
-  function advance() {
+  /** Counts one; the count that reaches the target shows the check for a moment, then moves on by itself. */
+  function countUp() {
+    if (!current || count >= current.repeat) return;
     clearTimeout(advanceTimer);
-    if (current && current.repeat > 1 && count < current.repeat) {
-      increment();
-      if (count === current.repeat) {
-        const id = current.id;
-        advanceTimer = setTimeout(() => current?.id === id && next(), 550);
-      }
-    } else next();
+    increment();
+    if (count === current.repeat) {
+      const id = current.id;
+      advanceTimer = setTimeout(() => current?.id === id && next(), 550);
+    }
+  }
+
+  /** Next button / swipe-left / space / →: count first, then move on. */
+  function advance() {
+    if (current && current.repeat > 1 && count < current.repeat) countUp();
+    else {
+      clearTimeout(advanceTimer);
+      next();
+    }
   }
 
   onMount(() => () => clearTimeout(advanceTimer));
@@ -496,7 +501,7 @@
 
       <div class="center">
         {#if current && current.repeat > 1}
-          <Counter {count} target={current.repeat} onincrement={increment} onreset={resetCount} onskip={next} />
+          <Counter {count} target={current.repeat} onincrement={countUp} onreset={resetCount} onskip={next} />
         {/if}
       </div>
 
