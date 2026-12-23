@@ -19,7 +19,10 @@
   let list: HTMLOListElement | undefined = $state();
 
   $effect(() => {
-    list?.querySelector('[aria-current="true"]')?.scrollIntoView({ block: 'center' });
+    // Center the current reading by scrolling the list only: scrollIntoView would
+    // also scroll the reader behind and push the sheet's header out of view.
+    const el = list?.querySelector<HTMLElement>('[aria-current="true"]');
+    if (list && el) list.scrollTop = el.offsetTop -(list.clientHeight - el.offsetHeight) / 2;
   });
 
   const isDone = (item: Dzikir, i: number) =>
@@ -65,6 +68,8 @@
     inset: 0;
     z-index: 10;
     display: grid;
+    /* A row the height of the screen, so a long list can't grow the sheet past the top. */
+    grid-template-rows: minmax(0, 1fr);
     place-items: end center;
     background: rgb(10 15 13 / 0.45);
   }
@@ -75,6 +80,7 @@
     gap: 6px;
     width: 100%;
     max-height: 85%;
+    min-height: 0;
     padding: 14px 12px calc(12px + env(safe-area-inset-bottom));
     background: var(--surface-solid);
     border-radius: var(--radius-lg) var(--radius-lg) 0 0;
@@ -112,6 +118,8 @@
   }
 
   ol {
+    position: relative;
+    min-height: 0;
     margin: 0;
     padding: 0;
     list-style: none;
