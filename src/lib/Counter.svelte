@@ -7,7 +7,7 @@
     target: number;
     onincrement: () => void;
     onreset: () => void;
-    /** Moves on without finishing the count, for readers who keep count themselves. */
+    /** Marks the count complete at once, for readers who keep count themselves. */
     onskip?: () => void;
   }
 
@@ -41,12 +41,12 @@
     </span>
   </button>
   <div class="meta">
-    <span class="of">{Math.min(count, target)} / {target}</span>
     {#if count > 0}
       <button class="reset" onclick={onreset} aria-label="Ulangi hitungan" title="Ulangi hitungan">
         <RotateCcw size={13} strokeWidth={2.2} />
       </button>
     {/if}
+    <span class="of">{Math.min(count, target)} / {target}</span>
     {#if onskip && !done}
       <button class="skip" onclick={onskip} aria-label="Lewati hitungan, tandai selesai" title="Lewati hitungan">
         <ChevronsRight size={14} strokeWidth={2.2} />
@@ -134,8 +134,11 @@
     display: grid;
   }
 
+  /* Fixed side slots keep the x / y count centred under the dial,
+     whichever of the reset and skip buttons is showing. */
   .meta {
-    display: flex;
+    display: grid;
+    grid-template-columns: 20px auto 20px;
     align-items: center;
     gap: 4px;
     height: 20px;
@@ -145,7 +148,13 @@
     font-variant-numeric: tabular-nums;
   }
 
+  .of {
+    grid-column: 2;
+    text-align: center;
+  }
+
   .reset {
+    grid-column: 1;
     display: grid;
     place-items: center;
     width: 20px;
@@ -158,6 +167,7 @@
   }
 
   .skip {
+    grid-column: 3;
     display: grid;
     place-items: center;
     width: 20px;
