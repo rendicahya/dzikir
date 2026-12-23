@@ -9,6 +9,8 @@ Web app (Svelte 5 + Vite, frontend-only) untuk membaca dzikir pagi dan petang.
 - Penghitung untuk bacaan yang diulang: tombol Berikutnya/swipe menambah hitungan dulu sampai target, baru pindah ke bacaan berikutnya
 - Teks Arab dengan font Mushaf Standar Indonesia (LPMQ), transliterasi, arti, serta teks hadits/ayat sumbernya
 - Audio untuk hampir semua bacaan: murattal ayat Al-Qur'an dan rekaman dzikir Hisnul Muslim
+- Putar otomatis: audio diulang sesuai jumlah bacaan sambil menghitung, lalu lanjut ke bacaan berikutnya. Bacaan di atas 10x diputar sekali lalu menunggu dihitung sendiri; bacaan tanpa audio dilewati dan disebutkan di halaman selesai
+- Transliterasi dan arti bisa disembunyikan di Pengaturan
 - Bagikan bacaan sebagai kartu gambar 9:16 (1080×1920) yang pas untuk Instagram Story, termasuk kartu "selesai" setelah dzikir rampung
 - Melanjutkan otomatis dari bacaan dan hitungan terakhir saat sesi dibuka lagi (berlaku 10 jam), dengan pilihan mulai dari awal
 - Daftar bacaan (ketuk penunjuk "3 / 20") untuk melompat ke bacaan mana pun, lengkap dengan status selesai dan hitungan
@@ -17,7 +19,7 @@ Web app (Svelte 5 + Vite, frontend-only) untuk membaca dzikir pagi dan petang.
 - Beranda bergambar pemandangan pagi dan petang yang digambar dengan SVG, dengan burung, awan, dan daun yang bergerak, serta QS. Al-Ahzab: 41–42
 - Tanggal Masehi dan Hijriah (Umm al-Qura) di beranda, dengan koreksi ±2 hari di Pengaturan agar sesuai kalender setempat
 - Zoom teks, mode terang/gelap, dan layar penuh
-- PWA: dapat dipasang di HP/desktop dan berjalan offline
+- PWA: dapat dipasang di HP/desktop dan berjalan offline, dengan ajakan memasang di beranda (di iPhone/iPad berupa petunjuk langkahnya)
 
 ## Pengembangan
 
@@ -69,7 +71,7 @@ Tipe TypeScript-nya ada di `src/lib/types.ts`.
 
 ## Gambar
 
-Pemandangan di beranda, latar halaman bacaan, dan kartu bagikan semuanya digambar dengan SVG beranimasi di `src/lib/Scene.svelte`, tanpa file gambar. Jalankan `npm run images` untuk membuat ulang ikon PNG dari `public/favicon.svg`.
+Pemandangan di beranda, latar halaman bacaan, dan kartu bagikan semuanya digambar dengan SVG beranimasi di `src/lib/Scene.svelte`, tanpa file gambar. Jalankan `npm run images` untuk membuat ulang ikon PNG dari `public/favicon.svg`. `public/og.jpg` (1200×630) adalah gambar pratinjau saat tautan app dibagikan.
 
 ## Audio
 

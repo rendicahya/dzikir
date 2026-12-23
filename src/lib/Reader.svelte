@@ -14,9 +14,10 @@
     List,
     Maximize,
     Minimize,
+    Headphones,
   } from '@lucide/svelte';
   import { fullscreen, toggleFullscreen } from './fullscreen.svelte';
-  import { onMount } from 'svelte';
+  import { onMount, untrack } from 'svelte';
   import SettingsSheet from './SettingsSheet.svelte';
   import TocSheet from './TocSheet.svelte';
   import { loadProgress, saveProgress, clearProgress } from './progress';
@@ -26,12 +27,14 @@
   import type { ShareItem } from './card';
   import Counter from './Counter.svelte';
   import AudioPlayer from './AudioPlayer.svelte';
+  import { connect, openTrack, playFrom, preload, recitation, toggle } from './recitation.svelte';
+  import { afterPlay, nextAudible } from './listen';
   import Scene from './Scene.svelte';
   import { readings, sessionLabel } from './data';
   import { navigate, goHome, startSession } from './router.svelte';
   import { settings, zoomIn, zoomOut, toggleTheme, buzz, SCALE_MIN, SCALE_MAX } from './settings.svelte';
   import { swipe } from './swipe';
-  import type { Session } from './types';
+  import type { Dzikir, Session } from './types';
 
   interface Props {
     session: Session;
@@ -78,11 +81,20 @@
   function go(to: number | null) {
     const from = index ?? total;
     direction = (to ?? total) >= from ? 1 : -1;
-    navigate({ session, index: to !== null && to >= total ? null : to }, { replace: true });
+    const target = to !== null && to >= total ? null : to;
+    navigate({ session, index: target }, { replace: true });
     scroller?.scrollTo({ top: 0 });
+    if (target === null) listening = false;
+    // Start the audio right here rather than in an effect: with the screen locked,
+    // browsers only let playback carry on from the event that ended the last clip.
+    openReading(target === null ? null : items[target]);
   }
 
-  const next = () => !done && go(index! + 1);
+  const next = () => {
+    if (done) return;
+    if (listening) listenNext();
+    else go(index! + 1);
+  };
   const prev = () => (done ? go(total - 1) : index! > 0 && go(index! - 1));
 
   function increment() {
@@ -91,6 +103,71 @@
     counts[current.id] = n;
     if (n === current.repeat) buzz(n > 1 ? [18, 60, 18] : 12);
     else buzz(8);
+  }
+
+  // ───── Listening mode: recite one reading after another, counting along ─────
+
+  let listening = $state(false);
+  /** Readings passed over because they have no recording, by id. */
+  let unheard = $state<number[]>([]);
+  const unheardItems = $derived(items.map((item, i) => ({ item, i })).filter(({ item }) => unheard.includes(item.id)));
+
+  /** Hands the reading to the player; in listening mode it starts at once. */
+  function openReading(item: Dzikir | null) {
+    const clips = item?.audio;
+    const changed = openTrack(
+      item && clips ? { key: `${session}/${item.id}`, clips, title: item.title, album: sessionLabel[session] } : null,
+    );
+    if (changed && listening) play();
+  }
+
+  function play() {
+    playFrom();
+    // Have what follows ready, as loading may stall with the screen locked.
+    const after = nextAudible(items, index!).index;
+    preload([...(current?.audio ?? []), ...(after === null ? [] : items[after].audio!)]);
+  }
+
+  // Also covers the first reading and changes of address outside go().
+  $effect(() => {
+    const item = current;
+    untrack(() => {
+      openReading(item);
+      if (item) unheard = unheard.filter((id) => id !== item.id);
+    });
+  });
+
+  onMount(() =>
+    connect({
+      onfinish: () => {
+        if (!listening || !current) return;
+        const after = afterPlay(current.repeat, count);
+        if (after.count !== count) counts[current.id] = after.count;
+        if (after.action === 'repeat') playFrom();
+        else if (after.action === 'next') listenNext();
+        else showToast(`Silakan hitung sendiri sampai ${current.repeat}x`);
+      },
+      onnext: () => next(),
+      onprev: () => prev(),
+    }),
+  );
+
+  /** On to the next reading that can be heard, saying which ones were passed over. */
+  function listenNext() {
+    const { index: to, passed } = nextAudible(items, index!);
+    if (passed.length) {
+      unheard = [...new Set([...unheard, ...passed.map((i) => items[i].id)])];
+      showToast(passed.length === 1 ? `Bacaan ${passed[0] + 1} dilewati, belum ada audio` : `${passed.length} bacaan dilewati, belum ada audio`);
+    }
+    go(to);
+  }
+
+  function toggleListening() {
+    listening = !listening;
+    if (!listening) return;
+    if (!current?.audio) listenNext();
+    else if (recitation.position && !recitation.playing && !recitation.loading) toggle();
+    else if (!recitation.playing && !recitation.loading) play();
   }
 
   const resetCount = () => current && (counts[current.id] = 0);
@@ -131,6 +208,7 @@
     clearProgress(session);
     counts = {};
     furthest = 0;
+    unheard = [];
     go(0);
   }
 
@@ -240,11 +318,9 @@
     return { ar, la, tr, sync };
   });
 
-  let playback = $state<{ clip: number; time: number } | null>(null);
-
   const spoken = $derived.by(() => {
-    if (!playback || !phrases) return -1;
-    const { clip, time } = playback;
+    if (!recitation.position || !phrases) return -1;
+    const { clip, time } = recitation.position;
     let at = -1;
     phrases.sync.forEach(([c, t], i) => {
       if (c < clip || (c === clip && t <= time)) at = i;
@@ -274,14 +350,12 @@
 
   // Tapping a phrase plays the recitation from that phrase. Delegated from the
   // scroller; keyboard users still have the play button.
-  let player: { seek: (clip: number, at: number) => void } | undefined = $state();
-
   function jumpToPhrase(e: MouseEvent) {
     const el = (e.target as Element).closest<HTMLElement>('.phrase[data-i]');
-    if (!el || !phrases || !player || getSelection()?.toString()) return;
+    if (!el || !phrases || getSelection()?.toString()) return;
     const [clip, at] = phrases.sync[Number(el.dataset.i)];
     handScrolledAt = 0;
-    player.seek(clip, at);
+    playFrom(clip, at);
   }
 
   $effect(() => {
@@ -413,14 +487,13 @@
       {#key index}
         <div class="page" in:fly={{ x: 36 * direction, duration: 280, opacity: 0 }}>
           {#if current}
-            {#if current.audio}
-              <AudioPlayer
-                clips={current.audio}
-                title={current.title}
-                album={sessionLabel[session]}
-                bind:this={player}
-                onposition={(p) => (playback = p)}
-              />
+            {#if current.audio || listening}
+              <div class="listen">
+                <button class="auto" class:on={listening} aria-pressed={listening} onclick={toggleListening}>
+                  <Headphones size={15} strokeWidth={2.4} /> Putar otomatis
+                </button>
+                {#if current.audio}<AudioPlayer />{/if}
+              </div>
             {/if}
 
             {#if phrases}
@@ -438,14 +511,16 @@
                     >{/if}{/each}
               </p>
 
-              <section class="block">
-                <h2>Transliterasi</h2>
-                <p class="latin">
-                  {#each phrases.la as part, i (i)}{#if i > 0}{' '}{/if}<span class="phrase" data-i={i} class:spoken={spoken === i}
-                      >{part}</span
-                    >{/each}
-                </p>
-              </section>
+              {#if settings.showLatin}
+                <section class="block">
+                  <h2>Transliterasi</h2>
+                  <p class="latin">
+                    {#each phrases.la as part, i (i)}{#if i > 0}{' '}{/if}<span class="phrase" data-i={i} class:spoken={spoken === i}
+                        >{part}</span
+                      >{/each}
+                  </p>
+                </section>
+              {/if}
             {:else}
               {#if split.basmalah}
                 <p class="arabic basmalah" lang="ar" dir="rtl">{split.basmalah}</p>
@@ -454,24 +529,28 @@
                 {#each split.text.split('٠') as part, i (i)}{#if i > 0}{' '}{@render mark()}{' '}{/if}{part.trim()}{/each}
               </p>
 
-              <section class="block">
-                <h2>Transliterasi</h2>
-                <p class="latin">{current.latin}</p>
-              </section>
+              {#if settings.showLatin}
+                <section class="block">
+                  <h2>Transliterasi</h2>
+                  <p class="latin">{current.latin}</p>
+                </section>
+              {/if}
             {/if}
 
-            <section class="block">
-              <h2>Artinya</h2>
-              {#if phrases?.tr}
-                <p class="translation">
-                  {#each phrases.tr as part, i (i)}{#if i > 0}{' '}{/if}<span class="phrase" data-i={i} class:spoken={spoken === i}
-                      >{part}</span
-                    >{/each}
-                </p>
-              {:else}
-                <p class="translation">{current.translation}</p>
-              {/if}
-            </section>
+            {#if settings.showTranslation}
+              <section class="block">
+                <h2>Artinya</h2>
+                {#if phrases?.tr}
+                  <p class="translation">
+                    {#each phrases.tr as part, i (i)}{#if i > 0}{' '}{/if}<span class="phrase" data-i={i} class:spoken={spoken === i}
+                        >{part}</span
+                      >{/each}
+                  </p>
+                {:else}
+                  <p class="translation">{current.translation}</p>
+                {/if}
+              </section>
+            {/if}
 
             {#if current.note}
               <section class="dalil">
@@ -503,6 +582,14 @@
                 {sessionLabel[session]} telah selesai dibaca. Semoga Allah menerima amal ibadah kita dan menjaga kita hingga
                 {session === 'pagi' ? 'petang' : 'pagi'} nanti.
               </p>
+              {#if unheardItems.length}
+                <div class="unheard">
+                  <p>Belum dibaca, karena belum ada audionya:</p>
+                  {#each unheardItems as { item, i } (item.id)}
+                    <button onclick={() => go(i)}>{i + 1}. {item.title}</button>
+                  {/each}
+                </div>
+              {/if}
               <div class="finish-actions">
                 <button class="btn primary" onclick={goHome}><House size={17} /> Kembali ke beranda</button>
                 <button class="btn" onclick={shareCurrent}><Share2 size={17} /> Bagikan</button>
@@ -886,6 +973,39 @@
 
   /* ───── Content ───── */
 
+  .listen {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-bottom: 18px;
+  }
+
+  .auto {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    height: 36px;
+    padding: 0 13px;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    background: transparent;
+    color: var(--text-muted);
+    font-size: 0.8rem;
+    font-weight: 600;
+    cursor: pointer;
+    touch-action: manipulation;
+    transition:
+      background-color 0.15s,
+      color 0.15s;
+  }
+
+  .auto.on {
+    border-color: var(--accent);
+    background: var(--accent-soft);
+    color: var(--accent);
+  }
+
   .scroller {
     flex: 1;
     min-height: 0;
@@ -1123,8 +1243,30 @@
     color: var(--text-muted);
   }
 
-  .finish-actions {
-    display: flex;
+  .unheard {
+    width: min(100%, 340px);
+    margin: 0 0 24px;
+    font-size: 0.88rem;
+  }
+
+  .unheard p {
+    margin: 0 0 6px;
+    color: var(--text-muted);
+  }
+
+  .unheard button {
+    display: block;
+    width: 100%;
+    padding: 9px 4px;
+    border: 0;
+    border-top: 1px solid var(--line);
+    background: transparent;
+    color: var(--accent);
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  .finish-actions {    display: flex;
     flex-direction: column;
     gap: 10px;
     width: min(100%, 300px);

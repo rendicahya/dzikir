@@ -1,11 +1,12 @@
 <script lang="ts">
   import { onMount } from 'svelte';
-  import { ArrowRight, CircleCheck, Flame, Maximize, Minimize, Settings } from '@lucide/svelte';
+  import { ArrowRight, CircleCheck, Flame, Maximize, Minimize, Settings, X } from '@lucide/svelte';
   import { fullscreen, toggleFullscreen } from './fullscreen.svelte';
   import { startSession } from './router.svelte';
   import SettingsSheet from './SettingsSheet.svelte';
   import Scene from './Scene.svelte';
   import { settings } from './settings.svelte';
+  import { install, requestInstall, dismissInstall } from './install.svelte';
   import { formatMasehi, formatHijri } from './dates';
   import { doneOn, loadHistory, streak } from './history';
   import type { Session } from './types';
@@ -83,6 +84,15 @@
       </p>
       <p class="ref">QS. Al-Ahzab: 41–42</p>
     </footer>
+
+    {#if install.invite}
+      <aside class="install" aria-label="Pasang app">
+        <img src="{import.meta.env.BASE_URL}favicon.svg" alt="" width="36" height="36" />
+        <span class="pitch"><b>Pasang di Layar Utama</b><span>Cepat dibuka, bisa offline</span></span>
+        <button class="get" onclick={requestInstall}>Pasang</button>
+        <button class="later" onclick={dismissInstall} aria-label="Tutup ajakan pasang"><X size={18} /></button>
+      </aside>
+    {/if}
 
     <p class="date">
       <span class="masehi">{today}</span>
@@ -381,6 +391,62 @@
     font-weight: 700;
     letter-spacing: 0.04em;
     color: #f3c46b;
+  }
+
+  /* Invitation to install, a strip under the verse that can be waved away. */
+  .install {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 6px max(8px, env(safe-area-inset-bottom)) 14px;
+    background: #38204a;
+    color: #fff;
+  }
+
+  .install img {
+    flex: none;
+    border-radius: 9px;
+  }
+
+  .pitch {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    font-size: 0.74rem;
+    line-height: 1.35;
+    color: rgb(255 255 255 / 0.8);
+  }
+
+  .pitch b {
+    font-size: 0.86rem;
+    color: #fff;
+  }
+
+  .get {
+    flex: none;
+    height: 36px;
+    padding: 0 14px;
+    border: 0;
+    border-radius: 11px;
+    background: #f3c46b;
+    color: #38204a;
+    font-size: 0.84rem;
+    font-weight: 700;
+    cursor: pointer;
+  }
+
+  .later {
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: 38px;
+    height: 38px;
+    border: 0;
+    border-radius: 11px;
+    background: transparent;
+    color: rgb(255 255 255 / 0.75);
+    cursor: pointer;
   }
 
   /* Short screens: keep the scenes roomy and drop the translation. */

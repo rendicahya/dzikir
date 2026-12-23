@@ -20,6 +20,8 @@ interface Saved {
   theme?: Theme;
   arabicFont?: string;
   scale?: number;
+  showLatin?: boolean;
+  showTranslation?: boolean;
   vibrate?: boolean;
   keepAwake?: boolean;
   reminderPagi?: string;
@@ -42,6 +44,9 @@ export const settings = $state({
   theme: (saved.theme ?? (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light')) as Theme,
   scale: typeof saved.scale === 'number' ? saved.scale : 1,
   arabicFont: (isArabicFont(saved.arabicFont) ? saved.arabicFont : 'lpmq') as ArabicFont,
+  /** Which of the texts under the Arabic are shown. */
+  showLatin: saved.showLatin ?? true,
+  showTranslation: saved.showTranslation ?? true,
   /** Haptic feedback on each count. */
   vibrate: saved.vibrate ?? true,
   /** Keep the screen on while a session is open. */

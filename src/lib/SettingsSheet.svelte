@@ -5,6 +5,7 @@
   import { settings, ARABIC_FONTS } from './settings.svelte';
   import { wakeLockSupported } from './wakelock';
   import { push, enablePush, disablePush, syncTimes } from './push.svelte';
+  import { install, requestInstall } from './install.svelte';
   import { sessionLabel } from './data';
   import type { Session } from './types';
 
@@ -80,6 +81,18 @@
       </section>
 
       <section>
+        <h3>Teks yang ditampilkan</h3>
+        <label class="row">
+          <span class="text"><span class="name">Transliterasi</span></span>
+          <input type="checkbox" class="switch" bind:checked={settings.showLatin} />
+        </label>
+        <label class="row">
+          <span class="text"><span class="name">Arti</span></span>
+          <input type="checkbox" class="switch" bind:checked={settings.showTranslation} />
+        </label>
+      </section>
+
+      <section>
         <h3>Saat membaca</h3>
         <label class="row" class:off={!canVibrate}>
           <span class="text">
@@ -147,6 +160,19 @@
           </div>
         </div>
       </section>
+
+      {#if install.available}
+        <section>
+          <h3>Aplikasi</h3>
+          <div class="row plain">
+            <span class="text">
+              <span class="name">Pasang di Layar Utama</span>
+              <span class="hint">Buka langsung dari ikonnya, juga saat offline</span>
+            </span>
+            <button class="action" onclick={requestInstall}>Pasang</button>
+          </div>
+        </section>
+      {/if}
     </div>
   </div>
 </div>
@@ -230,6 +256,23 @@
     justify-content: space-between;
     gap: 14px;
     min-height: 52px;
+    cursor: pointer;
+  }
+
+  .row.plain {
+    cursor: default;
+  }
+
+  .action {
+    flex: none;
+    height: 38px;
+    padding: 0 16px;
+    border: 0;
+    border-radius: 11px;
+    background: var(--accent);
+    color: var(--on-accent);
+    font-size: 0.88rem;
+    font-weight: 700;
     cursor: pointer;
   }
 

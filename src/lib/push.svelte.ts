@@ -1,5 +1,6 @@
 import { PUSH_API, VAPID_PUBLIC_KEY } from './push-config';
 import { settings } from './settings.svelte';
+import { ios, standalone } from './platform';
 
 /**
  * Daily reminders as push notifications, sent by the Worker in worker/ at the
@@ -12,10 +13,6 @@ export type PushStatus = 'loading' | 'unsupported' | 'needs-install' | 'denied' 
 const SYNCED_KEY = 'dzikir:push-synced';
 
 const supported = 'serviceWorker' in navigator && 'PushManager' in window && 'Notification' in window;
-const standalone =
-  matchMedia('(display-mode: standalone)').matches || (navigator as { standalone?: boolean }).standalone === true;
-const ios =
-  /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
 
 export const push = $state({
   // On iPhone and iPad, push only works once the app is on the Home Screen.

@@ -8,8 +8,10 @@ import './app.css';
 import App from './App.svelte';
 import { initAnalytics } from './lib/analytics.svelte';
 import { initPush } from './lib/push.svelte';
+import { initInstall } from './lib/install.svelte';
 
 initAnalytics();
 initPush();
+initInstall();
 
 export default mount(App, { target: document.getElementById('app')! });
