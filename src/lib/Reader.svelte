@@ -108,6 +108,14 @@
     }
   }
 
+  /** The skip button: mark the count as complete, staying on this reading. */
+  function completeCount() {
+    if (!current || count >= current.repeat) return;
+    clearTimeout(advanceTimer);
+    counts[current.id] = current.repeat;
+    buzz([18, 60, 18]);
+  }
+
   /** Next button / swipe-left / space / →: count first, then move on. */
   function advance() {
     if (current && current.repeat > 1 && count < current.repeat) countUp();
@@ -294,6 +302,20 @@
   });
 </script>
 
+<!-- The phrase separator: a small eight-pointed star, drawn so it looks the same in every Arabic typeface. -->
+{#snippet mark()}<span class="mark" aria-hidden="true"
+    ><svg viewBox="0 0 24 24"
+      ><rect x="5" y="5" width="14" height="14" rx="1" /><rect
+        x="5"
+        y="5"
+        width="14"
+        height="14"
+        rx="1"
+        transform="rotate(45 12 12)"
+      /><circle cx="12" cy="12" r="2.2" /></svg
+  ></span
+>{/snippet}
+
 <svelte:window {onkeydown} />
 
 <div class="reader" data-session={session} style="--scale: {settings.scale}">
@@ -409,7 +431,7 @@
                 </p>
               {/if}
               <p class="arabic" class:short={isShort} lang="ar" dir="rtl">
-                {#each phrases.ar as part, i (i)}{#if i >= first}{#if i > first}{' '}<span class="mark">٠</span>{' '}{/if}<span
+                {#each phrases.ar as part, i (i)}{#if i >= first}{#if i > first}{' '}{@render mark()}{' '}{/if}<span
                       class="phrase"
                       data-i={i}
                       class:spoken={spoken === i}><span class="ink">{part}</span></span
@@ -429,7 +451,7 @@
                 <p class="arabic basmalah" lang="ar" dir="rtl">{split.basmalah}</p>
               {/if}
               <p class="arabic" class:short={isShort} lang="ar" dir="rtl">
-                {#each split.text.split('٠') as part, i (i)}{#if i > 0}<span class="mark">٠</span>{/if}{part}{/each}
+                {#each split.text.split('٠') as part, i (i)}{#if i > 0}{' '}{@render mark()}{' '}{/if}{part.trim()}{/each}
               </p>
 
               <section class="block">
@@ -501,7 +523,7 @@
 
       <div class="center">
         {#if current && current.repeat > 1}
-          <Counter {count} target={current.repeat} onincrement={countUp} onreset={resetCount} onskip={next} />
+          <Counter {count} target={current.repeat} onincrement={countUp} onreset={resetCount} onskip={completeCount} />
         {/if}
       </div>
 
@@ -893,13 +915,30 @@
     text-align: center;
   }
 
-  /* The verse/phrase separator (٠), enlarged and tinted so it reads as a stop.
-     Zero line height keeps the bigger glyph from opening up the line. */
+  /* The verse/phrase separator (٠ in the data), drawn as a small eight-pointed
+     star in the accent colour, centred on the line. */
   .mark {
-    font-size: 1.7em;
-    line-height: 0;
+    display: inline-block;
+    width: 0.62em;
+    height: 0.62em;
+    vertical-align: middle;
     color: var(--accent);
-    margin-inline: 0.06em;
+    margin-inline: 0.04em;
+  }
+
+  .mark svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+    fill: color-mix(in srgb, currentColor 14%, transparent);
+    stroke: currentColor;
+    stroke-width: 1.8;
+    stroke-linejoin: round;
+  }
+
+  .mark circle {
+    fill: currentColor;
+    stroke: none;
   }
 
   .arabic.basmalah {

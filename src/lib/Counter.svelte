@@ -48,7 +48,7 @@
       </button>
     {/if}
     {#if onskip && !done}
-      <button class="skip" onclick={onskip} aria-label="Lewati hitungan, lanjut ke bacaan berikutnya" title="Lewati hitungan">
+      <button class="skip" onclick={onskip} aria-label="Lewati hitungan, tandai selesai" title="Lewati hitungan">
         <ChevronsRight size={14} strokeWidth={2.2} />
       </button>
     {/if}
