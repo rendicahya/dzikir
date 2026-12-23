@@ -95,11 +95,24 @@
 
   const resetCount = () => current && (counts[current.id] = 0);
 
-  /** Next button / swipe-left / space / →: count first, then move on once the target is reached. */
+  let advanceTimer: ReturnType<typeof setTimeout> | undefined;
+
+  /**
+   * Next button / swipe-left / space / →: count first; the press that reaches the target
+   * shows the check for a moment, then moves on by itself.
+   */
   function advance() {
-    if (current && current.repeat > 1 && count < current.repeat) increment();
-    else next();
+    clearTimeout(advanceTimer);
+    if (current && current.repeat > 1 && count < current.repeat) {
+      increment();
+      if (count === current.repeat) {
+        const id = current.id;
+        advanceTimer = setTimeout(() => current?.id === id && next(), 550);
+      }
+    } else next();
   }
+
+  onMount(() => () => clearTimeout(advanceTimer));
 
   function restart() {
     clearProgress(session);
