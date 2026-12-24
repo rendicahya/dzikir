@@ -377,7 +377,7 @@
 </script>
 
 <!-- The phrase separator: a small eight-pointed star, drawn so it looks the same in every Arabic typeface. -->
-{#snippet mark()}<span class="mark" aria-hidden="true"
+{#snippet mark(closing = false)}<span class="mark" class:closing aria-hidden="true"
     ><svg viewBox="0 0 24 24"
       ><rect x="5" y="5" width="14" height="14" rx="1" /><rect
         x="5"
@@ -508,7 +508,7 @@
                       class="phrase"
                       data-i={i}
                       class:spoken={spoken === i}><span class="ink">{part}</span></span
-                    >{/if}{/each}
+                    >{/if}{/each}{#if phrases.ar.length - first > 1}{@render mark(true)}{/if}
               </p>
 
               {#if settings.showLatin}
@@ -526,7 +526,7 @@
                 <p class="arabic basmalah" lang="ar" dir="rtl">{split.basmalah}</p>
               {/if}
               <p class="arabic" class:short={isShort} lang="ar" dir="rtl">
-                {#each split.text.split('٠') as part, i (i)}{#if i > 0}{' '}{@render mark()}{' '}{/if}{part.trim()}{/each}
+                {#each split.text.split('٠') as part, i (i)}{#if i > 0}{' '}{@render mark()}{' '}{/if}<span class="part">{part.trim()}</span>{/each}{#if split.text.includes('٠')}{@render mark(true)}{/if}
               </p>
 
               {#if settings.showLatin}
@@ -1059,6 +1059,16 @@
   .mark circle {
     fill: currentColor;
     stroke: none;
+  }
+
+  /* The closing mark must not be left alone on a line. The last phrase keeps
+     room for it, and the mark itself takes no width, so it never wraps. */
+  .arabic > :global(:has(+ .closing)) {
+    margin-inline-end: 0.9em;
+  }
+
+  .mark.closing {
+    margin-inline-start: -0.67em;
   }
 
   .arabic.basmalah {
