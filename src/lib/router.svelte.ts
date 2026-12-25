@@ -6,22 +6,27 @@ import { loadProgress, clearProgress } from './progress';
  *   #/            home
  *   #/pagi/3      third reading of dzikir pagi
  *   #/pagi/selesai  completion screen
+ *   #/waktu       when to read the dzikir
  */
 export interface Route {
   session: Session | null;
   /** 0-based reading index; `null` means the completion screen. */
   index: number | null;
+  /** A page outside the sessions. */
+  page?: 'waktu' | null;
 }
 
 function parse(hash: string): Route {
+  if (/^#\/waktu\/?$/.test(hash)) return { session: null, index: 0, page: 'waktu' };
   const m = hash.match(/^#\/(pagi|petang)(?:\/(\d+|selesai))?\/?$/);
-  if (!m) return { session: null, index: 0 };
+  if (!m) return { session: null, index: 0, page: null };
   const session = m[1] as Session;
-  if (m[2] === 'selesai') return { session, index: null };
-  return { session, index: Math.max(0, Number(m[2] ?? 1) - 1) };
+  if (m[2] === 'selesai') return { session, index: null, page: null };
+  return { session, index: Math.max(0, Number(m[2] ?? 1) - 1), page: null };
 }
 
 function format(r: Route): string {
+  if (r.page) return `#/${r.page}`;
   if (!r.session) return '#/';
   return `#/${r.session}/${r.index === null ? 'selesai' : r.index + 1}`;
 }
@@ -38,7 +43,7 @@ export function navigate(next: Route, { replace = false } = {}) {
   const url = format(next);
   if (replace) history.replaceState(history.state, '', url);
   else history.pushState(null, '', url);
-  Object.assign(route, next);
+  Object.assign(route, { page: null }, next);
 }
 
 export function goHome() {
@@ -57,5 +62,11 @@ export function startSession(session: Session) {
   if (saved && saved.index !== null) index = saved.index;
   else if (saved) clearProgress(session);
   history.pushState({ fromHome: true, resumed: index > 0 }, '', format({ session, index }));
-  Object.assign(route, { session, index });
+  Object.assign(route, { session, index, page: null });
+}
+
+export function openTimes() {
+  const next: Route = { session: null, index: 0, page: 'waktu' };
+  history.pushState({ fromHome: true }, '', format(next));
+  Object.assign(route, next);
 }

@@ -1,8 +1,8 @@
 <script lang="ts">
   import { onMount } from 'svelte';
-  import { ArrowRight, CircleCheck, Flame, Maximize, Minimize, Settings, X } from '@lucide/svelte';
+  import { ArrowRight, CircleCheck, Clock, Flame, Maximize, Minimize, Settings, X } from '@lucide/svelte';
   import { fullscreen, toggleFullscreen } from './fullscreen.svelte';
-  import { startSession } from './router.svelte';
+  import { openTimes, startSession } from './router.svelte';
   import SettingsSheet from './SettingsSheet.svelte';
   import Scene from './Scene.svelte';
   import { settings } from './settings.svelte';
@@ -83,6 +83,7 @@
         pada waktu pagi dan petang.”
       </p>
       <p class="ref">QS. Al-Ahzab: 41–42</p>
+      <button class="times" onclick={openTimes}><Clock size={15} /> Kapan waktu membacanya?</button>
     </footer>
 
     {#if install.invite}
@@ -391,6 +392,24 @@
     font-weight: 700;
     letter-spacing: 0.04em;
     color: #f3c46b;
+  }
+
+  .times {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    min-height: 40px;
+    margin-bottom: -6px;
+    padding: 0 14px;
+    border: 0;
+    background: transparent;
+    color: #fff;
+    font-size: 0.8rem;
+    font-weight: 600;
+    text-decoration: underline;
+    text-decoration-color: rgb(255 255 255 / 0.4);
+    text-underline-offset: 4px;
+    cursor: pointer;
   }
 
   /* Invitation to install, a strip under the verse that can be waved away. */

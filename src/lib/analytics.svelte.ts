@@ -48,6 +48,7 @@ export function initAnalytics() {
       // Read the route so the effect reruns on every screen change.
       void route.session;
       void route.index;
+      void route.page;
       const fields = pageFields();
       // Later automatic events (scroll, clicks) should carry the current screen.
       window.gtag('set', fields);
