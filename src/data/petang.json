@@ -425,41 +425,6 @@
     ]
   },
   {
-    "id": 9,
-    "title": "Doa Memohon Kesehatan",
-    "repeat": 3,
-    "repeatLabel": "Dibaca 3×",
-    "arabic": "اَللَّهُمَّ عَافِنِيْ فِيْ بَدَنِيْ ٠ اَللَّهُمَّ عَافِنِيْ فِيْ سَمْعِيْ ٠ اَللَّهُمَّ عَافِنِيْ فِيْ بَصَرِيْ ٠ لاَ إِلَـهَ إِلاَّ أَنْتَ ٠ اَللَّهُمَّ إِنِّي أَعُوْذُ بِكَ مِنَ الْكُفْرِ وَالْفَقْرِ ٠ وَأَعُوْذُ بِكَ مِنْ عَذَابِ الْقَبْرِ ٠ لاَ إِلَـهَ إِلاَّ أَنْتَ",
-    "audio": [
-      "hm082"
-    ],
-    "sync": [
-      [0, 0],
-      [0, 4.15],
-      [0, 7.83],
-      [0, 11.19],
-      [0, 15.24],
-      [0, 20.21],
-      [0, 23.81]
-    ],
-    "latin": "Allāhumma ‘āfinī fī badanī, Allāhumma ‘āfinī fī sam‘ī, Allāhumma ‘āfinī fī baṣarī, lā ilāha illā anta. Allāhumma innī a‘ūżu bika minal-kufri wal-faqr, wa a‘ūżu bika min ‘ażābil-qabr, lā ilāha illā anta.",
-    "translation": "“Ya Allah, selamatkanlah tubuhku (dari penyakit dan dari apa yang tidak aku inginkan). Ya Allah, selamatkanlah pendengaranku (dari penyakit dan maksiat atau dari apa yang tidak aku inginkan). Ya Allah, selamatkanlah penglihatanku, tidak ada Ilah yang berhak diibadahi dengan benar kecuali Engkau. Ya Allah, sesungguhnya aku berlindung kepada-Mu dari kekufuran dan kefakiran. Aku berlindung kepada-Mu dari siksa kubur, tidak ada Ilah yang berhak diibadahi dengan benar kecuali Engkau.”",
-    "translationParts": [
-      "“Ya Allah, selamatkanlah tubuhku (dari penyakit dan dari apa yang tidak aku inginkan).",
-      "Ya Allah, selamatkanlah pendengaranku (dari penyakit dan maksiat atau dari apa yang tidak aku inginkan).",
-      "Ya Allah, selamatkanlah penglihatanku,",
-      "tidak ada Ilah yang berhak diibadahi dengan benar kecuali Engkau.",
-      "Ya Allah, sesungguhnya aku berlindung kepada-Mu dari kekufuran dan kefakiran.",
-      "Aku berlindung kepada-Mu dari siksa kubur,",
-      "tidak ada Ilah yang berhak diibadahi dengan benar kecuali Engkau.”"
-    ],
-    "source": "HR. Abu Daud no. 5090 dan Al-Bukhari dalam Shahih al-Adabil Mufrad no. 701",
-    "hadith": [
-      "Dari ‘Abdurrahman bin Abi Bakrah, ia berkata kepada ayahnya, “Wahai ayahku, aku mendengar engkau berdoa setiap pagi: Allāhumma ‘āfinī fī badanī, Allāhumma ‘āfinī fī sam‘ī, Allāhumma ‘āfinī fī baṣarī, lā ilāha illā anta. Engkau mengulanginya tiga kali di waktu pagi dan tiga kali di waktu petang.”",
-      "Ayahnya menjawab, “Sesungguhnya aku mendengar Rasulullah ﷺ berdoa dengan doa ini, maka aku senang mengikuti sunnah beliau.”"
-    ]
-  },
-  {
     "id": 16,
     "title": "Tasbih",
     "repeat": 100,

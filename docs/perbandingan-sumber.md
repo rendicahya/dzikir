@@ -6,7 +6,7 @@ Perbandingan daftar bacaan, jumlah pengulangan, dan sumber hadits antara aplikas
 - **M** = muslim.or.id: [Merutinkan Dzikir Pagi dan Petang](https://muslim.or.id/79263-merutinkan-dzikir-pagi-dan-petang.html). Halaman ini tidak membedakan bacaan pagi dan petang; semua bacaannya berlaku untuk keduanya.
 - **A** = aplikasi ini (`src/data/pagi.json` dan `src/data/petang.json`). Ta'awudz diberi nomor 0 seperti di R, jadi nomor halaman di aplikasi = nomor A + 1.
 
-Urutan bacaan di aplikasi mengikuti R dan M. Bacaan yang hanya ada di aplikasi diletakkan sebelum bacaan pertama yang diulang 100×.
+Urutan bacaan di aplikasi mengikuti R dan M. Bacaan yang hanya ada di aplikasi (Allahumma 'afini fi badani, pagi saja) diletakkan sebelum bacaan pertama yang diulang 100×.
 
 Tanda: ❌ = tidak ada di sumber itu · 🆕 = baru ditambahkan.
 
@@ -54,11 +54,10 @@ Sumber haditsnya sama dengan tabel pagi, kecuali yang ditulis di kolom catatan.
 | 10 | 10 | A12 | Radhitu billahi rabba | 3 / 3 / 3 | |
 | 11 | 11 | A13 | Ya Hayyu Ya Qayyum | 1 / 1 / 1 | sumbernya berbeda (lihat pagi R11) |
 | — | 12 | A14 | Amsaina 'ala fithratil Islam | ❌ / 1 / 1 | R: hanya untuk pagi, riwayat petangnya lemah. M tidak membedakan pagi dan petang |
-| — | — | A15 | Allahumma 'afini fi badani | ❌ / ❌ / 3 | A: HR. Abu Daud 5090, Al-Adabul Mufrad 701 |
-| 12 | 13 | A16 | Subhanallah wa bihamdih | 100 / **10** / 100 | |
-| 13 | 14 | A17 | Tahlil | 10 / 10 / 1×, 10×, atau 100× | sumbernya berbeda (lihat pagi R14) |
-| 14 | — | A18 | A'udzu bikalimatillahit tammati | 3 / ❌ / 3 | R: HR. Ahmad 2: 290 · A: HR. Ahmad 11/290 (kemungkinan salah ketik) |
-| — | 15 | (A17) | Tahlil 100× sehari | ❌ / 100 / lihat A17 | |
+| 12 | 13 | A15 | Subhanallah wa bihamdih | 100 / **10** / 100 | |
+| 13 | 14 | A16 | Tahlil | 10 / 10 / 1×, 10×, atau 100× | sumbernya berbeda (lihat pagi R14) |
+| 14 | — | A17 | A'udzu bikalimatillahit tammati | 3 / ❌ / 3 | R: HR. Ahmad 2: 290 · A: HR. Ahmad 11/290 (kemungkinan salah ketik) |
+| — | 15 | (A16) | Tahlil 100× sehari | ❌ / 100 / lihat A16 | |
 | — | 16 | — | Subhanallah wa bihamdih 'adada khalqih | ❌ (pagi saja) / 3 / ❌ | |
 | — | 17 | — | Doa ilmu nafi' | ❌ / 1 / ❌ | R: dibaca sesudah salam Subuh |
-| — | 18 | A19 | Istighfar | ❌ / 100 / 100 | |
+| — | 18 | A18 | Istighfar | ❌ / 100 / 100 | |
