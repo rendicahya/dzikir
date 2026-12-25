@@ -1,30 +1,46 @@
 [
   {
+    "id": 21,
+    "title": "Ta’awudz",
+    "repeat": 1,
+    "repeatLabel": "Dibaca 1x",
+    "arabic": "أَعُوْذُ بِاللهِ مِنَ الشَّيْطَانِ الرَّجِيْمِ",
+    "audio": [
+      "audhubillah"
+    ],
+    "sync": [
+      [0, 0]
+    ],
+    "latin": "A‘ūżu billāhi minasy-syaiṭānir-rajīm.",
+    "translation": "“Aku berlindung kepada Allah dari godaan setan yang terkutuk.”",
+    "source": "QS. An-Nahl: 98",
+    "hadith": [
+      "“Apabila kamu membaca Al-Qur’an, hendaklah kamu memohon perlindungan kepada Allah dari setan yang terkutuk.”"
+    ]
+  },
+  {
     "id": 1,
     "title": "Ayat Kursi",
     "repeat": 1,
     "repeatLabel": "Dibaca 1x",
-    "arabic": "أَعُوْذُ بِاللهِ مِنَ الشَّيْطَانِ الرَّجِيْمِ ٠ اللَّهُ لاَ إِلَهَ إِلاَّ هُوَ الْحَيُّ الْقَيُّومُ ٠ لاَ تَأْخُذُهُ سِنَةٌ وَلاَ نَوْمٌ ٠ لَهُ مَا فِي السَّمَاوَاتِ وَمَا فِي الْأَرْضِ ٠ مَنْ ذَا الَّذِي يَشْفَعُ عِنْدَهُ إِلاَّ بِإِذْنِهِ ٠ يَعْلَمُ مَا بَيْنَ أَيْدِيهِمْ وَمَا خَلْفَهُمْ ٠ وَلَا يُحِيطُونَ بِشَيْءٍ مِنْ عِلْمِهِ إِلاَّ بِمَا شَاءَ ٠ وَسِعَ كُرْسِيُّهُ السَّمَاوَاتِ وَالْأَرْضَ ٠ وَلَا يَئُودُهُ حِفْظُهُمَا ٠ وَهُوَ الْعَلِيُّ الْعَظِيمُ",
+    "arabic": "اللَّهُ لاَ إِلَهَ إِلاَّ هُوَ الْحَيُّ الْقَيُّومُ ٠ لاَ تَأْخُذُهُ سِنَةٌ وَلاَ نَوْمٌ ٠ لَهُ مَا فِي السَّمَاوَاتِ وَمَا فِي الْأَرْضِ ٠ مَنْ ذَا الَّذِي يَشْفَعُ عِنْدَهُ إِلاَّ بِإِذْنِهِ ٠ يَعْلَمُ مَا بَيْنَ أَيْدِيهِمْ وَمَا خَلْفَهُمْ ٠ وَلَا يُحِيطُونَ بِشَيْءٍ مِنْ عِلْمِهِ إِلاَّ بِمَا شَاءَ ٠ وَسِعَ كُرْسِيُّهُ السَّمَاوَاتِ وَالْأَرْضَ ٠ وَلَا يَئُودُهُ حِفْظُهُمَا ٠ وَهُوَ الْعَلِيُّ الْعَظِيمُ",
     "audio": [
-      "audhubillah",
       "002255"
     ],
     "sync": [
       [0, 0],
-      [1, 0],
-      [1, 8.11],
-      [1, 13.89],
-      [1, 18.31],
-      [1, 25.92],
-      [1, 30.23],
-      [1, 40.08],
-      [1, 44.59],
-      [1, 47.91]
+      [0, 8.11],
+      [0, 13.89],
+      [0, 18.31],
+      [0, 25.92],
+      [0, 30.23],
+      [0, 40.08],
+      [0, 44.59],
+      [0, 47.91]
     ],
-    "latin": "A‘ūżu billāhi minasy-syaiṭānir-rajīm. Allāhu lā ilāha illā huwal-ḥayyul-qayyūm. Lā ta’khużuhū sinatun wa lā naum. Lahū mā fis-samāwāti wa mā fil-arḍ. Man żal-lażī yasyfa‘u ‘indahū illā bi’iżnih. Ya‘lamu mā baina aidīhim wa mā khalfahum. Wa lā yuḥīṭūna bisyai’in min ‘ilmihī illā bimā syā’. Wasi‘a kursiyyuhus-samāwāti wal-arḍ. Wa lā ya’ūduhū ḥifẓuhumā. Wa huwal-‘aliyyul-‘aẓīm.",
-    "translation": "“Aku berlindung kepada Allah dari godaan setan yang terkutuk.” “Allah, tidak ada ilah (yang berhak disembah) melainkan Dia, yang hidup kekal lagi terus menerus mengurus (makhluk-Nya). Dia tidak mengantuk dan tidak tidur. Kepunyaan-Nya apa yang di langit dan di bumi. Tiada yang dapat memberi syafa’at di sisi-Nya tanpa seizin-Nya. Dia mengetahui apa-apa yang di hadapan mereka dan di belakang mereka. Mereka tidak mengetahui apa-apa dari ilmu Allah melainkan apa yang dikehendaki-Nya. Kursi Allah meliputi langit dan bumi. Dia tidak merasa berat memelihara keduanya. Dan Dia Maha Tinggi lagi Maha besar.” (QS. Al Baqarah: 255)",
+    "latin": "Allāhu lā ilāha illā huwal-ḥayyul-qayyūm. Lā ta’khużuhū sinatun wa lā naum. Lahū mā fis-samāwāti wa mā fil-arḍ. Man żal-lażī yasyfa‘u ‘indahū illā bi’iżnih. Ya‘lamu mā baina aidīhim wa mā khalfahum. Wa lā yuḥīṭūna bisyai’in min ‘ilmihī illā bimā syā’. Wasi‘a kursiyyuhus-samāwāti wal-arḍ. Wa lā ya’ūduhū ḥifẓuhumā. Wa huwal-‘aliyyul-‘aẓīm.",
+    "translation": "“Allah, tidak ada ilah (yang berhak disembah) melainkan Dia, yang hidup kekal lagi terus menerus mengurus (makhluk-Nya). Dia tidak mengantuk dan tidak tidur. Kepunyaan-Nya apa yang di langit dan di bumi. Tiada yang dapat memberi syafa’at di sisi-Nya tanpa seizin-Nya. Dia mengetahui apa-apa yang di hadapan mereka dan di belakang mereka. Mereka tidak mengetahui apa-apa dari ilmu Allah melainkan apa yang dikehendaki-Nya. Kursi Allah meliputi langit dan bumi. Dia tidak merasa berat memelihara keduanya. Dan Dia Maha Tinggi lagi Maha besar.” (QS. Al Baqarah: 255)",
     "translationParts": [
-      "“Aku berlindung kepada Allah dari godaan setan yang terkutuk.”",
       "“Allah, tidak ada ilah (yang berhak disembah) melainkan Dia, yang hidup kekal lagi terus menerus mengurus (makhluk-Nya).",
       "Dia tidak mengantuk dan tidak tidur.",
       "Kepunyaan-Nya apa yang di langit dan di bumi.",
@@ -35,7 +51,6 @@
       "Dia tidak merasa berat memelihara keduanya.",
       "Dan Dia Maha Tinggi lagi Maha besar.” (QS. Al Baqarah: 255)"
     ],
-    "note": "Ayat Kursi diawali ta’awudz, sebagaimana perintah Allah: “Apabila kamu membaca Al-Qur’an, hendaklah kamu memohon perlindungan kepada Allah dari setan yang terkutuk.” (QS. An-Nahl: 98)",
     "source": "HR. Al Hakim (1: 562)",
     "hadith": [
       "Dari Ubay bin Ka’ab radhiyallahu ‘anhu, ia memiliki tempat penyimpanan kurma yang isinya terus berkurang. Suatu malam ia menjaganya, lalu muncul makhluk serupa pemuda yang telah baligh. Ubay bertanya, “Engkau jin atau manusia?” Ia menjawab, “Jin.” Ubay bertanya, “Apa yang dapat melindungi kami dari kalian?” Ia menjawab, “Ayat Kursi dalam surat Al-Baqarah. Barangsiapa membacanya ketika petang, ia dilindungi dari kami hingga pagi. Barangsiapa membacanya ketika pagi, ia dilindungi dari kami hingga petang.”",
