@@ -9,7 +9,7 @@ Web app (Svelte 5 + Vite, frontend-only) untuk membaca dzikir pagi dan petang.
 - Penghitung untuk bacaan yang diulang: tombol Berikutnya/swipe menambah hitungan dulu sampai target, baru pindah ke bacaan berikutnya
 - Teks Arab dengan font Mushaf Standar Indonesia (LPMQ), transliterasi, arti, serta teks hadits/ayat sumbernya
 - Audio untuk hampir semua bacaan: murattal ayat Al-Qur'an dan rekaman dzikir Hisnul Muslim
-- Putar otomatis: audio diulang sesuai jumlah bacaan sambil menghitung, lalu lanjut ke bacaan berikutnya. Bacaan di atas 10x diputar sekali lalu menunggu dihitung sendiri; bacaan tanpa audio dilewati dan disebutkan di halaman selesai
+- Putar otomatis: audio diulang sesuai jumlah bacaan sambil menghitung, lalu lanjut ke bacaan berikutnya. Bacaan di atas 10× diputar sekali lalu menunggu dihitung sendiri; bacaan tanpa audio dilewati dan disebutkan di halaman selesai
 - Transliterasi dan arti bisa disembunyikan di Pengaturan
 - Bagikan bacaan sebagai kartu gambar 9:16 (1080×1920) yang pas untuk Instagram Story, termasuk kartu "selesai" setelah dzikir rampung
 - Melanjutkan otomatis dari bacaan dan hitungan terakhir saat sesi dibuka lagi (berlaku 10 jam), dengan pilihan mulai dari awal
@@ -57,7 +57,7 @@ Bacaan disimpan di `src/data/pagi.json` dan `src/data/petang.json`, satu objek p
 | `id`          | Nomor urut                                                   |
 | `title`       | Judul di bagian atas halaman, mis. "Surat Al-Ikhlas"         |
 | `repeat`      | Target penghitung (angka); `1` = tanpa penghitung            |
-| `repeatLabel` | Keterangan jumlah bacaan, mis. "Dibaca 3x"                   |
+| `repeatLabel` | Keterangan jumlah bacaan, mis. "Dibaca 3×"                   |
 | `arabic`      | Teks Arab (`٠` sebagai tanda jeda)                           |
 | `audio`       | (opsional) Nama file di `public/audio/` yang diputar berurutan |
 | `latin`       | Transliterasi                                                |

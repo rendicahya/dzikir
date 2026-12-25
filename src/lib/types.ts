@@ -6,7 +6,7 @@ export interface Dzikir {
   title: string;
   /** Number of repetitions the counter targets. */
   repeat: number;
-  /** Human-readable instruction, e.g. "Dibaca 3x". */
+  /** Human-readable instruction, e.g. "Dibaca 3×". */
   repeatLabel: string;
   arabic: string;
   /** Recitation clips in public/audio/ (without .mp3), played in order. Absent when no recording matches the text. */

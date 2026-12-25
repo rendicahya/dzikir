@@ -145,7 +145,7 @@
         if (after.count !== count) counts[current.id] = after.count;
         if (after.action === 'repeat') playFrom();
         else if (after.action === 'next') listenNext();
-        else showToast(`Silakan hitung sendiri sampai ${current.repeat}x`);
+        else showToast(`Silakan hitung sendiri sampai ${current.repeat}×`);
       },
       onnext: () => next(),
       onprev: () => prev(),
