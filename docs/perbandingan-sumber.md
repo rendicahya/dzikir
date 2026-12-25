@@ -60,4 +60,4 @@ Sumber haditsnya sama dengan tabel pagi, kecuali yang ditulis di kolom catatan.
 | — | 15 | (A16) | Tahlil 100× sehari | ❌ / 100 / lihat A16 | |
 | — | 16 | — | Subhanallah wa bihamdih 'adada khalqih | ❌ (pagi saja) / 3 / ❌ | |
 | — | 17 | — | Doa ilmu nafi' | ❌ / 1 / ❌ | R: dibaca sesudah salam Subuh |
-| — | 18 | A18 | Istighfar | ❌ / 100 / 100 | |
+| — | 18 | — | Istighfar | ❌ (pagi saja) / 100 / ❌ | |
