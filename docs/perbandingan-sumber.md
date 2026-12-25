@@ -17,6 +17,7 @@ Tanda: ❌ = tidak ada di sumber itu · 🆕 = baru ditambahkan.
 | 2 | 2 | A3–A5 | Al-Ikhlas, Al-Falaq, An-Nas | 3 / 3 / 3 | R, A: HR. Abu Daud 5082, Tirmidzi 3575 · M: hanya nomor ayat |
 | 3 | 3 | A6 | Ashbahna wa ashbahal mulku lillah | 1 / 1 / 1 | HR. Muslim 2723 (ketiganya sama) |
 | 4 | 4 | A7 | Allahumma bika ashbahna | 1 / 1 / 1 | HR. Tirmidzi 3391, Abu Daud 5068 (sama) |
+| 12 | 12 | A8 | Ashbahna 'ala fithratil Islam | 1 / 1 / 1 | R, M: HR. Ahmad (3: 406) · A: HR. Ahmad III/406, 407 |
 | 5 | 5 | A9 | Sayyidul Istighfar | 1 / 1 / 1 | HR. Bukhari 6306 (sama) |
 | 6 | 6 | **A10** 🆕 | Allahumma inni ashbahtu usyhiduka | 4 / 4 / 4 | HR. Abu Daud 5069 (sama) |
 | 7 | 7 | A12 | Allahumma inni as-alukal 'afwa | 1 / 1 / 1 | HR. Abu Daud 5074, Ibnu Majah 3871 (sama) |
@@ -24,7 +25,6 @@ Tanda: ❌ = tidak ada di sumber itu · 🆕 = baru ditambahkan.
 | 9 | 9 | A14 | Bismillahilladzi la yadhurru | 3 / 3 / 3 | R, M: HR. Abu Daud 5088, 5089, Tirmidzi 3388, Ibnu Majah 3869 · A: HR. At-Tirmidzi 3388 |
 | 10 | 10 | A15 | Radhitu billahi rabba | 3 / 3 / 3 | HR. Abu Daud 5072, Tirmidzi 3389 (sama) |
 | 11 | 11 | A16 | Ya Hayyu Ya Qayyum | 1 / 1 / 1 | R: HR. Ibnu As-Sunni 46, An-Nasai Al-Kubra (381/570), Al-Bazzar (4/25/3107), Al-Hakim (1: 545) · M: HR. Ibnu As-Sunni, An-Nasai, Al-Bazzar, Al-Hakim (tanpa nomor) · A: HR. Ibnu As-Sunni 46 |
-| 12 | 12 | A8 | Ashbahna 'ala fithratil Islam | 1 / 1 / 1 | R, M: HR. Ahmad (3: 406) · A: HR. Ahmad III/406, 407 |
 | 13 | 13 | A20 | Subhanallah wa bihamdih | 100 / **10** / 100 | HR. Muslim 2692 (sama) |
 | 14 | 14 | A17 | Tahlil | 10 / 10 / 10 | R: HR. An-Nasai Al-Kubra 6: 10 · M: HR. An-Nasai 6: 10 · A: HR. Abu Dawud 5077, An-Nasai 'Amalul Yaum 24, Al-Bukhari 3293 dan 640 |
 | 15 | 15 | — | Tahlil 100x sehari | 100 / 100 / ❌ | HR. Bukhari 3293, Muslim 2691 (R, M) |
@@ -44,6 +44,7 @@ Sumber haditsnya sama dengan tabel pagi, kecuali yang ditulis di kolom catatan.
 | 2 | 2 | A3–A5 | Al-Ikhlas, Al-Falaq, An-Nas | 3 / 3 / 3 | |
 | 3 | 3 | A6 | Amsaina wa amsal mulku lillah | 1 / 1 / 1 | |
 | 4 | 4 | A7 | Allahumma bika amsaina | 1 / 1 / 1 | |
+| — | 12 | A8 | Amsaina 'ala fithratil Islam | ❌ / 1 / 1 | R: hanya untuk pagi, riwayat petangnya lemah. M tidak membedakan pagi dan petang |
 | 5 | 5 | A9 | Sayyidul Istighfar | 1 / 1 / 1 | |
 | 6 | 6 | **A10** 🆕 | Allahumma inni amsaitu usyhiduka | 4 / 4 / 4 | |
 | 7 | 7 | A12 | Allahumma inni as-alukal 'afwa | 1 / 1 / 1 | |
@@ -51,7 +52,6 @@ Sumber haditsnya sama dengan tabel pagi, kecuali yang ditulis di kolom catatan.
 | 9 | 9 | A14 | Bismillahilladzi la yadhurru | 3 / 3 / 3 | sumbernya berbeda (lihat pagi R9) |
 | 10 | 10 | A15 | Radhitu billahi rabba | 3 / 3 / 3 | |
 | 11 | 11 | A16 | Ya Hayyu Ya Qayyum | 1 / 1 / 1 | sumbernya berbeda (lihat pagi R11) |
-| — | 12 | A8 | Amsaina 'ala fithratil Islam | ❌ / 1 / 1 | R: hanya untuk pagi, riwayat petangnya lemah. M tidak membedakan pagi dan petang |
 | 12 | 13 | A18 | Subhanallah wa bihamdih | 100 / **10** / 100 | |
 | 13 | 14 | A17 | Tahlil | 10 / 10 / 10 | sumbernya berbeda (lihat pagi R14) |
 | — | 15 | — | Tahlil 100x sehari | ❌ / 100 / ❌ | |
