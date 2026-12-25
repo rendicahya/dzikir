@@ -33,7 +33,7 @@
         <dt>Pendapat pertama</dt>
         <dd>Paling utama setelah Asar sampai Magrib, dan masih boleh sampai pertengahan malam</dd>
         <dt>Pendapat kedua</dt>
-        <dd>Mulai Magrib sampai pertengahan malam; ini yang dipilih Rumaysho</dd>
+        <dd>Mulai Magrib sampai pertengahan malam</dd>
       </dl>
       <p class="hint">Pertengahan malam adalah titik tengah antara Magrib dan Subuh.</p>
     </section>
