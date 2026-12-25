@@ -125,3 +125,51 @@ button {
     transition-duration: 1ms !important;
   }
 }
+
+/* ───── Home to reader ─────
+   The tapped half of home and the reader's backdrop share the name "session",
+   so one grows into the other; the reading card then rises over it. */
+::view-transition {
+  pointer-events: none;
+}
+
+::view-transition-group(session) {
+  overflow: clip;
+  animation-duration: 0.5s;
+  animation-timing-function: var(--ease);
+}
+
+::view-transition-old(session),
+::view-transition-new(session) {
+  height: 100%;
+  object-fit: cover;
+  /* Both landscapes stand on the bottom edge. */
+  object-position: bottom;
+  animation-duration: 0.4s;
+}
+
+/* The rest of home stays put until the growing half has covered it. */
+::view-transition-old(root) {
+  animation: none;
+}
+
+::view-transition-new(root) {
+  animation: none;
+  opacity: 0;
+}
+
+::view-transition-old(home-date),
+::view-transition-old(home-tools) {
+  animation-duration: 0.18s;
+}
+
+::view-transition-new(reader-card) {
+  animation: card-rise 0.42s 0.2s var(--ease) both;
+}
+
+@keyframes card-rise {
+  from {
+    opacity: 0;
+    transform: translateY(48px);
+  }
+}

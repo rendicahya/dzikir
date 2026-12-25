@@ -1,3 +1,4 @@
+import { flushSync } from 'svelte';
 import type { Session } from './types';
 import { loadProgress, clearProgress } from './progress';
 
@@ -63,6 +64,29 @@ export function startSession(session: Session) {
   else if (saved) clearProgress(session);
   history.pushState({ fromHome: true, resumed: index > 0 }, '', format({ session, index }));
   Object.assign(route, { session, index, page: null });
+}
+
+let opening = false;
+
+/**
+ * Opens a session from home: the tapped half grows into the reader's backdrop,
+ * then the reading card rises (styled under "Home to reader" in app.css).
+ * Browsers without view transitions, and people who prefer less motion, switch at once.
+ */
+export function openFromHome(session: Session, half: HTMLElement) {
+  if (opening) return;
+  if (!document.startViewTransition || matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    startSession(session);
+    return;
+  }
+  opening = true;
+  half.style.setProperty('view-transition-name', 'session');
+  const transition = document.startViewTransition(() => {
+    opening = false;
+    flushSync(() => startSession(session));
+  });
+  // Rejects when the browser skips the animation; the reader is open either way.
+  transition.ready.catch(() => {});
 }
 
 export function openTimes() {

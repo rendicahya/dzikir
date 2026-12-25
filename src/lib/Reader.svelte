@@ -651,7 +651,9 @@
       max(10px, env(safe-area-inset-bottom)) max(10px, env(safe-area-inset-left));
   }
 
+  /* Grows out of the half tapped on home (see app.css). */
   .bg {
+    view-transition-name: session;
     position: absolute;
     inset: 0;
     overflow: hidden;
@@ -750,6 +752,7 @@
   /* ───── Panel ───── */
 
   .panel {
+    view-transition-name: reader-card;
     position: relative;
     display: flex;
     flex-direction: column;

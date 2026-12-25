@@ -2,7 +2,7 @@
   import { onMount } from 'svelte';
   import { ArrowRight, CircleCheck, Clock, Flame, Maximize, Minimize, Settings, X } from '@lucide/svelte';
   import { fullscreen, toggleFullscreen } from './fullscreen.svelte';
-  import { openTimes, startSession } from './router.svelte';
+  import { openFromHome, openTimes } from './router.svelte';
   import SettingsSheet from './SettingsSheet.svelte';
   import Scene from './Scene.svelte';
   import { settings } from './settings.svelte';
@@ -37,7 +37,7 @@
 
 <main class="home">
   <div class="frame">
-    <button class="half pagi" onclick={() => startSession('pagi')} aria-label={`Buka Dzikir Pagi${status.pagi.done ? ' (sudah dibaca hari ini)' : ''}`}>
+    <button class="half pagi" onclick={(e) => openFromHome('pagi', e.currentTarget)} aria-label={`Buka Dzikir Pagi${status.pagi.done ? ' (sudah dibaca hari ini)' : ''}`}>
       <span class="title">
         <span class="kicker">Dzikir</span>
         <span class="name">Pagi</span>
@@ -53,7 +53,7 @@
       <span class="stage"><Scene kind="pagi" /></span>
     </button>
 
-    <button class="half petang" onclick={() => startSession('petang')} aria-label={`Buka Dzikir Petang${status.petang.done ? ' (sudah dibaca hari ini)' : ''}`}>
+    <button class="half petang" onclick={(e) => openFromHome('petang', e.currentTarget)} aria-label={`Buka Dzikir Petang${status.petang.done ? ' (sudah dibaca hari ini)' : ''}`}>
       <svg class="wave" viewBox="0 0 400 22" preserveAspectRatio="none" aria-hidden="true">
         <path class="wave-fill" d="M0 0 H400 V6 C330 20 260 18 200 12 C130 6 60 10 0 16 Z" />
         <path class="wave-line" d="M400 6 C330 20 260 18 200 12 C130 6 60 10 0 16" />
@@ -476,6 +476,7 @@
   }
 
   .tools {
+    view-transition-name: home-tools;
     position: absolute;
     top: max(12px, env(safe-area-inset-top));
     right: 12px;
@@ -503,6 +504,7 @@
   }
 
   .date {
+    view-transition-name: home-date;
     position: absolute;
     top: max(12px, env(safe-area-inset-top));
     left: 12px;
