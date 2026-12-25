@@ -53,11 +53,11 @@ Sumber haditsnya sama dengan tabel pagi, kecuali yang ditulis di kolom catatan.
 | 9 | 9 | A11 | Bismillahilladzi la yadhurru | 3 / 3 / 3 | sumbernya berbeda (lihat pagi R9) |
 | 10 | 10 | A12 | Radhitu billahi rabba | 3 / 3 / 3 | |
 | 11 | 11 | A13 | Ya Hayyu Ya Qayyum | 1 / 1 / 1 | sumbernya berbeda (lihat pagi R11) |
-| — | 12 | A14 | Amsaina 'ala fithratil Islam | ❌ / 1 / 1 | R: hanya untuk pagi, riwayat petangnya lemah. M tidak membedakan pagi dan petang |
-| 12 | 13 | A15 | Subhanallah wa bihamdih | 100 / **10** / 100 | |
-| 13 | 14 | A16 | Tahlil | 10 / 10 / 1×, 10×, atau 100× | sumbernya berbeda (lihat pagi R14) |
-| 14 | — | A17 | A'udzu bikalimatillahit tammati | 3 / ❌ / 3 | HR. Ahmad 2: 290 (R, A) |
-| — | 15 | (A16) | Tahlil 100× sehari | ❌ / 100 / lihat A16 | |
+| — | 12 | — | Amsaina 'ala fithratil Islam | ❌ (pagi saja) / 1 / ❌ | R: riwayat petangnya lemah (halaman Dzikir Pagi, catatan kaki 12) |
+| 12 | 13 | A14 | Subhanallah wa bihamdih | 100 / **10** / 100 | |
+| 13 | 14 | A15 | Tahlil | 10 / 10 / 1×, 10×, atau 100× | sumbernya berbeda (lihat pagi R14) |
+| 14 | — | A16 | A'udzu bikalimatillahit tammati | 3 / ❌ / 3 | HR. Ahmad 2: 290 (R, A) |
+| — | 15 | (A15) | Tahlil 100× sehari | ❌ / 100 / lihat A15 | |
 | — | 16 | — | Subhanallah wa bihamdih 'adada khalqih | ❌ (pagi saja) / 3 / ❌ | |
 | — | 17 | — | Doa ilmu nafi' | ❌ / 1 / ❌ | R: dibaca sesudah salam Subuh |
 | — | 18 | — | Istighfar | ❌ (pagi saja) / 100 / ❌ | |
