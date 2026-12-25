@@ -243,36 +243,6 @@
     ]
   },
   {
-    "id": 7,
-    "title": "Teguh di Atas Fitrah Islam",
-    "repeat": 1,
-    "repeatLabel": "Dibaca 1x",
-    "arabic": "أَصْبَحْنَا عَلَى فِطْرَةِ اْلإِسْلاَمِ ٠ وَعَلَى كَلِمَةِ اْلإِخْلاَصِ ٠ وَعَلَى دِيْنِ نَبِيِّنَا مُحَمَّدٍ صَلَّى اللهُ عَلَيْهِ وَسَلَّمَ ٠ وَعَلَى مِلَّةِ أَبِيْنَا إِبْرَاهِيْمَ ٠ حَنِيْفًا مُسْلِمًا وَمَا كَانَ مِنَ الْمُشْرِكِيْنَ",
-    "audio": [
-      "hm090"
-    ],
-    "sync": [
-      [0, 0],
-      [0, 4.91],
-      [0, 8.29],
-      [0, 14.54],
-      [0, 19.74]
-    ],
-    "latin": "Aṣbaḥnā ‘alā fiṭratil-islām, wa ‘alā kalimatil-ikhlāṣ, wa ‘alā dīni nabiyyinā Muḥammadin ṣallallāhu ‘alaihi wa sallam, wa ‘alā millati abīnā Ibrāhīm, ḥanīfan musliman wa mā kāna minal-musyrikīn.",
-    "translation": "“Di waktu pagi kami berada diatas fitrah agama Islam, kalimat ikhlas, agama Nabi kami Muhammad صلي الله عليه وسلم dan agama ayah kami, Ibrahim, yang berdiri di atas jalan yang lurus, muslim dan tidak tergolong orang-orang musyrik.”",
-    "translationParts": [
-      "“Di waktu pagi kami berada diatas fitrah agama Islam,",
-      "kalimat ikhlas,",
-      "agama Nabi kami Muhammad صلي الله عليه وسلم",
-      "dan agama ayah kami, Ibrahim,",
-      "yang berdiri di atas jalan yang lurus, muslim dan tidak tergolong orang-orang musyrik.”"
-    ],
-    "source": "HR. Ahmad III/406, 407",
-    "hadith": [
-      "Dari ‘Abdurrahman bin Abza radhiyallahu ‘anhu, ia berkata: Apabila memasuki waktu pagi, Rasulullah ﷺ mengucapkan, “Aṣbaḥnā ‘alā fiṭratil-islām, wa ‘alā kalimatil-ikhlāṣ, wa ‘alā dīni nabiyyinā Muḥammad, wa ‘alā millati abīnā Ibrāhīm, ḥanīfan musliman wa mā kāna minal-musyrikīn.” Dan apabila memasuki waktu petang, beliau mengucapkan semisal itu."
-    ]
-  },
-  {
     "id": 8,
     "title": "Sayyidul Istighfar",
     "repeat": 1,
@@ -342,41 +312,6 @@
       "Dari Anas bin Malik radhiyallahu ‘anhu, Rasulullah ﷺ bersabda, “Barangsiapa mengucapkan di waktu pagi atau petang: Allāhumma innī aṣbaḥtu usyhiduka … hingga akhir doa, maka Allah membebaskan seperempat dirinya dari neraka. Barangsiapa mengucapkannya dua kali, Allah membebaskan separuh dirinya dari neraka. Barangsiapa mengucapkannya tiga kali, Allah membebaskan tiga perempat dirinya dari neraka. Dan barangsiapa mengucapkannya empat kali, Allah membebaskannya dari neraka.”"
     ],
     "benefit": "Barangsiapa membacanya empat kali di waktu pagi atau petang, Allah membebaskannya dari api neraka."
-  },
-  {
-    "id": 9,
-    "title": "Doa Memohon Kesehatan",
-    "repeat": 3,
-    "repeatLabel": "Dibaca 3x",
-    "arabic": "اَللَّهُمَّ عَافِنِيْ فِيْ بَدَنِيْ ٠ اَللَّهُمَّ عَافِنِيْ فِيْ سَمْعِيْ ٠ اَللَّهُمَّ عَافِنِيْ فِيْ بَصَرِيْ ٠ لاَ إِلَـهَ إِلاَّ أَنْتَ ٠ اَللَّهُمَّ إِنِّي أَعُوْذُ بِكَ مِنَ الْكُفْرِ وَالْفَقْرِ ٠ وَأَعُوْذُ بِكَ مِنْ عَذَابِ الْقَبْرِ ٠ لاَ إِلَـهَ إِلاَّ أَنْتَ",
-    "audio": [
-      "hm082"
-    ],
-    "sync": [
-      [0, 0],
-      [0, 4.15],
-      [0, 7.83],
-      [0, 11.19],
-      [0, 15.24],
-      [0, 20.21],
-      [0, 23.81]
-    ],
-    "latin": "Allāhumma ‘āfinī fī badanī, Allāhumma ‘āfinī fī sam‘ī, Allāhumma ‘āfinī fī baṣarī, lā ilāha illā anta. Allāhumma innī a‘ūżu bika minal-kufri wal-faqr, wa a‘ūżu bika min ‘ażābil-qabr, lā ilāha illā anta.",
-    "translation": "“Ya Allah, selamatkanlah tubuhku (dari penyakit dan dari apa yang tidak aku inginkan). Ya Allah, selamatkanlah pendengaranku (dari penyakit dan maksiat atau dari apa yang tidak aku inginkan). Ya Allah, selamatkanlah penglihatanku, tidak ada Ilah yang berhak diibadahi dengan benar kecuali Engkau. Ya Allah, sesungguhnya aku berlindung kepada-Mu dari kekufuran dan kefakiran. Aku berlindung kepada-Mu dari siksa kubur, tidak ada Ilah yang berhak diibadahi dengan benar kecuali Engkau.”",
-    "translationParts": [
-      "“Ya Allah, selamatkanlah tubuhku (dari penyakit dan dari apa yang tidak aku inginkan).",
-      "Ya Allah, selamatkanlah pendengaranku (dari penyakit dan maksiat atau dari apa yang tidak aku inginkan).",
-      "Ya Allah, selamatkanlah penglihatanku,",
-      "tidak ada Ilah yang berhak diibadahi dengan benar kecuali Engkau.",
-      "Ya Allah, sesungguhnya aku berlindung kepada-Mu dari kekufuran dan kefakiran.",
-      "Aku berlindung kepada-Mu dari siksa kubur,",
-      "tidak ada Ilah yang berhak diibadahi dengan benar kecuali Engkau.”"
-    ],
-    "source": "HR. Abu Daud no. 5090 dan Al-Bukhari dalam Shahih al-Adabil Mufrad no. 701",
-    "hadith": [
-      "Dari ‘Abdurrahman bin Abi Bakrah, ia berkata kepada ayahnya, “Wahai ayahku, aku mendengar engkau berdoa setiap pagi: Allāhumma ‘āfinī fī badanī, Allāhumma ‘āfinī fī sam‘ī, Allāhumma ‘āfinī fī baṣarī, lā ilāha illā anta. Engkau mengulanginya tiga kali di waktu pagi dan tiga kali di waktu petang.”",
-      "Ayahnya menjawab, “Sesungguhnya aku mendengar Rasulullah ﷺ berdoa dengan doa ini, maka aku senang mengikuti sunnah beliau.”"
-    ]
   },
   {
     "id": 10,
@@ -519,6 +454,91 @@
     "benefit": "Dzikir ini diajarkan oleh Nabi shallallahu ‘alaihi wa sallam pada Fathimah supaya diamalkan pagi dan petang."
   },
   {
+    "id": 7,
+    "title": "Teguh di Atas Fitrah Islam",
+    "repeat": 1,
+    "repeatLabel": "Dibaca 1x",
+    "arabic": "أَصْبَحْنَا عَلَى فِطْرَةِ اْلإِسْلاَمِ ٠ وَعَلَى كَلِمَةِ اْلإِخْلاَصِ ٠ وَعَلَى دِيْنِ نَبِيِّنَا مُحَمَّدٍ صَلَّى اللهُ عَلَيْهِ وَسَلَّمَ ٠ وَعَلَى مِلَّةِ أَبِيْنَا إِبْرَاهِيْمَ ٠ حَنِيْفًا مُسْلِمًا وَمَا كَانَ مِنَ الْمُشْرِكِيْنَ",
+    "audio": [
+      "hm090"
+    ],
+    "sync": [
+      [0, 0],
+      [0, 4.91],
+      [0, 8.29],
+      [0, 14.54],
+      [0, 19.74]
+    ],
+    "latin": "Aṣbaḥnā ‘alā fiṭratil-islām, wa ‘alā kalimatil-ikhlāṣ, wa ‘alā dīni nabiyyinā Muḥammadin ṣallallāhu ‘alaihi wa sallam, wa ‘alā millati abīnā Ibrāhīm, ḥanīfan musliman wa mā kāna minal-musyrikīn.",
+    "translation": "“Di waktu pagi kami berada diatas fitrah agama Islam, kalimat ikhlas, agama Nabi kami Muhammad صلي الله عليه وسلم dan agama ayah kami, Ibrahim, yang berdiri di atas jalan yang lurus, muslim dan tidak tergolong orang-orang musyrik.”",
+    "translationParts": [
+      "“Di waktu pagi kami berada diatas fitrah agama Islam,",
+      "kalimat ikhlas,",
+      "agama Nabi kami Muhammad صلي الله عليه وسلم",
+      "dan agama ayah kami, Ibrahim,",
+      "yang berdiri di atas jalan yang lurus, muslim dan tidak tergolong orang-orang musyrik.”"
+    ],
+    "source": "HR. Ahmad III/406, 407",
+    "hadith": [
+      "Dari ‘Abdurrahman bin Abza radhiyallahu ‘anhu, ia berkata: Apabila memasuki waktu pagi, Rasulullah ﷺ mengucapkan, “Aṣbaḥnā ‘alā fiṭratil-islām, wa ‘alā kalimatil-ikhlāṣ, wa ‘alā dīni nabiyyinā Muḥammad, wa ‘alā millati abīnā Ibrāhīm, ḥanīfan musliman wa mā kāna minal-musyrikīn.” Dan apabila memasuki waktu petang, beliau mengucapkan semisal itu."
+    ]
+  },
+  {
+    "id": 9,
+    "title": "Doa Memohon Kesehatan",
+    "repeat": 3,
+    "repeatLabel": "Dibaca 3x",
+    "arabic": "اَللَّهُمَّ عَافِنِيْ فِيْ بَدَنِيْ ٠ اَللَّهُمَّ عَافِنِيْ فِيْ سَمْعِيْ ٠ اَللَّهُمَّ عَافِنِيْ فِيْ بَصَرِيْ ٠ لاَ إِلَـهَ إِلاَّ أَنْتَ ٠ اَللَّهُمَّ إِنِّي أَعُوْذُ بِكَ مِنَ الْكُفْرِ وَالْفَقْرِ ٠ وَأَعُوْذُ بِكَ مِنْ عَذَابِ الْقَبْرِ ٠ لاَ إِلَـهَ إِلاَّ أَنْتَ",
+    "audio": [
+      "hm082"
+    ],
+    "sync": [
+      [0, 0],
+      [0, 4.15],
+      [0, 7.83],
+      [0, 11.19],
+      [0, 15.24],
+      [0, 20.21],
+      [0, 23.81]
+    ],
+    "latin": "Allāhumma ‘āfinī fī badanī, Allāhumma ‘āfinī fī sam‘ī, Allāhumma ‘āfinī fī baṣarī, lā ilāha illā anta. Allāhumma innī a‘ūżu bika minal-kufri wal-faqr, wa a‘ūżu bika min ‘ażābil-qabr, lā ilāha illā anta.",
+    "translation": "“Ya Allah, selamatkanlah tubuhku (dari penyakit dan dari apa yang tidak aku inginkan). Ya Allah, selamatkanlah pendengaranku (dari penyakit dan maksiat atau dari apa yang tidak aku inginkan). Ya Allah, selamatkanlah penglihatanku, tidak ada Ilah yang berhak diibadahi dengan benar kecuali Engkau. Ya Allah, sesungguhnya aku berlindung kepada-Mu dari kekufuran dan kefakiran. Aku berlindung kepada-Mu dari siksa kubur, tidak ada Ilah yang berhak diibadahi dengan benar kecuali Engkau.”",
+    "translationParts": [
+      "“Ya Allah, selamatkanlah tubuhku (dari penyakit dan dari apa yang tidak aku inginkan).",
+      "Ya Allah, selamatkanlah pendengaranku (dari penyakit dan maksiat atau dari apa yang tidak aku inginkan).",
+      "Ya Allah, selamatkanlah penglihatanku,",
+      "tidak ada Ilah yang berhak diibadahi dengan benar kecuali Engkau.",
+      "Ya Allah, sesungguhnya aku berlindung kepada-Mu dari kekufuran dan kefakiran.",
+      "Aku berlindung kepada-Mu dari siksa kubur,",
+      "tidak ada Ilah yang berhak diibadahi dengan benar kecuali Engkau.”"
+    ],
+    "source": "HR. Abu Daud no. 5090 dan Al-Bukhari dalam Shahih al-Adabil Mufrad no. 701",
+    "hadith": [
+      "Dari ‘Abdurrahman bin Abi Bakrah, ia berkata kepada ayahnya, “Wahai ayahku, aku mendengar engkau berdoa setiap pagi: Allāhumma ‘āfinī fī badanī, Allāhumma ‘āfinī fī sam‘ī, Allāhumma ‘āfinī fī baṣarī, lā ilāha illā anta. Engkau mengulanginya tiga kali di waktu pagi dan tiga kali di waktu petang.”",
+      "Ayahnya menjawab, “Sesungguhnya aku mendengar Rasulullah ﷺ berdoa dengan doa ini, maka aku senang mengikuti sunnah beliau.”"
+    ]
+  },
+  {
+    "id": 18,
+    "title": "Tasbih",
+    "repeat": 100,
+    "repeatLabel": "Dibaca 100x",
+    "arabic": "سُبْحَانَ اللهِ وَبِحَمْدِهِ",
+    "audio": [
+      "hm091"
+    ],
+    "sync": [
+      [0, 0]
+    ],
+    "latin": "Subḥānallāhi wa biḥamdih.",
+    "translation": "“Maha suci Allah, aku memuji-Nya.”",
+    "source": "HR. Muslim no. 2692",
+    "hadith": [
+      "Dari Abu Hurairah radhiyallahu ‘anhu, Rasulullah ﷺ bersabda, “Barangsiapa ketika pagi dan petang mengucapkan Subḥānallāhi wa biḥamdih seratus kali, maka tidak ada seorang pun yang datang pada hari kiamat dengan membawa sesuatu yang lebih utama daripada yang ia bawa, kecuali orang yang mengucapkan semisal itu atau lebih.”"
+    ],
+    "benefit": "Barangsiapa yang mengucapkan kalimat ‘Subḥānallāhi wa biḥamdih’ di pagi dan petang hari sebanyak 100 x, maka tidak ada yang datang pada hari kiamat yang lebih baik dari yang ia lakukan kecuali orang yang mengucapkan semisal atau lebih dari itu"
+  },
+  {
     "id": 15,
     "title": "Tahlil",
     "repeat": 10,
@@ -602,26 +622,6 @@
       "Dari Ummu Salamah radhiyallahu ‘anha, bahwa Nabi ﷺ apabila selesai shalat Subuh, ketika salam, beliau mengucapkan, “Allāhumma innī as’aluka ‘ilman nāfi‘an, wa rizqan ṭayyiban, wa ‘amalan mutaqabbalā.”"
     ],
     "note": "Dibaca setelah salam dari shalat Shubuh."
-  },
-  {
-    "id": 18,
-    "title": "Tasbih",
-    "repeat": 100,
-    "repeatLabel": "Dibaca 100x",
-    "arabic": "سُبْحَانَ اللهِ وَبِحَمْدِهِ",
-    "audio": [
-      "hm091"
-    ],
-    "sync": [
-      [0, 0]
-    ],
-    "latin": "Subḥānallāhi wa biḥamdih.",
-    "translation": "“Maha suci Allah, aku memuji-Nya.”",
-    "source": "HR. Muslim no. 2692",
-    "hadith": [
-      "Dari Abu Hurairah radhiyallahu ‘anhu, Rasulullah ﷺ bersabda, “Barangsiapa ketika pagi dan petang mengucapkan Subḥānallāhi wa biḥamdih seratus kali, maka tidak ada seorang pun yang datang pada hari kiamat dengan membawa sesuatu yang lebih utama daripada yang ia bawa, kecuali orang yang mengucapkan semisal itu atau lebih.”"
-    ],
-    "benefit": "Barangsiapa yang mengucapkan kalimat ‘Subḥānallāhi wa biḥamdih’ di pagi dan petang hari sebanyak 100 x, maka tidak ada yang datang pada hari kiamat yang lebih baik dari yang ia lakukan kecuali orang yang mengucapkan semisal atau lebih dari itu"
   },
   {
     "id": 19,
