@@ -22,6 +22,7 @@
   import TocSheet from './TocSheet.svelte';
   import { loadProgress, saveProgress, clearProgress } from './progress';
   import { markDone } from './history';
+  import { sessionRead } from './push.svelte';
   import { holdScreen } from './wakelock';
   import ShareSheet from './ShareSheet.svelte';
   import type { ShareItem } from './card';
@@ -65,7 +66,9 @@
 
   // Reaching the closing page marks this session as read today.
   $effect(() => {
-    if (done) markDone(session);
+    if (!done) return;
+    markDone(session);
+    untrack(() => sessionRead(session));
   });
 
   // Keep the screen on while reading, if the user wants it.

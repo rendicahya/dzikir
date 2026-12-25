@@ -35,7 +35,7 @@ Deploy otomatis ke GitHub Pages setiap push ke `main` (`.github/workflows/deploy
 
 ## Push notification (Cloudflare Worker)
 
-Kode ada di `worker/`. Worker `dzikir-push` menyimpan langganan push beserta jam pengingat pagi dan petang (dalam menit UTC) di database D1 `dzikir-push`, lalu cron tiap menit (`* * * * *`) mengirim notifikasi ke langganan yang jamnya tiba. Langganan yang sudah tidak berlaku (404/410) dihapus otomatis. App mengirim ulang jamnya saat diubah di Pengaturan atau saat offset UTC perangkat berubah (`src/lib/push.svelte.ts`). Notifikasi ditangani oleh `public/push-sw.js` yang dimuat ke service worker.
+Kode ada di `worker/`. Worker `dzikir-push` menyimpan langganan push beserta jam pengingat pagi dan petang (dalam menit UTC) di database D1 `dzikir-push`, lalu cron tiap menit (`* * * * *`) mengirim notifikasi ke langganan yang jamnya tiba. Langganan yang sudah tidak berlaku (404/410) dihapus otomatis. App mengirim ulang jamnya saat diubah di Pengaturan atau saat offset UTC perangkat berubah (`src/lib/push.svelte.ts`). Saat satu sesi selesai dibaca, app melapor ke `/done` dan pengingat sesi itu dilewati sampai hari dzikir berakhir (pukul 03.00). Notifikasi ditangani oleh `public/push-sw.js` yang dimuat ke service worker.
 
 Worker ikut di-deploy oleh GitHub Actions pada setiap push ke `main` jika secret repositori `CLOUDFLARE_API_TOKEN` (template token "Edit Cloudflare Workers") dan `CLOUDFLARE_ACCOUNT_ID` sudah diatur. Tanpa secret itu, langkah tersebut dilewati dengan peringatan.
 

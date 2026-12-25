@@ -25,6 +25,14 @@ export function dayKey(d: Date): string {
   return `${t.getFullYear()}-${pad(t.getMonth() + 1)}-${pad(t.getDate())}`;
 }
 
+/** When the dzikir day `d` falls in ends: the next 03:00 local time. */
+export function dayEnd(d: Date): Date {
+  const t = new Date(d);
+  if (t.getHours() >= DAY_START_HOURS) t.setDate(t.getDate() + 1);
+  t.setHours(DAY_START_HOURS, 0, 0, 0);
+  return t;
+}
+
 /** The key of the day before `key`. */
 function previousDay(key: string): string {
   const [y, m, d] = key.split('-').map(Number);

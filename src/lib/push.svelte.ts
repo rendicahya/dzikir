@@ -1,16 +1,22 @@
 import { PUSH_API, VAPID_PUBLIC_KEY } from './push-config';
+import { dayEnd, doneOn, loadHistory } from './history';
 import { settings } from './settings.svelte';
 import { ios, standalone } from './platform';
+import type { Session } from './types';
 
 /**
  * Daily reminders as push notifications, sent by the Worker in worker/ at the
  * times picked in the settings. The Worker keeps the times in UTC, so they are
  * sent again whenever they or the device's UTC offset change.
+ *
+ * A session already read today gets no reminder. The Worker has to be told, as
+ * browsers insist that every push that arrives is shown.
  */
 
 export type PushStatus = 'loading' | 'unsupported' | 'needs-install' | 'denied' | 'off' | 'on';
 
 const SYNCED_KEY = 'dzikir:push-synced';
+const DONE_KEY = 'dzikir:push-done';
 
 const supported = 'serviceWorker' in navigator && 'PushManager' in window && 'Notification' in window;
 
@@ -61,8 +67,13 @@ export function initPush() {
   navigator.serviceWorker.ready.then(async (registration) => {
     const sub = await registration.pushManager.getSubscription();
     push.status = sub ? 'on' : Notification.permission === 'denied' ? 'denied' : 'off';
-    if (sub) syncTimes();
+    if (sub) {
+      syncTimes();
+      syncDone();
+    }
   });
+  // A session finished offline is reported once there is a connection.
+  window.addEventListener('online', () => syncDone());
 }
 
 /** Sends the reminder times to the Worker if they differ from what it last received. */
@@ -85,6 +96,45 @@ export async function syncTimes() {
     push.error = '';
   } catch {
     push.error = 'Jam pengingat belum tersimpan. Akan dicoba lagi saat online.';
+  }
+}
+
+/** Tells the Worker which sessions were read today, so it skips their reminders until the day is over. */
+async function syncDone() {
+  if (push.status !== 'on') return;
+  const now = new Date();
+  const history = loadHistory();
+  const until = (s: Session) => (doneOn(history[s], now) ? dayEnd(now).getTime() : null);
+  const done = { pagi: until('pagi'), petang: until('petang') };
+  if (done.pagi === null && done.petang === null) return;
+  try {
+    const sub = await subscription();
+    if (!sub) return;
+    const body = JSON.stringify({ endpoint: sub.endpoint, ...done });
+    if (localStorage.getItem(DONE_KEY) === body) return;
+    const res = await fetch(`${PUSH_API}/done`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body,
+      // The app is often closed right after the last reading.
+      keepalive: true,
+    });
+    if (res.ok) localStorage.setItem(DONE_KEY, body);
+  } catch {
+    /* offline or storage blocked; tried again when online or on the next start */
+  }
+}
+
+/** Called when a session is finished: cancels today's reminder and clears one already on screen. */
+export async function sessionRead(session: Session) {
+  if (!supported) return;
+  syncDone();
+  try {
+    const registration = await navigator.serviceWorker.getRegistration();
+    const shown = await registration?.getNotifications({ tag: `dzikir-${session}` });
+    shown?.forEach((n) => n.close());
+  } catch {
+    /* only tidying up */
   }
 }
 
@@ -114,6 +164,7 @@ export async function enablePush() {
       throw error;
     }
     push.status = 'on';
+    syncDone();
   } catch {
     push.error = 'Gagal mengaktifkan notifikasi. Pastikan sedang online, lalu coba lagi.';
   } finally {

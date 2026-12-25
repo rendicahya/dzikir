@@ -132,6 +132,22 @@ async function handleSubscribe(request: Request, env: Env, ctx: ExecutionContext
   return 201;
 }
 
+/** The longest a session can count as read: one dzikir day, with room for a clock that is off. */
+const MAX_DONE_MS = 26 * 3600_000;
+
+/** Marks sessions as read until the given moments, so remind() skips them. */
+async function handleDone(request: Request, env: Env): Promise<number> {
+  const body = (await request.json().catch(() => null)) as Record<string, unknown> | null;
+  if (typeof body?.endpoint !== 'string') return 400;
+  const latest = Date.now() + MAX_DONE_MS;
+  const valid = (v: unknown): v is number | null => v === null || (Number.isInteger(v) && (v as number) > 0 && (v as number) <= latest);
+  if (!valid(body.pagi) || !valid(body.petang)) return 400;
+  await env.DB.prepare('UPDATE subscriptions SET pagi_done_until = ?, petang_done_until = ? WHERE id = ?')
+    .bind(body.pagi, body.petang, await targetId(body.endpoint))
+    .run();
+  return 204;
+}
+
 async function handleUnsubscribe(request: Request, env: Env): Promise<number> {
   const body = (await request.json().catch(() => null)) as { endpoint?: unknown } | null;
   if (typeof body?.endpoint !== 'string') return 400;
@@ -165,11 +181,13 @@ export class Sender extends WorkerEntrypoint<Env> {
   }
 }
 
-async function remind(env: Env, session: Session, minute: number) {
+async function remind(env: Env, session: Session, now: number) {
+  const minute = Math.floor(now / 60_000) % 1440;
   const { results: targets } = await env.DB.prepare(
-    `SELECT id, endpoint, p256dh, auth FROM subscriptions WHERE ${session} = ?`,
+    `SELECT id, endpoint, p256dh, auth FROM subscriptions
+     WHERE ${session} = ? AND (${session}_done_until IS NULL OR ${session}_done_until <= ?)`,
   )
-    .bind(minute)
+    .bind(minute, now)
     .all<StoredTarget>();
   if (targets.length === 0) return;
 
@@ -207,6 +225,7 @@ export default {
     let status = 404;
     if (request.method === 'POST' && pathname === '/subscribe') status = await handleSubscribe(request, env, ctx);
     else if (request.method === 'POST' && pathname === '/unsubscribe') status = await handleUnsubscribe(request, env);
+    else if (request.method === 'POST' && pathname === '/done') status = await handleDone(request, env);
     else if (request.method === 'GET' && pathname === '/') {
       return new Response('Pengingat Dzikir Pagi & Petang', { headers: cors });
     }
@@ -214,7 +233,6 @@ export default {
   },
 
   async scheduled(controller, env) {
-    const minute = Math.floor(controller.scheduledTime / 60_000) % 1440;
-    await Promise.all(SESSIONS.map((session) => remind(env, session, minute)));
+    await Promise.all(SESSIONS.map((session) => remind(env, session, controller.scheduledTime)));
   },
 } satisfies ExportedHandler<Env>;

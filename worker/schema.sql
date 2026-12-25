@@ -9,6 +9,9 @@ CREATE TABLE IF NOT EXISTS subscriptions (
   -- Reminder times as minutes after midnight UTC (0–1439), NULL when off.
   pagi INTEGER,
   petang INTEGER,
+  -- No reminder before this moment (ms since epoch): the session was already read that day.
+  pagi_done_until INTEGER,
+  petang_done_until INTEGER,
   updated_at INTEGER NOT NULL
 );
 

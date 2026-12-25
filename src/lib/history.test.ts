@@ -1,11 +1,19 @@
 import { describe, expect, it } from 'vitest';
-import { dayKey, doneOn, streak } from './history';
+import { dayEnd, dayKey, doneOn, streak } from './history';
 
 describe('dayKey', () => {
   it('counts the hours after midnight as the day before', () => {
     expect(dayKey(new Date(2026, 11, 21, 2, 59))).toBe('2026-12-20');
     expect(dayKey(new Date(2026, 11, 21, 3, 0))).toBe('2026-12-21');
     expect(dayKey(new Date(2027, 0, 1, 1, 0))).toBe('2026-12-31');
+  });
+});
+
+describe('dayEnd', () => {
+  it('is the next 03:00', () => {
+    expect(dayEnd(new Date(2026, 11, 31, 16, 30))).toEqual(new Date(2027, 0, 1, 3));
+    expect(dayEnd(new Date(2026, 11, 21, 3, 0))).toEqual(new Date(2026, 11, 22, 3));
+    expect(dayEnd(new Date(2026, 11, 21, 1, 30))).toEqual(new Date(2026, 11, 21, 3));
   });
 });
 
