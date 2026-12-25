@@ -33,7 +33,7 @@ Tanda: ❌ = tidak ada di sumber itu · 🆕 = baru ditambahkan.
 | 15 | 15 | (A17) | Tahlil 100× sehari | 100 / 100 / lihat A17 | HR. Bukhari 3293, Muslim 2691 (R, M) |
 | 16 | 16 | A18 | Subhanallah wa bihamdih 'adada khalqih | 3 / 3 / 3 | HR. Muslim 2726 (sama) |
 | 17 | 17 | A19 | Doa ilmu nafi' | 1 / 1 / 1 | HR. Ibnu Majah 925, Ahmad 6: 305, 322 (sama) |
-| 18 | 18 | A20 | Istighfar | 100 / 100 / 100 | HR. Bukhari 6307, Muslim 2702 (sama). Lafaz di R dan M: "Astaghfirullah wa atubu ilaih"; di A: "Astaghfirullah" |
+| 18 | 18 | A20 | Istighfar | 100 / 100 / 100 | HR. Bukhari 6307, Muslim 2702 (sama) |
 
 ## Dzikir Petang
 
@@ -61,4 +61,4 @@ Sumber haditsnya sama dengan tabel pagi, kecuali yang ditulis di kolom catatan.
 | — | 15 | (A17) | Tahlil 100× sehari | ❌ / 100 / lihat A17 | |
 | — | 16 | — | Subhanallah wa bihamdih 'adada khalqih | ❌ (pagi saja) / 3 / ❌ | |
 | — | 17 | — | Doa ilmu nafi' | ❌ / 1 / ❌ | R: dibaca sesudah salam Subuh |
-| — | 18 | A19 | Istighfar | ❌ / 100 / 100 | lafaznya berbeda (lihat pagi R18) |
+| — | 18 | A19 | Istighfar | ❌ / 100 / 100 | |

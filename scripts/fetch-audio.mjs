@@ -33,7 +33,7 @@ const hisn = [
   ['hm092', 92, 0, 11.6], // Laa ilaaha illallaah wahdahu …
   ['hm094', 94, 0, 12.0], // Subhaanallaahi wa bihamdihi 'adada khalqih
   ['hm095', 95, 0, 9.6], // Allahumma innii as-aluka 'ilman naafi'an
-  ['hm096a', 96, 0, 2.1], // Astaghfirullaah (the clip's "wa atuubu ilaih" cut off at the dip before it)
+  ['hm096', 96, 0, 4.6], // Astaghfirullaaha wa atuubu ilaih
   ['hm097', 97, 0, 6.0], // A'uudzu bikalimaatillaahit taammaat
 ];
 

@@ -528,15 +528,15 @@
     "title": "Istighfar",
     "repeat": 100,
     "repeatLabel": "Dibaca 100× dalam sehari",
-    "arabic": "أَسْتَغْفِرُ اللهَ",
+    "arabic": "أَسْتَغْفِرُ اللهَ وَأَتُوْبُ إِلَيْهِ",
     "audio": [
-      "hm096a"
+      "hm096"
     ],
     "sync": [
       [0, 0]
     ],
-    "latin": "Astagfirullāh.",
-    "translation": "“Aku memohon ampun kepada Allah.”",
+    "latin": "Astagfirullāha wa atūbu ilaih.",
+    "translation": "“Aku memohon ampun kepada Allah dan bertobat kepada-Nya.”",
     "source": "HR. Bukhari no. 6307 dan Muslim no. 2702",
     "hadith": [
       "Dari Abu Hurairah radhiyallahu ‘anhu, ia berkata: Aku mendengar Rasulullah ﷺ bersabda, “Demi Allah, sungguh aku beristighfar kepada Allah dan bertaubat kepada-Nya dalam sehari lebih dari tujuh puluh kali.” (HR. Bukhari)",
