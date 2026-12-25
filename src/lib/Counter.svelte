@@ -60,13 +60,13 @@
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 2px;
+    gap: 1px;
   }
 
   .dial {
     position: relative;
-    width: 68px;
-    height: 68px;
+    width: 55px;
+    height: 55px;
     border: 0;
     padding: 0;
     border-radius: 50%;
@@ -85,6 +85,8 @@
   svg {
     position: absolute;
     inset: 0;
+    width: 100%;
+    height: 100%;
     transform: rotate(-90deg);
   }
 
@@ -108,7 +110,7 @@
     inset: 0;
     display: grid;
     place-items: center;
-    font-size: 1.45rem;
+    font-size: 1.3rem;
     font-weight: 700;
     font-variant-numeric: tabular-nums;
     color: var(--accent);

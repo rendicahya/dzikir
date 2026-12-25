@@ -774,7 +774,7 @@
   .toast {
     position: absolute;
     left: 50%;
-    bottom: 96px;
+    bottom: 104px;
     transform: translateX(-50%);
     padding: 9px 16px;
     border-radius: 999px;
@@ -937,7 +937,7 @@
   .resume {
     position: absolute;
     left: 50%;
-    bottom: 92px;
+    bottom: 104px;
     transform: translateX(-50%);
     display: flex;
     align-items: center;
@@ -1319,14 +1319,15 @@
     grid-template-columns: 1fr auto 1fr;
     align-items: center;
     gap: 10px;
-    padding: 12px 14px;
+    padding: 8px 14px;
     border-top: 1px solid var(--line);
-    min-height: 74px;
   }
 
+  /* As tall as the counter, also without one, so the bar never changes height. */
   .center {
     display: grid;
     place-items: center;
+    height: 76px;
   }
 
   .nav {
