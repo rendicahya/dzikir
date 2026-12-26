@@ -180,9 +180,32 @@
     "title": "Doa Memohon Kebaikan Malam Ini",
     "repeat": 1,
     "repeatLabel": "Dibaca 1×",
-    "arabic": "أَمْسَيْنَا وَأَمْسَى الْمُلْكُ للهِ ٠ وَالْحَمْدُ للهِ ٠ لَا إِلَهَ إِلاَّ اللهُ وَحْدَهُ لاَ شَرِيكَ لَهُ ٠ لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ ٠ وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ ٠ رَبِّ أَسْأَلُكَ خَيْرَ مَا فِي هَذِهِ اللَّيْلَةِ وَخَيْرَ مَا بَعْدَهَا ٠ وَأَعُوذُبِكَ مِنْ شَرِّ مَا فِي هَذِهِ اللَّيْلَةِ وَشَرِّ مَا بَعْدَهَا ٠ رَبِّ أَعُوذُبِكَ مِنَ الْكَسَلِ وَسُوءِ الْكِبَرِ ٠ رَبِّ أَعُوذُبِكَ مِنْ عَذَابٍ فِي النَّارِ وَعَذَابٍ فِي الْقَبْرِ",
+    "arabic": "أَمْسَيْنَا وَأَمْسَى الْمُلْكُ للهِ ٠ وَالْحَمْدُ للهِ ٠ لَا إِلَهَ إِلاَّ اللهُ وَحْدَهُ لاَ شَرِيكَ لَهُ ٠ لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ ٠ رَبِّ أَسْأَلُكَ خَيْرَ مَا فِي هَذِهِ اللَّيْلَةِ وَخَيْرَ مَا بَعْدَهَا ٠ وَأَعُوذُبِكَ مِنْ شَرِّ مَا فِي هَذِهِ اللَّيْلَةِ وَشَرِّ مَا بَعْدَهَا ٠ رَبِّ أَعُوذُبِكَ مِنَ الْكَسَلِ وَسُوءِ الْكِبَرِ ٠ رَبِّ أَعُوذُبِكَ مِنْ عَذَابٍ فِي النَّارِ وَعَذَابٍ فِي الْقَبْرِ",
+    "audio": [
+      "me25"
+    ],
+    "sync": [
+      [0, 0],
+      [0, 3.55],
+      [0, 6.2],
+      [0, 10.75],
+      [0, 16.75],
+      [0, 23],
+      [0, 29.8],
+      [0, 34.7]
+    ],
     "latin": "Amsainā wa amsal-mulku lillāh, wal-ḥamdu lillāh, lā ilāha illallāhu waḥdahū lā syarīka lah, lahul-mulku wa lahul-ḥamdu wa huwa ‘alā kulli syai’in qadīr. Rabbi as’aluka khaira mā fī hāżihil-lailati wa khaira mā ba‘dahā, wa a‘ūżu bika min syarri mā fī hāżihil-lailati wa syarri mā ba‘dahā. Rabbi a‘ūżu bika minal-kasali wa sū’il-kibar. Rabbi a‘ūżu bika min ‘ażābin fin-nāri wa ‘ażābin fil-qabr.",
-    "translation": "“Kami telah memasuki waktu petang dan kerajaan hanya milik Allah, segala puji bagi Allah. Tidak ada ilah (yang berhak disembah) kecuali Allah semata, tiada sekutu bagi-Nya. Milik Allah kerajaan dan bagi-Nya pujian. Dia-lah Yang Mahakuasa atas segala sesuatu.Wahai Rabbku, aku mohon kepada-Mu kebaikan di malam ini dan kebaikan sesudahnya. Aku berlindung kepadaMu dari kejahatan malam ini dan kejahatan sesudahnya. Wahai Rabbku, aku berlindung kepadaMu dari kemalasan dan kejelekan di hari tua. Wahai Rabbku, aku berlindung kepada-Mu dari siksaan di neraka dan siksaan di kubur.”",
+    "translation": "“Kami telah memasuki waktu petang dan kerajaan hanya milik Allah, segala puji bagi Allah. Tidak ada ilah (yang berhak disembah) kecuali Allah semata, tiada sekutu bagi-Nya. Milik Allah kerajaan dan bagi-Nya pujian. Dia-lah Yang Mahakuasa atas segala sesuatu. Wahai Rabbku, aku mohon kepada-Mu kebaikan di malam ini dan kebaikan sesudahnya. Aku berlindung kepadaMu dari kejahatan malam ini dan kejahatan sesudahnya. Wahai Rabbku, aku berlindung kepadaMu dari kemalasan dan kejelekan di hari tua. Wahai Rabbku, aku berlindung kepada-Mu dari siksaan di neraka dan siksaan di kubur.”",
+    "translationParts": [
+      "“Kami telah memasuki waktu petang dan kerajaan hanya milik Allah,",
+      "segala puji bagi Allah.",
+      "Tidak ada ilah (yang berhak disembah) kecuali Allah semata, tiada sekutu bagi-Nya.",
+      "Milik Allah kerajaan dan bagi-Nya pujian. Dia-lah Yang Mahakuasa atas segala sesuatu.",
+      "Wahai Rabbku, aku mohon kepada-Mu kebaikan di malam ini dan kebaikan sesudahnya.",
+      "Aku berlindung kepadaMu dari kejahatan malam ini dan kejahatan sesudahnya.",
+      "Wahai Rabbku, aku berlindung kepadaMu dari kemalasan dan kejelekan di hari tua.",
+      "Wahai Rabbku, aku berlindung kepada-Mu dari siksaan di neraka dan siksaan di kubur.”"
+    ],
     "source": "HR. Muslim no. 2723",
     "hadith": [
       "Dari ‘Abdullah bin Mas’ud radhiyallahu ‘anhu, ia berkata: Apabila petang tiba, Nabi ﷺ mengucapkan, “Amsainā wa amsal-mulku lillāh …” hingga akhir doa. Dan apabila pagi tiba, beliau juga mengucapkannya: “Aṣbaḥnā wa aṣbaḥal-mulku lillāh …”"
@@ -263,8 +286,27 @@
     "repeat": 4,
     "repeatLabel": "Dibaca 4×",
     "arabic": "اَللَّهُمَّ إِنِّيْ أَمْسَيْتُ أُشْهِدُكَ وَأُشْهِدُ حَمَلَةَ عَرْشِكَ ٠ وَمَلاَئِكَتَكَ ٠ وَجَمِيْعَ خَلْقِكَ ٠ أَنَّكَ أَنْتَ اللهُ لاَ إِلَـهَ إِلاَّ أَنْتَ ٠ وَحْدَكَ لاَ شَرِيْكَ لَكَ ٠ وَأَنَّ مُحَمَّدًا عَبْدُكَ وَرَسُوْلُكَ",
+    "audio": [
+      "me20"
+    ],
+    "sync": [
+      [0, 0],
+      [0, 6.1],
+      [0, 8.55],
+      [0, 10.5],
+      [0, 14.5],
+      [0, 16.45]
+    ],
     "latin": "Allāhumma innī amsaitu usyhiduka wa usyhidu ḥamalata ‘arsyika, wa malā’ikataka, wa jamī‘a khalqika, annaka antallāhu lā ilāha illā anta, waḥdaka lā syarīka laka, wa anna Muḥammadan ‘abduka wa rasūluk.",
     "translation": "“Ya Allah, sesungguhnya di waktu petang ini aku mempersaksikan Engkau, malaikat yang memikul ‘Arsy-Mu, malaikat-malaikat-Mu, dan seluruh makhluk-Mu, bahwa sesungguhnya Engkau adalah Allah, tidak ada Ilah yang berhak diibadahi dengan benar kecuali Engkau semata, tidak ada sekutu bagi-Mu, dan bahwa Muhammad adalah hamba dan utusan-Mu.”",
+    "translationParts": [
+      "“Ya Allah, sesungguhnya di waktu petang ini aku mempersaksikan Engkau, malaikat yang memikul ‘Arsy-Mu,",
+      "malaikat-malaikat-Mu,",
+      "dan seluruh makhluk-Mu,",
+      "bahwa sesungguhnya Engkau adalah Allah, tidak ada Ilah yang berhak diibadahi dengan benar kecuali Engkau semata,",
+      "tidak ada sekutu bagi-Mu,",
+      "dan bahwa Muhammad adalah hamba dan utusan-Mu.”"
+    ],
     "source": "HR. Abu Daud no. 5069",
     "hadith": [
       "Dari Anas bin Malik radhiyallahu ‘anhu, Rasulullah ﷺ bersabda, “Barangsiapa mengucapkan di waktu pagi atau petang: Allāhumma innī aṣbaḥtu usyhiduka … hingga akhir doa, maka Allah membebaskan seperempat dirinya dari neraka. Barangsiapa mengucapkannya dua kali, Allah membebaskan separuh dirinya dari neraka. Barangsiapa mengucapkannya tiga kali, Allah membebaskan tiga perempat dirinya dari neraka. Dan barangsiapa mengucapkannya empat kali, Allah membebaskannya dari neraka.”"
@@ -402,9 +444,24 @@
     "title": "Doa Memohon Perbaikan Segala Urusan",
     "repeat": 1,
     "repeatLabel": "Dibaca 1×",
-    "arabic": "يَا حَيُّ يَا قَيُّوْمُ بِرَحْمَتِكَ أَسْتَغِيْثُ ٠ وَأَصْلِحْ لِيْ شَأْنِيْ كُلَّهُ وَلاَ تَكِلْنِيْ إِلَى نَفْسِيْ طَرْفَةَ عَيْنٍ أَبَدًا",
-    "latin": "Yā Ḥayyu yā Qayyūm, biraḥmatika astagīṡ, wa aṣliḥ lī sya’nī kullahū, wa lā takilnī ilā nafsī ṭarfata ‘ainin abadā.",
+    "arabic": "يَا حَيُّ يَا قَيُّوْمُ ٠ بِرَحْمَتِكَ أَسْتَغِيْثُ ٠ أَصْلِحْ لِيْ شَأْنِيْ كُلَّهُ ٠ وَلاَ تَكِلْنِيْ إِلَى نَفْسِيْ طَرْفَةَ عَيْنٍ",
+    "audio": [
+      "hm088"
+    ],
+    "sync": [
+      [0, 0],
+      [0, 4.4],
+      [0, 7.45],
+      [0, 11]
+    ],
+    "latin": "Yā Ḥayyu yā Qayyūm, biraḥmatika astagīṡ, aṣliḥ lī sya’nī kullah, wa lā takilnī ilā nafsī ṭarfata ‘ain.",
     "translation": "“Wahai Rabb Yang Maha Hidup, wahai Rabb Yang Berdiri Sendiri (tidak butuh segala sesuatu), dengan rahmat-Mu aku minta pertolongan, perbaikilah segala urusanku dan jangan diserahkan kepadaku sekali pun sekejap mata (tanpa mendapat pertolongan dariMu).”",
+    "translationParts": [
+      "“Wahai Rabb Yang Maha Hidup, wahai Rabb Yang Berdiri Sendiri (tidak butuh segala sesuatu),",
+      "dengan rahmat-Mu aku minta pertolongan,",
+      "perbaikilah segala urusanku",
+      "dan jangan diserahkan kepadaku sekali pun sekejap mata (tanpa mendapat pertolongan dariMu).”"
+    ],
     "source": "HR. Ibnu As Sunni dalam ‘Amalul Yaum wal Lailah no. 46",
     "hadith": [
       "Dari Anas bin Malik radhiyallahu ‘anhu, ia berkata: Rasulullah ﷺ bersabda kepada Fathimah radhiyallahu ‘anha, “Apa yang menghalangimu untuk mendengarkan wasiatku? Ucapkanlah ketika pagi dan petang: Yā Ḥayyu yā Qayyūm, biraḥmatika astagīṡ, aṣliḥ lī sya’nī kullah, wa lā takilnī ilā nafsī ṭarfata ‘ain.”"

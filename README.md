@@ -8,7 +8,7 @@ Web app (Svelte 5 + Vite, frontend-only) untuk membaca dzikir pagi dan petang.
 - Pindah halaman dengan tombol, swipe, atau tombol panah keyboard
 - Penghitung untuk bacaan yang diulang: tombol Berikutnya/swipe menambah hitungan dulu sampai target, baru pindah ke bacaan berikutnya
 - Teks Arab dengan font Mushaf Standar Indonesia (LPMQ), transliterasi, arti, serta teks hadits/ayat sumbernya
-- Audio untuk hampir semua bacaan: murattal ayat Al-Qur'an dan rekaman dzikir Hisnul Muslim
+- Audio untuk semua bacaan: murattal ayat Al-Qur'an dan rekaman dzikir Hisnul Muslim
 - Putar otomatis: audio diulang sesuai jumlah bacaan sambil menghitung, lalu lanjut ke bacaan berikutnya. Bacaan di atas 10× diputar sekali lalu menunggu dihitung sendiri; bacaan tanpa audio dilewati dan disebutkan di halaman selesai
 - Transliterasi dan arti bisa disembunyikan di Pengaturan
 - Bagikan bacaan sebagai kartu gambar 9:16 (1080×1920) yang pas untuk Instagram Story, termasuk kartu "selesai" setelah dzikir rampung
@@ -77,9 +77,9 @@ Pemandangan di beranda, latar halaman bacaan, dan kartu bagikan semuanya digamba
 
 - Bacaan ayat Al-Qur'an (ta'awudz, Ayat Kursi, Al-Ikhlas, Al-Falaq, An-Nas): murattal Mishary Rashid Alafasy (64 kbps) dari [everyayah.com](https://everyayah.com), disimpan per ayat.
 - Dzikir dan doa lainnya: audio Hisnul Muslim dari [hisnmuslim.com](https://www.hisnmuslim.com) (file `hm*.mp3`). Keterangan lisan di akhir rekaman ("tiga kali", "jika sore membaca …") dipotong agar audio sama dengan teks.
-- Belum ada audio untuk *Amsainaa wa Amsal Mulku* dan *Amsainaa 'alaa Fithratil Islam* (rekaman hanya berisi lafal pagi), juga untuk *Yaa Hayyu Yaa Qoyyum* (rekaman tidak memuat kata "abadan").
+- Lafal petang *Amsainā wa amsal-mulku lillāh* dan *Allāhumma innī amsaitu usyhiduka*: rekaman dari [me-azkar-web](https://github.com/thenasihun/me-azkar-web) (file `me*.mp3`), karena rekaman Hisnul Muslim hanya berisi lafal pagi. Nama qarinya tidak dicantumkan di sumbernya.
 
-Semua file ada di `public/audio/`. Jalankan `npm run audio` untuk mengunduh ulang file yang belum ada (klip Hisnul Muslim butuh `ffmpeg`).
+Semua file ada di `public/audio/`. Jalankan `npm run audio` untuk mengunduh ulang file yang belum ada (selain klip Al-Qur'an butuh `ffmpeg`).
 
 ## PWA
 

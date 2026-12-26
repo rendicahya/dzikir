@@ -444,9 +444,24 @@
     "title": "Doa Memohon Perbaikan Segala Urusan",
     "repeat": 1,
     "repeatLabel": "Dibaca 1×",
-    "arabic": "يَا حَيُّ يَا قَيُّوْمُ بِرَحْمَتِكَ أَسْتَغِيْثُ ٠ وَأَصْلِحْ لِيْ شَأْنِيْ كُلَّهُ وَلاَ تَكِلْنِيْ إِلَى نَفْسِيْ طَرْفَةَ عَيْنٍ أَبَدًا",
-    "latin": "Yā Ḥayyu yā Qayyūm, biraḥmatika astagīṡ, wa aṣliḥ lī sya’nī kullahū, wa lā takilnī ilā nafsī ṭarfata ‘ainin abadā.",
+    "arabic": "يَا حَيُّ يَا قَيُّوْمُ ٠ بِرَحْمَتِكَ أَسْتَغِيْثُ ٠ أَصْلِحْ لِيْ شَأْنِيْ كُلَّهُ ٠ وَلاَ تَكِلْنِيْ إِلَى نَفْسِيْ طَرْفَةَ عَيْنٍ",
+    "audio": [
+      "hm088"
+    ],
+    "sync": [
+      [0, 0],
+      [0, 4.4],
+      [0, 7.45],
+      [0, 11]
+    ],
+    "latin": "Yā Ḥayyu yā Qayyūm, biraḥmatika astagīṡ, aṣliḥ lī sya’nī kullah, wa lā takilnī ilā nafsī ṭarfata ‘ain.",
     "translation": "“Wahai Rabb Yang Maha Hidup, wahai Rabb Yang Berdiri Sendiri (tidak butuh segala sesuatu), dengan rahmat-Mu aku minta pertolongan, perbaikilah segala urusanku dan jangan diserahkan kepadaku sekali pun sekejap mata (tanpa mendapat pertolongan dariMu).”",
+    "translationParts": [
+      "“Wahai Rabb Yang Maha Hidup, wahai Rabb Yang Berdiri Sendiri (tidak butuh segala sesuatu),",
+      "dengan rahmat-Mu aku minta pertolongan,",
+      "perbaikilah segala urusanku",
+      "dan jangan diserahkan kepadaku sekali pun sekejap mata (tanpa mendapat pertolongan dariMu).”"
+    ],
     "source": "HR. Ibnu As Sunni dalam ‘Amalul Yaum wal Lailah no. 46",
     "hadith": [
       "Dari Anas bin Malik radhiyallahu ‘anhu, ia berkata: Rasulullah ﷺ bersabda kepada Fathimah radhiyallahu ‘anha, “Apa yang menghalangimu untuk mendengarkan wasiatku? Ucapkanlah ketika pagi dan petang: Yā Ḥayyu yā Qayyūm, biraḥmatika astagīṡ, aṣliḥ lī sya’nī kullah, wa lā takilnī ilā nafsī ṭarfata ‘ain.”"
