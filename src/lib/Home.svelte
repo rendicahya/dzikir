@@ -173,6 +173,8 @@
   }
 
   .half.petang {
+    /* Overlap by a pixel so no seam shows at fractional sizes. */
+    margin-top: -1px;
     padding-top: 30px;
     background: linear-gradient(#4a2e78 0%, #8a4a8e 34%, #df6d86 66%, #f7a35c 100%);
     color: #fff;
@@ -238,20 +240,6 @@
     letter-spacing: -0.02em;
   }
 
-  .name::after {
-    content: '';
-    display: block;
-    width: 62%;
-    height: 4px;
-    margin: 6px auto 0;
-    border-radius: 50%;
-    background: #f0b43c;
-  }
-
-  .petang .name::after {
-    background: #ffcf7a;
-  }
-
   .petang .title {
     text-shadow: 0 2px 10px rgb(60 20 70 / 0.35);
   }
@@ -263,7 +251,7 @@
     display: inline-flex;
     align-items: center;
     gap: 6px;
-    margin-top: 14px;
+    margin-top: 10px;
     font-size: 0.95rem;
     font-weight: 700;
     letter-spacing: 0.01em;
@@ -339,7 +327,8 @@
   }
 
   .wave-fill {
-    fill: #67b558;
+    /* The front rise of the morning scene (--front in Scene.svelte). */
+    fill: #5aa94e;
   }
 
   .wave-line {
@@ -472,6 +461,26 @@
   @media (max-height: 680px) {
     .id {
       display: none;
+    }
+
+    .half.pagi {
+      padding-top: calc(max(12px, env(safe-area-inset-top)) + 40px);
+    }
+
+    .half.petang {
+      padding-top: 24px;
+    }
+
+    .name {
+      font-size: clamp(2.4rem, 14cqw, 3.4rem);
+    }
+
+    .cta {
+      margin-top: 6px;
+    }
+
+    .stage {
+      margin-top: -9%;
     }
   }
 
